@@ -257,6 +257,9 @@
   gap: 1.5rem;
   margin-top: 3rem;
 }
+.flma-site .curriculum-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .flma-site .curriculum-grid.cols-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .flma-site .curriculum-grid.cols-3 { grid-template-columns: 1fr; } }
 .flma-site .curriculum-card {
   background: var(--white);
   border: 1px solid var(--rule);
@@ -621,7 +624,7 @@
         <p style="max-width: 50em; margin-inline: auto; color: var(--text-muted);">Children learn by touching, moving, and doing. Every material in the Montessori classroom is designed for exactly one thing: to help your child discover something on their own.</p>
       </div>
 
-      <div class="curriculum-grid">
+      <div class="curriculum-grid cols-3">
 
         <div class="curriculum-card">
           <div class="icon-wrap">
