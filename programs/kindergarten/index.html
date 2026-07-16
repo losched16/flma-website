@@ -626,6 +626,29 @@
 
 .flma-site .text-center { text-align: center; }
 .flma-site .mt-3 { margin-top: 3rem; }
+
+/* Nav submenu (dropdown) */
+.flma-site .nav-list .has-submenu { position: relative; }
+.flma-site .nav-list .caret { font-size: 0.62em; opacity: 0.55; margin-left: 0.18em; vertical-align: middle; }
+.flma-site .submenu {
+  position: absolute; top: 100%; left: 50%;
+  margin-top: 10px; min-width: 220px;
+  background: var(--white); border: 1px solid var(--rule); border-radius: 12px;
+  box-shadow: 0 22px 45px -20px rgba(10,24,40,0.32);
+  padding: 0.4rem; list-style: none;
+  opacity: 0; visibility: hidden;
+  transform: translateX(-50%) translateY(6px);
+  transition: opacity .18s ease, transform .18s ease; z-index: 60;
+}
+.flma-site .submenu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+.flma-site .has-submenu:hover > .submenu, .flma-site .has-submenu:focus-within > .submenu {
+  opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+}
+.flma-site .submenu li { margin: 0; }
+.flma-site .submenu a { display: block; padding: 0.55rem 0.85rem; border-radius: 8px; font-size: 0.9rem; color: var(--ink-soft); font-weight: 500; white-space: nowrap; }
+.flma-site .submenu a::after { display: none !important; }
+.flma-site .submenu a:hover { background: var(--green-tint); color: var(--green-darker); }
+.flma-site .submenu a.active { color: var(--green-darker); background: var(--green-tint); }
 </style>
 
 <div class="flma-site">
@@ -643,7 +666,13 @@
         <ul class="nav-list">
           <li><a href="/">Home</a></li>
           <li><a href="/#programs" class="active">Programs</a></li>
-          <li><a href="/admission">Admission</a></li>
+          <li class="has-submenu">
+            <a href="/admission">Admission <span class="caret">&#9662;</span></a>
+            <ul class="submenu">
+              <li><a href="/admission">Admission</a></li>
+              <li><a href="/tuition">Tuition &amp; Financial Aid</a></li>
+            </ul>
+          </li>
           <li><a href="/our-approach">Our Approach</a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
@@ -750,6 +779,7 @@
           <h5>Family</h5>
           <ul>
             <li><a href="/admission">Admission</a></li>
+            <li><a href="/tuition">Tuition &amp; Financial Aid</a></li>
             <li><a href="/our-approach">Our Approach</a></li>
             <li><a href="/parent-resources">Parent Resources</a></li>
             <li><a href="/testimonials">Testimonials</a></li>
