@@ -104,6 +104,7 @@
 .flma-site .top-banner strong { color: var(--orange-soft); font-weight: 600; }
 
 .flma-site .site-header {
+  position: sticky; top: 0; z-index: 100;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -632,7 +633,8 @@
 
 /* Nav submenu (dropdown) */
 .flma-site .nav-list .has-submenu { position: relative; }
-.flma-site .nav-list .caret { font-size: 0.62em; opacity: 0.55; margin-left: 0.18em; vertical-align: middle; }
+.flma-site .nav-list .caret { display: inline-block; font-size: 0.7em; opacity: 0.9; margin-left: 0.3em; vertical-align: middle; color: var(--green); transition: transform .2s ease; }
+.flma-site .has-submenu:hover .caret, .flma-site .has-submenu:focus-within .caret { transform: rotate(180deg); opacity: 1; }
 .flma-site .submenu {
   position: absolute; top: 100%; left: 50%;
   margin-top: 10px; min-width: 220px;
@@ -641,7 +643,7 @@
   padding: 0.4rem; list-style: none;
   opacity: 0; visibility: hidden;
   transform: translateX(-50%) translateY(6px);
-  transition: opacity .18s ease, transform .18s ease; z-index: 60;
+  transition: opacity .18s ease, transform .18s ease; z-index: 200;
 }
 .flma-site .submenu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
 .flma-site .has-submenu:hover > .submenu, .flma-site .has-submenu:focus-within > .submenu {
@@ -657,7 +659,7 @@
 <div class="flma-site">
 
   <div class="top-banner">
-    Now enrolling for Summer Camp &amp; Fall 2026 &nbsp;·&nbsp; <strong>Schedule a tour this week</strong>
+    Now Enrolling for the Fall and Spring &nbsp;·&nbsp; <strong>Schedule a tour this week</strong>
   </div>
 
   <header class="site-header">
@@ -730,7 +732,7 @@
       <div class="section-header">
         <span class="eyebrow">Programs</span>
         <h2>Programs for every age, from infancy through elementary</h2>
-        <p>Six programs, one Montessori community. Your child can grow from the Nido through the elementary years without ever changing schools, each classroom shaped around what they are ready for now.</p>
+        <p>Five programs, one Montessori community. Your child can grow from the Nido through the elementary years without ever changing schools, each classroom shaped around what they are ready for now.</p>
       </div>
 
       <div class="programs-grid">
@@ -759,21 +761,11 @@
         <a href="/programs/pre-k" class="program-card">
           <div class="card-art"><img src="/img/peg-pattern.png" alt="Pre-K program" loading="lazy"></div>
           <div class="card-body">
-            <div class="age">3 &ndash; 4 years</div>
+            <div class="age">3 &ndash; 5 years</div>
             <h3>Children&rsquo;s House</h3>
-            <div class="sub">Pre-K</div>
-            <p class="blurb">Real materials, real work, and real curiosity in a prepared Montessori classroom.</p>
+            <div class="sub">Pre-K &amp; Transitional Kindergarten</div>
+            <p class="blurb">Real materials, real work, and real curiosity in a prepared Montessori classroom &mdash; through the transitional-kindergarten bridge year.</p>
             <span class="arrow">Explore the Children&rsquo;s House &rarr;</span>
-          </div>
-        </a>
-
-        <a href="/programs/transitional-kindergarten" class="program-card">
-          <div class="card-art"><img src="/img/numbers.png" alt="Transitional Kindergarten" loading="lazy"></div>
-          <div class="card-body">
-            <div class="age">Bridge Year</div>
-            <h3>Transitional Kindergarten</h3>
-            <p class="blurb">A bridge year built on reading, math, and self-confidence.</p>
-            <span class="arrow">See the TK program &rarr;</span>
           </div>
         </a>
 
@@ -781,9 +773,9 @@
           <div class="card-art"><img src="/img/group-table.png" alt="Kindergarten" loading="lazy"></div>
           <div class="card-body">
             <div class="age">5 &ndash; 6 years</div>
-            <h3>Kindergarten</h3>
+            <h3>Private Kindergarten</h3>
             <p class="blurb">Up to third-grade level work, taught one child at a time.</p>
-            <span class="arrow">Explore Kindergarten &rarr;</span>
+            <span class="arrow">Explore Private Kindergarten &rarr;</span>
           </div>
         </a>
 
@@ -943,8 +935,7 @@
             <li><a href="/programs/infant-care">Nido Program</a></li>
             <li><a href="/programs/toddler">Toddler</a></li>
             <li><a href="/programs/pre-k">Children&rsquo;s House</a></li>
-            <li><a href="/programs/transitional-kindergarten">Transitional Kindergarten</a></li>
-            <li><a href="/programs/kindergarten">Kindergarten</a></li>
+            <li><a href="/programs/kindergarten">Private Kindergarten</a></li>
             <li><a href="/programs/extracurricular-activities">Extracurricular Activities</a></li>
           </ul>
         </div>

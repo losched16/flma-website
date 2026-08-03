@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pre-K Program — Folsom Lake Montessori Academy</title>
+<title>Children’s House (Pre-K & TK) — Folsom Lake Montessori Academy</title>
 <meta name="description" content="Folsom Montessori Pre-K for ages 3 to 4. Practical life, language, math, science, and field trips.">
-<meta property="og:title" content="Pre-K Program — Folsom Lake Montessori Academy">
+<meta property="og:title" content="Children’s House (Pre-K & TK) — Folsom Lake Montessori Academy">
 <meta property="og:description" content="Folsom Montessori Pre-K for ages 3 to 4. Practical life, language, math, science, and field trips.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%2386BD40' stroke-width='2' fill='none'/%3E%3Cpath d='M20 8 C 14 14, 14 22, 20 32 C 26 22, 26 14, 20 8 Z' fill='%2386BD40'/%3E%3C/svg%3E">
@@ -104,6 +104,7 @@
 .flma-site .top-banner strong { color: var(--orange-soft); font-weight: 600; }
 
 .flma-site .site-header {
+  position: sticky; top: 0; z-index: 100;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -629,7 +630,8 @@
 
 /* Nav submenu (dropdown) */
 .flma-site .nav-list .has-submenu { position: relative; }
-.flma-site .nav-list .caret { font-size: 0.62em; opacity: 0.55; margin-left: 0.18em; vertical-align: middle; }
+.flma-site .nav-list .caret { display: inline-block; font-size: 0.7em; opacity: 0.9; margin-left: 0.3em; vertical-align: middle; color: var(--green); transition: transform .2s ease; }
+.flma-site .has-submenu:hover .caret, .flma-site .has-submenu:focus-within .caret { transform: rotate(180deg); opacity: 1; }
 .flma-site .submenu {
   position: absolute; top: 100%; left: 50%;
   margin-top: 10px; min-width: 220px;
@@ -638,7 +640,7 @@
   padding: 0.4rem; list-style: none;
   opacity: 0; visibility: hidden;
   transform: translateX(-50%) translateY(6px);
-  transition: opacity .18s ease, transform .18s ease; z-index: 60;
+  transition: opacity .18s ease, transform .18s ease; z-index: 200;
 }
 .flma-site .submenu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
 .flma-site .has-submenu:hover > .submenu, .flma-site .has-submenu:focus-within > .submenu {
@@ -654,7 +656,7 @@
 <div class="flma-site">
 
   <div class="top-banner">
-    Now enrolling for Summer Camp &amp; Fall 2026 &nbsp;·&nbsp; <strong>Schedule a tour this week</strong>
+    Now Enrolling for the Fall and Spring &nbsp;·&nbsp; <strong>Schedule a tour this week</strong>
   </div>
 
   <header class="site-header">
@@ -688,7 +690,7 @@
     <div class="container">
       <div class="program-hero-grid">
         <div>
-          <span class="eyebrow">Pre-K &middot; ages 3 to 4</span>
+          <span class="eyebrow">Children&rsquo;s House &middot; ages 3 to 5</span>
           <h1>Real materials. Real work. Real curiosity.</h1>
           <p class="lede">A Montessori preschool where children learn through hands they trust and minds they own.</p>
           <div class="hero-ctas" style="margin-top: 1.75rem;">
@@ -720,6 +722,9 @@
       </ul>
 <hr class="section-divider"><h2>What you will notice at home</h2>
 <p>By the end of the year, most children are sounding out words, counting confidently, dressing themselves, and showing the kind of self-direction that makes kindergarten feel easy. More than that, they love learning.</p>
+
+<hr class="section-divider"><h2>Includes the Transitional Kindergarten bridge year</h2>
+<p>Some children are ready for kindergarten on the calendar. Others are ready in their own time. Our Children&rsquo;s House includes a transitional-kindergarten bridge year built specifically for that in-between place &mdash; strong academic foundations, more independence, and real preparation for the school years ahead. A year in a Montessori classroom builds the kind of self-direction and academic readiness that traditional kindergartens count on, so your child enters kindergarten already knowing how to learn.</p>
 
       <hr class="section-divider">
       <p style="text-align:center;">A tour is the best way to see how this works in real life. Come visit.</p>
@@ -775,8 +780,7 @@
             <li><a href="/programs/infant-care">Nido Program</a></li>
             <li><a href="/programs/toddler">Toddler</a></li>
             <li><a href="/programs/pre-k">Children&rsquo;s House</a></li>
-            <li><a href="/programs/transitional-kindergarten">Transitional Kindergarten</a></li>
-            <li><a href="/programs/kindergarten">Kindergarten</a></li>
+            <li><a href="/programs/kindergarten">Private Kindergarten</a></li>
             <li><a href="/programs/extracurricular-activities">Extracurricular Activities</a></li>
           </ul>
         </div>

@@ -92,6 +92,7 @@
 .flma-site .top-banner strong { color: var(--orange-soft); font-weight: 600; }
 
 .flma-site .site-header {
+  position: sticky; top: 0; z-index: 100;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -565,7 +566,8 @@
 
 /* Nav submenu (dropdown) */
 .flma-site .nav-list .has-submenu { position: relative; }
-.flma-site .nav-list .caret { font-size: 0.62em; opacity: 0.55; margin-left: 0.18em; vertical-align: middle; }
+.flma-site .nav-list .caret { display: inline-block; font-size: 0.7em; opacity: 0.9; margin-left: 0.3em; vertical-align: middle; color: var(--green); transition: transform .2s ease; }
+.flma-site .has-submenu:hover .caret, .flma-site .has-submenu:focus-within .caret { transform: rotate(180deg); opacity: 1; }
 .flma-site .submenu {
   position: absolute; top: 100%; left: 50%;
   margin-top: 10px; min-width: 220px;
@@ -574,7 +576,7 @@
   padding: 0.4rem; list-style: none;
   opacity: 0; visibility: hidden;
   transform: translateX(-50%) translateY(6px);
-  transition: opacity .18s ease, transform .18s ease; z-index: 60;
+  transition: opacity .18s ease, transform .18s ease; z-index: 200;
 }
 .flma-site .submenu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
 .flma-site .has-submenu:hover > .submenu, .flma-site .has-submenu:focus-within > .submenu {
@@ -590,7 +592,7 @@
 <div class="flma-site">
 
   <div class="top-banner">
-    Now enrolling for Summer Camp &amp; Fall 2026 &nbsp;&middot;&nbsp; <strong>Schedule a tour this week</strong>
+    Now Enrolling for the Fall and Spring &nbsp;&middot;&nbsp; <strong>Schedule a tour this week</strong>
   </div>
 
   <header class="site-header">
@@ -926,8 +928,7 @@
             <li><a href="/programs/infant-care">Nido Program</a></li>
             <li><a href="/programs/toddler">Toddler</a></li>
             <li><a href="/programs/pre-k">Children&rsquo;s House</a></li>
-            <li><a href="/programs/transitional-kindergarten">Transitional Kindergarten</a></li>
-            <li><a href="/programs/kindergarten">Kindergarten</a></li>
+            <li><a href="/programs/kindergarten">Private Kindergarten</a></li>
             <li><a href="/programs/extracurricular-activities">Extracurricular Activities</a></li>
           </ul>
         </div>
