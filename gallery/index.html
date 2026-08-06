@@ -251,257 +251,6 @@
   color: rgba(255,255,255,0.55);
 }
 
-/* === Our Approach specific === */
-.flma-site .curriculum-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-.flma-site .curriculum-card {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-md);
-  padding: 2rem 1.75rem;
-  transition: all .3s ease;
-}
-.flma-site .curriculum-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(134,189,64,0.25); border-color: var(--green); }
-.flma-site .curriculum-card .icon-wrap {
-  width: 48px; height: 48px; border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 1rem;
-  background: var(--green-tint); color: var(--green-darker);
-}
-.flma-site .curriculum-card:nth-child(2n) .icon-wrap { background: var(--orange-tint); color: var(--orange); }
-.flma-site .curriculum-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
-.flma-site .curriculum-card p { font-size: 0.97rem; color: var(--text); line-height: 1.6; margin: 0; }
-
-.flma-site .highlight-band {
-  background: var(--green-tint);
-  border-block: 1px solid var(--rule);
-}
-.flma-site .highlight-band .container-narrow { text-align: center; }
-.flma-site .highlight-band p {
-  font-family: var(--display);
-  font-style: italic;
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
-  color: var(--ink);
-  line-height: 1.45;
-  margin: 0;
-}
-
-.flma-site .side-by-side {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-  max-width: 1100px;
-  margin-inline: auto;
-}
-@media (max-width: 800px) { .flma-site .side-by-side { grid-template-columns: 1fr; } }
-.flma-site .side-by-side .image-wrap {
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  aspect-ratio: 4/5;
-  background: var(--gray-soft);
-  box-shadow: 0 30px 80px -30px rgba(134,189,64,0.4);
-}
-.flma-site .side-by-side .image-wrap img { width: 100%; height: 100%; object-fit: cover; }
-
-/* === Testimonials === */
-.flma-site .testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
-}
-.flma-site .testimonial-card {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-md);
-  padding: 2.25rem 2rem;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-.flma-site .testimonial-card::before {
-  content: '\201C';
-  position: absolute;
-  top: -15px;
-  left: 2rem;
-  font-family: var(--display);
-  font-size: 5rem;
-  line-height: 1;
-  color: var(--orange);
-  font-style: italic;
-}
-.flma-site .testimonial-card .stars {
-  color: var(--orange);
-  font-size: 1.1rem;
-  letter-spacing: 0.1em;
-  margin-bottom: 1rem;
-  margin-top: 1rem;
-}
-.flma-site .testimonial-card blockquote {
-  font-family: var(--display);
-  font-style: italic;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: var(--ink);
-  margin: 0 0 1.5rem;
-  font-weight: 400;
-}
-.flma-site .testimonial-card cite {
-  font-style: normal;
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  font-weight: 600;
-  margin-top: auto;
-}
-
-/* === FAQ === */
-.flma-site .faq-list {
-  display: grid;
-  gap: 1rem;
-  max-width: 780px;
-  margin-inline: auto;
-}
-.flma-site details {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-md);
-  padding: 0;
-  transition: all .2s;
-}
-.flma-site details[open] {
-  border-color: var(--green);
-  box-shadow: 0 20px 40px -20px rgba(134,189,64,0.25);
-}
-.flma-site details summary {
-  padding: 1.5rem 1.75rem;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  font-family: var(--display);
-  font-size: 1.2rem;
-  color: var(--ink);
-  font-weight: 500;
-  font-variation-settings: 'opsz' 144, 'SOFT' 80;
-}
-.flma-site details summary::-webkit-details-marker { display: none; }
-.flma-site details summary::after {
-  content: '+';
-  font-size: 1.6rem;
-  color: var(--green-deep);
-  font-weight: 300;
-  transition: transform .2s;
-  flex-shrink: 0;
-}
-.flma-site details[open] summary::after {
-  content: '−';
-  color: var(--orange);
-}
-.flma-site details .faq-body {
-  padding: 0 1.75rem 1.75rem;
-  color: var(--text);
-  line-height: 1.75;
-  font-size: 1rem;
-}
-.flma-site details .faq-body p { margin: 0 0 1rem; }
-.flma-site details .faq-body p:last-child { margin-bottom: 0; }
-
-/* === Downloads (Parent Resources) === */
-.flma-site .downloads-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-  max-width: 900px;
-  margin: 3rem auto 0;
-}
-.flma-site .download-card {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-md);
-  padding: 1.75rem;
-  text-decoration: none;
-  color: inherit;
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  transition: all .2s;
-}
-.flma-site .download-card:hover {
-  border-color: var(--green);
-  transform: translateY(-2px);
-  box-shadow: 0 15px 30px -15px rgba(134,189,64,0.3);
-}
-.flma-site .download-card .icon {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  color: var(--green-deep);
-}
-.flma-site .download-card h4 {
-  font-family: var(--body);
-  font-size: 1rem;
-  margin: 0 0 0.2rem;
-  color: var(--ink);
-  font-weight: 600;
-}
-.flma-site .download-card p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
-
-.flma-site .resources-section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--rule);
-  margin-top: 3rem;
-  margin-bottom: 0;
-}
-.flma-site .resources-section-header h3 { margin: 0; font-size: 1.4rem; }
-.flma-site .resources-section-header .month {
-  font-family: var(--body);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-/* === Careers === */
-.flma-site .careers-hero {
-  text-align: center;
-  max-width: 780px;
-  margin-inline: auto;
-}
-.flma-site .careers-values {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 2rem;
-  margin-top: 4rem;
-}
-.flma-site .value-item { text-align: center; }
-.flma-site .value-item .icon-wrap {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: var(--green-tint);
-  color: var(--green-darker);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1rem;
-}
-.flma-site .value-item:nth-child(2n) .icon-wrap { background: var(--orange-tint); color: var(--orange); }
-.flma-site .value-item h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
-.flma-site .value-item p { color: var(--text); font-size: 0.95rem; line-height: 1.6; }
-
 /* === Gallery === */
 .flma-site .gallery-grid {
   display: grid;
@@ -563,6 +312,79 @@
 
 .flma-site .text-center { text-align: center; }
 .flma-site .mt-3 { margin-top: 3rem; }
+
+/* Gallery loading / empty / error states */
+.flma-site .gallery-status {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+.flma-site .g-spinner {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid var(--rule); border-top-color: var(--green);
+  animation: g-spin .8s linear infinite; margin: 0 auto 1rem;
+}
+@keyframes g-spin { to { transform: rotate(360deg); } }
+
+/* Album overlay */
+.flma-site .g-modal { position: fixed; inset: 0; z-index: 1000; }
+.flma-site .g-album { display: none; background: var(--off-white); overflow-y: auto; }
+.flma-site .g-album.open { display: block; }
+.flma-site .g-album-head {
+  position: sticky; top: 0; z-index: 2;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  padding: 1rem var(--gutter);
+  display: flex; align-items: center; gap: 1.25rem;
+}
+.flma-site .g-back {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: none; border: none; cursor: pointer;
+  font-family: var(--body); font-size: 0.95rem; font-weight: 600; color: var(--green-deep);
+  white-space: nowrap;
+}
+.flma-site .g-back:hover { color: var(--orange); }
+.flma-site .g-album-title { font-family: var(--display); font-size: 1.4rem; color: var(--ink); margin: 0; line-height: 1.2; }
+.flma-site .g-album-body { padding: 1.5rem var(--gutter) 4rem; }
+.flma-site .g-photo-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.75rem; max-width: 1200px; margin-inline: auto;
+}
+.flma-site .g-thumb {
+  aspect-ratio: 1; overflow: hidden; border-radius: 12px;
+  background: var(--gray-soft); cursor: pointer; border: none; padding: 0;
+}
+.flma-site .g-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.flma-site .g-thumb:hover img { transform: scale(1.06); }
+
+/* Lightbox */
+.flma-site .g-lightbox {
+  display: none; align-items: center; justify-content: center;
+  background: rgba(10,24,40,0.94);
+}
+.flma-site .g-lightbox.open { display: flex; }
+.flma-site .g-lb-img {
+  max-width: 92vw; max-height: 82vh; border-radius: 8px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55); object-fit: contain;
+}
+.flma-site .g-lb-close, .flma-site .g-lb-nav {
+  position: fixed; background: rgba(255,255,255,0.14); color: #fff; border: none;
+  cursor: pointer; border-radius: 999px; display: flex; align-items: center;
+  justify-content: center; transition: background .2s; line-height: 1;
+}
+.flma-site .g-lb-close:hover, .flma-site .g-lb-nav:hover { background: rgba(255,255,255,0.3); }
+.flma-site .g-lb-close { top: 1.1rem; right: 1.1rem; width: 44px; height: 44px; font-size: 1.6rem; }
+.flma-site .g-lb-nav { top: 50%; transform: translateY(-50%); width: 52px; height: 52px; font-size: 1.9rem; }
+.flma-site .g-lb-prev { left: 1rem; }
+.flma-site .g-lb-next { right: 1rem; }
+.flma-site .g-lb-cap {
+  position: fixed; bottom: 1.1rem; left: 50%; transform: translateX(-50%);
+  color: #fff; background: rgba(0,0,0,0.45); padding: 0.4rem 1rem;
+  border-radius: 999px; font-size: 0.85rem; max-width: 80vw; text-align: center;
+}
+@media (max-width: 700px) { .flma-site .g-lb-nav { width: 42px; height: 42px; font-size: 1.6rem; } }
 
 /* Nav submenu (dropdown) */
 .flma-site .nav-list .has-submenu { position: relative; }
@@ -632,264 +454,12 @@
 
   <section style="padding-block: clamp(3rem, 6vw, 5rem);">
     <div class="container">
-      <div class="gallery-grid">
-
-        <a href="https://folsomlakemontessori.org/gallery/4th-of-july-activity/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1530023367847-a683933f4172?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="4th of July Activity" loading="lazy">
-            <div class="photo-count">31 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>4th of July Activity</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/field-trip-to-busy-kids/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Field Trip to Busy Kids" loading="lazy">
-            <div class="photo-count">24 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Field Trip to Busy Kids</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/ice-painting/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1520646924857-c26f9c944eb6?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Ice Painting" loading="lazy">
-            <div class="photo-count">10 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Ice Painting</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/shadow-play/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Shadow Play" loading="lazy">
-            <div class="photo-count">4 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Shadow Play</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/color-mixing-activity/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1499892477393-f675706cbe6e?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Color Mixing Activity" loading="lazy">
-            <div class="photo-count">14 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Color Mixing Activity</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/pizza-making/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Pizza Making" loading="lazy">
-            <div class="photo-count">18 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Pizza Making</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/magnet-exploration/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Magnet Exploration" loading="lazy">
-            <div class="photo-count">14 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Magnet Exploration</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/father-day-lemonade-making/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1523371054106-bbf80586c33c?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Father's Day Lemonade Making" loading="lazy">
-            <div class="photo-count">15 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Father's Day Lemonade Making</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/summer-water-play-2026/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Summer Water Play 2026" loading="lazy">
-            <div class="photo-count">16 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Summer Water Play 2026</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/valentines-celebration-2026/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Valentine's Celebration 2026" loading="lazy">
-            <div class="photo-count">43 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Valentine's Celebration 2026</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/halloween-event-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1509557965875-b88c264bdcd7?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Halloween Event 2025" loading="lazy">
-            <div class="photo-count">190 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Halloween Event 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/october-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="October 2025" loading="lazy">
-            <div class="photo-count">19 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>October 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/zittel-farms-pumpkin-patch-field-trip/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1508361727343-ca787442dcd7?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Zittel Farms Pumpkin Patch" loading="lazy">
-            <div class="photo-count">163 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Zittel Farms Pumpkin Patch</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/september-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1567057420215-0afa9aa9253a?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="September 2025" loading="lazy">
-            <div class="photo-count">73 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>September 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/apple-hill-field-trip/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1509656804876-6b98e1e79c86?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Apple Hill Field Trip" loading="lazy">
-            <div class="photo-count">58 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Apple Hill Field Trip</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/graduation-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1523289333742-be1143f6b766?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Graduation 2025" loading="lazy">
-            <div class="photo-count">56 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Graduation 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/august-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1633219664515-2441564d0cc4?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="August 2025" loading="lazy">
-            <div class="photo-count">64 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>August 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/graduation-2024/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1523289333742-be1143f6b766?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Graduation 2024" loading="lazy">
-            <div class="photo-count">22 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Graduation 2024</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/fire-department-visit-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Fire Department Visit 2025" loading="lazy">
-            <div class="photo-count">14 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Fire Department Visit 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/easter-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1554080020-7ce5aa6bd8d1?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Easter 2025" loading="lazy">
-            <div class="photo-count">32 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Easter 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/classroom-activity-june-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1727473704274-3fbad0dbbd60?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Classroom Activity June 2025" loading="lazy">
-            <div class="photo-count">32 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Classroom Activity June 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/spring-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Spring 2025" loading="lazy">
-            <div class="photo-count">39 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Spring 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://folsomlakemontessori.org/gallery/summer-camp-2025/" target="_blank" rel="noopener" class="gallery-card">
-          <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=900&q=80&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Summer Camp 2025" loading="lazy">
-            <div class="photo-count">39 PHOTOS</div>
-          </div>
-          <div class="card-body">
-            <h3>Summer Camp 2025</h3>
-            <span class="view">View album &rarr;</span>
-          </div>
-        </a>
+      <div id="gallery-root">
+        <div class="gallery-status"><div class="g-spinner"></div>Loading photos&hellip;</div>
       </div>
 
       <p style="text-align: center; margin-top: 3rem; color: var(--text-muted); font-size: 0.9rem;">
-        Photos load in a new tab. Want a private look at your child&rsquo;s classroom? Ask us at your tour.
+        Want a private look at your child&rsquo;s classroom? Ask us at your tour.
       </p>
     </div>
   </section>
@@ -961,6 +531,178 @@
     </div>
   </footer>
 
+  <!-- Album overlay -->
+  <div class="g-modal g-album" id="album-modal" aria-hidden="true" role="dialog" aria-label="Photo album">
+    <div class="g-album-head">
+      <button class="g-back" id="album-back" type="button">&larr; All albums</button>
+      <h2 class="g-album-title" id="album-title"></h2>
+    </div>
+    <div class="g-album-body"><div class="g-photo-grid" id="album-photos"></div></div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="g-modal g-lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+    <button class="g-lb-close" id="lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="g-lb-nav g-lb-prev" id="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <img class="g-lb-img" id="lb-img" alt="">
+    <button class="g-lb-nav g-lb-next" id="lb-next" type="button" aria-label="Next photo">&#8250;</button>
+    <div class="g-lb-cap" id="lb-cap" hidden></div>
+  </div>
+
 </div>
+
+<script>
+(function () {
+  var API = 'https://growth-suite-dashboards.vercel.app';
+  var LOCATION = '4prHssBwoHXJFBApYlKy';
+
+  var root = document.getElementById('gallery-root');
+  var albumModal = document.getElementById('album-modal');
+  var albumTitle = document.getElementById('album-title');
+  var albumPhotos = document.getElementById('album-photos');
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+
+  var albums = [];
+  var current = null;
+  var index = 0;
+
+  function photoUrl(id, size) { return API + '/api/website/gallery/photo/' + id + '?size=' + size; }
+  function statusHtml(html) { root.innerHTML = '<div class="gallery-status">' + html + '</div>'; }
+
+  function renderAlbums() {
+    if (!albums.length) {
+      statusHtml('Photo albums are coming soon &mdash; check back after your visit.');
+      return;
+    }
+    var grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+    albums.forEach(function (al) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'gallery-card';
+      card.style.textAlign = 'left';
+      card.style.cursor = 'pointer';
+      card.style.font = 'inherit';
+
+      var wrap = document.createElement('div');
+      wrap.className = 'image-wrap';
+      if (al.cover_photo_id) {
+        var img = document.createElement('img');
+        img.loading = 'lazy';
+        img.src = photoUrl(al.cover_photo_id, 'thumb');
+        img.alt = al.title;
+        wrap.appendChild(img);
+      }
+      var badge = document.createElement('div');
+      badge.className = 'photo-count';
+      badge.textContent = al.count + ' PHOTO' + (al.count === 1 ? '' : 'S');
+      wrap.appendChild(badge);
+
+      var body = document.createElement('div');
+      body.className = 'card-body';
+      var h = document.createElement('h3');
+      h.textContent = al.title;
+      body.appendChild(h);
+      if (al.description) {
+        var d = document.createElement('p');
+        d.style.cssText = 'margin:0 0 .4rem;font-size:.9rem;color:var(--text-muted);line-height:1.5;';
+        d.textContent = al.description;
+        body.appendChild(d);
+      }
+      var v = document.createElement('span');
+      v.className = 'view';
+      v.innerHTML = 'View album &rarr;';
+      body.appendChild(v);
+
+      card.appendChild(wrap);
+      card.appendChild(body);
+      card.addEventListener('click', function () { openAlbum(al); });
+      grid.appendChild(card);
+    });
+    root.innerHTML = '';
+    root.appendChild(grid);
+  }
+
+  function openAlbum(al) {
+    current = al;
+    albumTitle.textContent = al.title;
+    albumPhotos.innerHTML = '';
+    al.photos.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'g-thumb';
+      var img = document.createElement('img');
+      img.loading = 'lazy';
+      img.src = photoUrl(p.id, 'thumb');
+      img.alt = p.caption || '';
+      b.appendChild(img);
+      b.addEventListener('click', function () { openLightbox(i); });
+      albumPhotos.appendChild(b);
+    });
+    albumModal.classList.add('open');
+    albumModal.setAttribute('aria-hidden', 'false');
+    albumModal.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAlbum() {
+    albumModal.classList.remove('open');
+    albumModal.setAttribute('aria-hidden', 'true');
+    if (!lightbox.classList.contains('open')) document.body.style.overflow = '';
+  }
+
+  function openLightbox(i) {
+    index = i;
+    showPhoto();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = albumModal.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function showPhoto() {
+    if (!current) return;
+    var p = current.photos[index];
+    lbImg.src = photoUrl(p.id, 'full');
+    lbImg.alt = p.caption || '';
+    if (p.caption) { lbCap.textContent = p.caption; lbCap.hidden = false; }
+    else { lbCap.hidden = true; }
+  }
+
+  function next() { if (!current) return; index = (index + 1) % current.photos.length; showPhoto(); }
+  function prev() { if (!current) return; index = (index - 1 + current.photos.length) % current.photos.length; showPhoto(); }
+
+  document.getElementById('album-back').addEventListener('click', closeAlbum);
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lb-next').addEventListener('click', next);
+  document.getElementById('lb-prev').addEventListener('click', prev);
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function (e) {
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') next();
+      else if (e.key === 'ArrowLeft') prev();
+    } else if (albumModal.classList.contains('open') && e.key === 'Escape') {
+      closeAlbum();
+    }
+  });
+
+  statusHtml('<div class="g-spinner"></div>Loading photos&hellip;');
+  fetch(API + '/api/website/gallery/' + LOCATION)
+    .then(function (r) { return r.json(); })
+    .then(function (d) { albums = (d && d.albums) || []; renderAlbums(); })
+    .catch(function () {
+      statusHtml('We couldn&rsquo;t load the photo gallery right now. Please refresh in a moment.');
+    });
+})();
+</script>
+
 </body>
 </html>
