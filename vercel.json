@@ -6,6 +6,11 @@
       "source": "/programs/transitional-kindergarten",
       "destination": "/programs/pre-k",
       "permanent": true
+    },
+    {
+      "source": "/programs/extracurricular-activities",
+      "destination": "/programs/elementary",
+      "permanent": true
     }
   ]
 }
