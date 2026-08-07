@@ -1,3 +1,8 @@
 .vercel
 .env*
 .claude
+
+# content-review build artifacts
+content-review/content.json
+content-review/node_modules
+content-review/package*.json
