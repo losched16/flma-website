@@ -96,12 +96,36 @@
 .flma-site .top-banner {
   background: var(--ink);
   color: var(--white);
-  text-align: center;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
   padding: 0.6rem var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
 }
 .flma-site .top-banner strong { color: var(--orange-soft); font-weight: 600; }
+.flma-site .top-banner-msg { grid-column: 2; text-align: center; }
+.flma-site .portal-links {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.flma-site .portal-links a {
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.flma-site .portal-links a:hover { color: var(--orange-soft); }
+@media (max-width: 860px) {
+  .flma-site .top-banner { grid-template-columns: 1fr; }
+  .flma-site .top-banner-msg, .flma-site .portal-links { grid-column: 1; justify-self: center; }
+}
 
 .flma-site .site-header {
   position: sticky; top: 0; z-index: 100;
@@ -419,7 +443,12 @@
 <div class="flma-site">
 
   <div class="top-banner">
-    Now Enrolling for the Fall and Spring &nbsp;·&nbsp; <strong>Schedule a tour this week</strong>
+    <span class="top-banner-msg">Now Enrolling for the Fall and Spring &nbsp;&middot;&nbsp; <strong>Admission is open</strong></span>
+    <!-- TODO: confirm FLMA's own Montessori Compass and Brightwheel portal URLs before go-live. -->
+    <span class="portal-links">
+      <a href="https://www.montessoricompass.com/login" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Montessori Compass</a>
+      <a href="https://mybrightwheel.com/sign-in" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Brightwheel</a>
+    </span>
   </div>
 
   <header class="site-header">
@@ -440,10 +469,10 @@
           </li>
           <li><a href="/our-approach">Our Approach</a></li>
           <li><a href="/parent-resources">Parent Resources</a></li>
-          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/admission#connect">Contact</a></li>
         </ul>
       </nav>
-      <a href="/tour" class="btn btn-primary">Schedule a Tour</a>
+      <a href="/admission" class="btn btn-primary">Admission Center</a>
     </div>
   </header>
 
@@ -456,7 +485,7 @@
       <p class="lede" style="margin-inline:auto; max-width:60ch;">We keep our pricing simple and our value obvious: warm care, Montessori-trained guides, lunch and snacks, and enrichment built into the week. And because cost should never decide a child&rsquo;s start, we offer need-based financial aid.</p>
       <div class="hero-ctas" style="justify-content:center; margin-top:1.75rem;">
         <a href="#financial-aid" class="btn btn-primary">Apply for Financial Aid</a>
-        <a href="/tour" class="btn btn-secondary">Schedule a Tour</a>
+        <a href="/admission" class="btn btn-secondary">Visit our Admission Center</a>
       </div>
     </div>
   </section>
@@ -622,7 +651,7 @@
         <div class="aid-cta" style="justify-content:center;">
           <!-- TODO: replace href="#" with the Growth Suite financial aid application URL (or embed the widget here). -->
           <a href="#" class="btn btn-orange">Apply for Financial Aid</a>
-          <a href="/tour" class="btn btn-secondary">Schedule a Tour First</a>
+          <a href="/admission" class="btn btn-secondary">Other Ways to Connect</a>
         </div>
         <p class="aid-note">Questions about aid or tuition? Call <a href="tel:+19163519448">(916) 351-9448</a> or email <a href="mailto:flma2010academy@gmail.com">flma2010academy@gmail.com</a>.</p>
       </div>
@@ -631,11 +660,11 @@
 
   <section class="cta-band">
     <div class="container">
-      <span class="eyebrow">Come Visit</span>
-      <h2>See the value in person.</h2>
-      <p class="lede">The best way to understand what tuition buys is to walk the classrooms and meet the guides. Tours are available Monday through Friday.</p>
+      <span class="eyebrow">Connect With Us</span>
+      <h2>See what tuition includes.</h2>
+      <p class="lede">Walk the classrooms, call us with questions, or start an application when you are ready. Our Admission Center has every option.</p>
       <div class="btns">
-        <a href="/tour" class="btn btn-primary">Schedule a Tour</a>
+        <a href="/admission" class="btn btn-primary">Visit our Admission Center</a>
         <a href="tel:+19163519448" class="btn btn-orange">Call (916) 351-9448</a>
       </div>
     </div>
@@ -663,7 +692,7 @@
             <li><a href="/programs/infant-care">Nido Program</a></li>
             <li><a href="/programs/toddler">Toddler</a></li>
             <li><a href="/programs/pre-k">Children&rsquo;s House</a></li>
-            <li><a href="/programs/kindergarten">Private Kindergarten</a></li>
+            <li><a href="/programs/kindergarten">Kindergarten</a></li>
             <li><a href="/programs/elementary">Elementary</a></li>
           </ul>
         </div>

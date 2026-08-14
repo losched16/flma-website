@@ -96,12 +96,36 @@
 .flma-site .top-banner {
   background: var(--ink);
   color: var(--white);
-  text-align: center;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
   padding: 0.6rem var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
 }
 .flma-site .top-banner strong { color: var(--orange-soft); font-weight: 600; }
+.flma-site .top-banner-msg { grid-column: 2; text-align: center; }
+.flma-site .portal-links {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.flma-site .portal-links a {
+  color: rgba(255, 255, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.flma-site .portal-links a:hover { color: var(--orange-soft); }
+@media (max-width: 860px) {
+  .flma-site .top-banner { grid-template-columns: 1fr; }
+  .flma-site .top-banner-msg, .flma-site .portal-links { grid-column: 1; justify-self: center; }
+}
 
 .flma-site .site-header {
   position: sticky; top: 0; z-index: 100;
@@ -395,6 +419,69 @@
   position: relative;
   z-index: 1;
 }
+.flma-site .connect-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 900px) { .flma-site .connect-grid { grid-template-columns: 1fr; } }
+.flma-site .connect-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.flma-site .connect-card h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+.flma-site .connect-card p { color: var(--text); font-size: 0.97rem; line-height: 1.6; flex: 1; }
+.flma-site .connect-card .btn { align-self: flex-start; margin-top: 0.6rem; }
+
+.flma-site .events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 900px;
+  margin-inline: auto;
+}
+@media (max-width: 760px) { .flma-site .events-grid { grid-template-columns: 1fr; } }
+.flma-site .event-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 1.75rem;
+  display: flex;
+  gap: 1.4rem;
+  align-items: flex-start;
+}
+.flma-site .event-date {
+  flex: none;
+  width: 84px;
+  border-radius: var(--r-sm);
+  background: var(--green-tint);
+  padding: 0.7rem 0.4rem;
+  text-align: center;
+  line-height: 1.15;
+}
+.flma-site .event-month {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--orange);
+}
+.flma-site .event-day {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+.flma-site .event-body h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+.flma-site .event-body p { color: var(--text); font-size: 0.97rem; line-height: 1.6; }
+.flma-site .event-body .btn { margin-top: 0.3rem; }
 @media (max-width: 800px) { .flma-site .steps-grid { grid-template-columns: 1fr; } }
 .flma-site .step { padding-top: 2rem; }
 .flma-site .step-num {
@@ -656,7 +743,12 @@
 <div class="flma-site">
 
   <div class="top-banner">
-    Now Enrolling for the Fall and Spring &nbsp;·&nbsp; <strong>Schedule a tour this week</strong>
+    <span class="top-banner-msg">Now Enrolling for the Fall and Spring &nbsp;&middot;&nbsp; <strong>Admission is open</strong></span>
+    <!-- TODO: confirm FLMA's own Montessori Compass and Brightwheel portal URLs before go-live. -->
+    <span class="portal-links">
+      <a href="https://www.montessoricompass.com/login" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Montessori Compass</a>
+      <a href="https://mybrightwheel.com/sign-in" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Brightwheel</a>
+    </span>
   </div>
 
   <header class="site-header">
@@ -677,10 +769,10 @@
           </li>
           <li><a href="/our-approach">Our Approach</a></li>
           <li><a href="/parent-resources">Parent Resources</a></li>
-          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/admission#connect">Contact</a></li>
         </ul>
       </nav>
-      <a href="/tour" class="btn btn-primary">Schedule a Tour</a>
+      <a href="/admission" class="btn btn-primary">Admission Center</a>
     </div>
   </header>
 
@@ -690,11 +782,11 @@
     <div class="container">
       <div class="program-hero-grid">
         <div>
-          <span class="eyebrow">Admission &middot; Summer &amp; Fall 2026</span>
+          <span class="eyebrow">Admission Center &middot; Summer &amp; Fall 2026</span>
           <h1>Enrollment is open.</h1>
-          <p class="lede">One Montessori community in Folsom, serving children six weeks to twelve years, infants through elementary. Apply in three simple steps, or call us first to schedule a tour.</p>
+          <p class="lede">One Montessori community in Folsom, serving children six weeks to twelve years, infants through elementary. Here is every way to connect with us &mdash; take whichever one fits where you are.</p>
           <div class="hero-ctas" style="margin-top: 1.75rem;">
-            <a href="/tour" class="btn btn-primary">Schedule a Tour</a>
+            <a href="#connect" class="btn btn-primary">See Ways to Connect</a>
           </div>
         </div>
         <div class="program-hero-image">
@@ -719,6 +811,74 @@
     </div>
   </section>
 
+  <section id="connect">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Ways to Connect</span>
+        <h2>Three ways to reach us. All of them work.</h2>
+        <p>Some families want to see a classroom first. Some have one question. Some already know. Start wherever you are &mdash; there is no required first step.</p>
+      </div>
+
+      <div class="connect-grid">
+        <div class="connect-card">
+          <h3>Come see the school</h3>
+          <p>Walk the classrooms while children are working, meet the guides, and get a feel for an ordinary day here. Visits run Monday through Friday.</p>
+          <a href="/tour" class="btn btn-primary">Book a Visit</a>
+        </div>
+        <div class="connect-card">
+          <h3>Ask us anything</h3>
+          <p>Call or email and a real person here will answer &mdash; about ages, schedules, tuition, financial aid, or whether Montessori suits your child.</p>
+          <a href="tel:+19163519448" class="btn btn-secondary">(916) 351-9448</a>
+          <a href="mailto:flma2010academy@gmail.com" class="btn btn-secondary">Email Us</a>
+        </div>
+        <div class="connect-card">
+          <h3>Start an application</h3>
+          <p>Already know this is the right fit, or moving to Folsom from out of the area? Go straight to an application &mdash; no visit required first.</p>
+          <!-- TODO: replace href="#" with the Growth Suite admission application URL. -->
+          <a href="#" class="btn btn-orange">Start an Application</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="open-house" style="background: var(--off-white);">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Open House</span>
+        <h2>Come meet the whole school at once.</h2>
+        <p>Twice a year we open the doors to the wider Folsom community. Walk the classrooms, meet the guides, and bring every question you have. Families already enrolled are welcome too.</p>
+      </div>
+
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-date">
+            <span class="event-month">Jan</span>
+            <span class="event-day">22&ndash;23</span>
+          </div>
+          <div class="event-body">
+            <h3>Winter Open House</h3>
+            <!-- TODO: confirm the year, start and end times, and whether both days run the same hours. -->
+            <p>Two days of open classrooms for families considering FLMA for the coming school year.</p>
+            <!-- TODO: replace the mailto with the Growth Suite open house registration form once it exists. -->
+            <a href="mailto:flma2010academy@gmail.com?subject=Winter%20Open%20House%20RSVP" class="btn btn-primary">RSVP</a>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <span class="event-month">Jun</span>
+            <span class="event-day">TBA</span>
+          </div>
+          <div class="event-body">
+            <h3>Summer Open House</h3>
+            <!-- TODO: confirm the June date and times. -->
+            <p>A second chance to see the school in action, timed for families planning ahead for fall.</p>
+            <a href="mailto:flma2010academy@gmail.com?subject=Summer%20Open%20House%20RSVP" class="btn btn-primary">RSVP</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="steps-section" id="tour">
     <div class="container">
       <div class="section-header">
@@ -730,8 +890,8 @@
       <div class="steps-grid">
         <div class="step">
           <span class="step-num">01</span>
-          <h3>Schedule a tour</h3>
-          <p>We will walk you through the classrooms, introduce you to our teachers, and answer your questions in person.</p>
+          <h3>Connect with us</h3>
+          <p>Book a visit, call us with questions, or start an application right away. Whichever you choose, we pick it up from there.</p>
         </div>
         <div class="step">
           <span class="step-num">02</span>
@@ -746,7 +906,7 @@
       </div>
 
       <div class="text-center mt-3">
-        <a href="tel:+19163519448" class="btn btn-orange">Call (916) 351-9448 to Book a Tour</a>
+        <a href="tel:+19163519448" class="btn btn-orange">Call (916) 351-9448</a>
       </div>
     </div>
   </section>
@@ -772,9 +932,9 @@
 
   <section class="cta-band">
     <div class="container">
-      <span class="eyebrow">Come Visit</span>
-      <h2>Start with a tour.</h2>
-      <p class="lede">A walk through the classrooms tells you more in twenty minutes than any brochure could in a week.</p>
+      <span class="eyebrow">Questions?</span>
+      <h2>We are happy to help.</h2>
+      <p class="lede">Call or email us and a real person here will answer &mdash; no form funnel, no waiting on a callback queue.</p>
       <div class="btns">
         <a href="tel:+19163519448" class="btn btn-primary">Call (916) 351-9448</a>
         <a href="mailto:flma2010academy@gmail.com" class="btn btn-orange">Email Us</a>
@@ -804,7 +964,7 @@
             <li><a href="/programs/infant-care">Nido Program</a></li>
             <li><a href="/programs/toddler">Toddler</a></li>
             <li><a href="/programs/pre-k">Children&rsquo;s House</a></li>
-            <li><a href="/programs/kindergarten">Private Kindergarten</a></li>
+            <li><a href="/programs/kindergarten">Kindergarten</a></li>
             <li><a href="/programs/elementary">Elementary</a></li>
           </ul>
         </div>
