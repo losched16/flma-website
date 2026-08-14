@@ -508,26 +508,17 @@
 .flma-site .prose h3 { font-size: 1.3rem; margin-top: 1.8rem; }
 
 .flma-site .curriculum-section { background: var(--off-white); }
-/* Six tracks so the last two of five cards centre instead of hanging left. */
+/* Same centring approach as the homepage program row: the orphan last
+   row sits centred rather than hanging left. */
 .flma-site .curriculum-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5rem;
 }
-.flma-site .curriculum-grid > .curriculum-card { grid-column: span 2; }
-.flma-site .curriculum-grid > .curriculum-card:nth-child(4) { grid-column: 2 / span 2; }
-.flma-site .curriculum-grid > .curriculum-card:nth-child(5) { grid-column: 4 / span 2; }
-@media (max-width: 980px) {
-  .flma-site .curriculum-grid { grid-template-columns: repeat(4, 1fr); }
-  .flma-site .curriculum-grid > .curriculum-card:nth-child(4) { grid-column: span 2; }
-  .flma-site .curriculum-grid > .curriculum-card:nth-child(5) { grid-column: 2 / span 2; }
-}
-@media (max-width: 640px) {
-  .flma-site .curriculum-grid { grid-template-columns: 1fr; }
-  .flma-site .curriculum-grid > .curriculum-card,
-  .flma-site .curriculum-grid > .curriculum-card:nth-child(4),
-  .flma-site .curriculum-grid > .curriculum-card:nth-child(5) { grid-column: 1 / -1; }
-}
+.flma-site .curriculum-grid .curriculum-card { width: calc((100% - 2 * 1.5rem) / 3); }
+@media (max-width: 980px) { .flma-site .curriculum-grid .curriculum-card { width: calc((100% - 1.5rem) / 2); } }
+@media (max-width: 640px) { .flma-site .curriculum-grid .curriculum-card { width: 100%; } }
 .flma-site .curriculum-card {
   background: var(--white);
   border: 1px solid var(--rule);
@@ -807,7 +798,7 @@
           </li>
           <li><a href="/our-approach">Our Approach</a></li>
           <li><a href="/parent-resources">Parent Resources</a></li>
-          <li><a href="/admission#connect">Contact</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
       <a href="/admission" class="btn btn-primary">Admission Center</a>

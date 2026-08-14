@@ -24,6 +24,7 @@ PAGES = [
     ("gallery/index.html", "/gallery", "Photo Gallery"),
     ("testimonials/index.html", "/testimonials", "Testimonials"),
     ("faqs/index.html", "/faqs", "FAQs"),
+    ("contact/index.html", "/contact", "Contact Us"),
     ("careers/index.html", "/careers", "Careers"),
 ]
 

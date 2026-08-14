@@ -302,6 +302,11 @@
 .flma-site .curriculum-card:nth-child(2n) .icon-wrap { background: var(--orange-tint); color: var(--orange); }
 .flma-site .curriculum-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
 .flma-site .curriculum-card p { font-size: 0.97rem; color: var(--text); line-height: 1.6; margin: 0; }
+.flma-site .curriculum-card.has-img { padding: 0; overflow: hidden; }
+.flma-site .curriculum-card.has-img .card-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--gray-soft); }
+.flma-site .curriculum-card.has-img .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+.flma-site .curriculum-card.has-img:hover .card-img img { transform: scale(1.05); }
+.flma-site .curriculum-card.has-img .card-body { padding: 1.5rem 1.6rem 1.75rem; }
 
 .flma-site .highlight-band {
   background: var(--green-tint);
@@ -645,7 +650,7 @@
           </li>
           <li><a href="/our-approach" class="active">Our Approach</a></li>
           <li><a href="/parent-resources">Parent Resources</a></li>
-          <li><a href="/admission#connect">Contact</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
       <a href="/admission" class="btn btn-primary">Admission Center</a>
@@ -686,52 +691,52 @@
 
       <div class="curriculum-grid cols-3">
 
-        <div class="curriculum-card">
-          <div class="icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h.01M9 12h.01M9 15h.01M9 18h.01M15 9h.01M15 12h.01M15 15h.01M15 18h.01"/></svg>
+        <div class="curriculum-card has-img">
+          <div class="card-img"><img src="/img/approach/practical-life.jpg" alt="A child slicing fruit at a table — practical life work" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Practical Life</h3>
+            <p>Pouring water, buttoning a shirt, sweeping, preparing a snack. Real work that builds coordination, concentration, and independence. To a child, these activities are anything but ordinary.</p>
           </div>
-          <h3>Practical Life</h3>
-          <p>Pouring water, buttoning a shirt, sweeping, preparing a snack. Real work that builds coordination, concentration, and independence. To a child, these activities are anything but ordinary.</p>
         </div>
 
-        <div class="curriculum-card">
-          <div class="icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>
+        <div class="curriculum-card has-img">
+          <div class="card-img"><img src="/img/approach/sensorial.jpg" alt="A child building with the Montessori brown stair" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Sensorial</h3>
+            <p>Materials that isolate one quality at a time &mdash; color, size, texture, sound, weight, shape. Children refine their senses and learn to compare, classify, and organize the world around them.</p>
           </div>
-          <h3>Sensorial</h3>
-          <p>Materials that isolate one quality at a time &mdash; color, size, texture, sound, weight, shape. Children refine their senses and learn to compare, classify, and organize the world around them.</p>
         </div>
 
-        <div class="curriculum-card">
-          <div class="icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <div class="curriculum-card has-img">
+          <div class="card-img"><img src="/img/approach/language.jpg" alt="A child working with movable sandpaper letters" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Language</h3>
+            <p>Textured letters they can feel. Movable alphabets that let them build words before they can write. Rich vocabulary work, stories, and conversation. Reading and writing emerge naturally &mdash; and joyfully.</p>
           </div>
-          <h3>Language</h3>
-          <p>Textured letters they can feel. Movable alphabets that let them build words before they can write. Rich vocabulary work, stories, and conversation. Reading and writing emerge naturally &mdash; and joyfully.</p>
         </div>
 
-        <div class="curriculum-card">
-          <div class="icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+        <div class="curriculum-card has-img">
+          <div class="card-img"><img src="/img/approach/math.jpg" alt="A child arranging colorful shape tiles" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Math</h3>
+            <p>Golden beads that show what &ldquo;a thousand&rdquo; actually looks like. Bead chains for counting, addition, and multiplication. Concrete materials that make abstract concepts click. Children come to love math because they understand it.</p>
           </div>
-          <h3>Math</h3>
-          <p>Golden beads that show what &ldquo;a thousand&rdquo; actually looks like. Bead chains for counting, addition, and multiplication. Concrete materials that make abstract concepts click. Children come to love math because they understand it.</p>
         </div>
 
-        <div class="curriculum-card">
-          <div class="icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v3H5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3h-3V6a4 4 0 0 0-4-4z"/></svg>
+        <div class="curriculum-card has-img">
+          <div class="card-img"><img src="/img/approach/culture-science.jpg" alt="A child completing a Continents of the World puzzle map" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Culture &amp; Science</h3>
+            <p>Puzzle maps of the world. Studies of plants and animals. International celebrations. Music, art, and cooking. Every month brings a new continent to explore and a new way to see the world.</p>
           </div>
-          <h3>Culture &amp; Science</h3>
-          <p>Puzzle maps of the world. Studies of plants and animals. International celebrations. Music, art, and cooking. Every month brings a new continent to explore and a new way to see the world.</p>
         </div>
 
-        <div class="curriculum-card">
-          <div class="icon-wrap">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 9 9"/><circle cx="12" cy="12" r="4"/><path d="M12 16v6"/></svg>
+        <div class="curriculum-card has-img">
+          <div class="card-img"><img src="/img/approach/spanish-french.jpg" alt="Children matching picture and word cards" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Spanish &amp; French</h3>
+            <p>Native-speaking teachers introduce foreign languages through songs, stories, and conversation. Children absorb a second language the same way they learned their first &mdash; by hearing it every day.</p>
           </div>
-          <h3>Spanish &amp; French</h3>
-          <p>Native-speaking teachers introduce foreign languages through songs, stories, and conversation. Children absorb a second language the same way they learned their first &mdash; by hearing it every day.</p>
         </div>
 
       </div>
