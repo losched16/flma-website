@@ -24,6 +24,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const OUT = __dirname;
 const SHELL = path.join(ROOT, 'faqs', 'index.html');
+// GHL rejects any list request asking for more than 50 at a time.
+const PAGE = 50;
 // Canonical URLs must name the real production domain. Vercel provides it at
 // build time; SITE_URL overrides. Guessing here would be worse than omitting
 // the tag, so when neither is set no canonical is written at all.
@@ -353,13 +355,29 @@ async function discoverGhlPosts(headers) {
     `${base}/blogs/site/all?locationId=${encodeURIComponent(location)}&limit=50&skip=0`,
     headers,
   );
-  const blogIds = sites.map((b) => b && (b._id || b.id)).filter(Boolean);
+  // A location can hold more than one blog, and the others are not this site's
+  // — GHL_BLOG names the one to publish. Without it every blog is read, which
+  // is right for the common case of exactly one.
+  const wanted = (process.env.GHL_BLOG || '').trim().toLowerCase();
+  const chosen = wanted
+    ? sites.filter((b) => String(b && b.name || '').trim().toLowerCase() === wanted
+      || String(b && (b._id || b.id)) === process.env.GHL_BLOG.trim())
+    : sites;
+
+  if (wanted && !chosen.length) {
+    console.warn(`no blog called "${process.env.GHL_BLOG}" on this location. Found: `
+      + `${sites.map((b) => b && b.name).filter(Boolean).join(', ') || '(none named)'}`);
+    return [];
+  }
+
+  const blogIds = chosen.map((b) => b && (b._id || b.id)).filter(Boolean);
 
   if (!blogIds.length) {
     console.warn('no blogs found on this location — create one in Growth Suite under Sites → Blogs.');
     return [];
   }
-  console.log(`found ${blogIds.length} blog(s) on location ${location}`);
+  console.log(`reading ${blogIds.length} of ${sites.length} blog(s) on location ${location}`
+    + `${wanted ? `: ${process.env.GHL_BLOG}` : ''}`);
 
   // Posts carry author and category ids, not names. Resolve them once here so
   // the templates have something to print. A failure is not fatal: the byline
@@ -371,7 +389,7 @@ async function discoverGhlPosts(headers) {
   ].map(async ([endpoint, into]) => {
     try {
       const rows = await fetchAllPages(
-        `${base}${endpoint}?locationId=${encodeURIComponent(location)}&limit=100&offset=0`,
+        `${base}${endpoint}?locationId=${encodeURIComponent(location)}&limit=${PAGE}&offset=0`,
         headers,
       );
       rows.forEach((row) => {
@@ -390,7 +408,7 @@ async function discoverGhlPosts(headers) {
   for (const blogId of blogIds) {
     posts.push(...await fetchAllPages(
       `${base}/blogs/posts/all?locationId=${encodeURIComponent(location)}`
-      + `&blogId=${encodeURIComponent(blogId)}&limit=100&offset=0`,
+      + `&blogId=${encodeURIComponent(blogId)}&limit=${PAGE}&offset=0`,
       headers,
     ));
   }

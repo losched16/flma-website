@@ -33,6 +33,7 @@ what Growth Suite actually holds.
 |---|---|
 | `GHL_LOCATION_ID` | the sub-account location id |
 | `BLOG_API_TOKEN` | a Private Integration token with blog read scope (`pit-...`) |
+| `GHL_BLOG` | which blog to publish, by name — **required** when the location has more than one, or the others' posts land on this site too |
 
 The build finds the location's blogs itself and pulls every published post, so
 there is no blog id to look up. Drafts and scheduled posts are skipped, and a
@@ -163,6 +164,11 @@ Posts are matched by slug, so a second run updates rather than duplicates and a
 partial failure is safe to retry. Nothing is ever deleted. The blog, author and
 category have to exist in Growth Suite first — the script reads their ids and
 fails with GHL's own message if they don't.
+
+If the location holds more than one blog, author or category, the script stops
+and lists them rather than guessing; `--blog "FLMA Blog"` (and `--author`,
+`--category`) says which. Picking the first silently is how forty posts end up
+somewhere nobody meant to put them.
 
 The images still point at the old domain and break the day it comes down.
 `images.txt` lists them for a bulk download and re-upload to Growth Suite.

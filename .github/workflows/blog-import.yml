@@ -23,16 +23,28 @@ on:
         description: 'How many posts to push (0 = all 40)'
         type: string
         default: '1'
+      blog:
+        description: 'Which blog to post into — the location has more than one'
+        type: string
+        default: 'FLMA Blog'
+      author:
+        description: 'Author name (leave blank if there is only one)'
+        type: string
+        default: ''
+      category:
+        description: 'Category name (leave blank if there is only one)'
+        type: string
+        default: ''
 
 jobs:
   import:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Check the credentials are set
         env:
@@ -52,9 +64,16 @@ jobs:
         env:
           GHL_LOCATION_ID: ${{ secrets.GHL_LOCATION_ID }}
           BLOG_API_TOKEN: ${{ secrets.BLOG_API_TOKEN }}
+          # Passed as env rather than interpolated into the shell line, so a
+          # name with a quote or a space in it cannot break the command.
+          DRY_RUN: ${{ inputs.dry_run }}
+          LIMIT: ${{ inputs.limit }}
+          GHL_BLOG: ${{ inputs.blog }}
+          GHL_AUTHOR: ${{ inputs.author }}
+          GHL_CATEGORY: ${{ inputs.category }}
         run: |
-          flags=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then flags="$flags --dry-run"; fi
-          if [ "${{ inputs.limit }}" != "0" ]; then flags="$flags --limit ${{ inputs.limit }}"; fi
-          echo "node blog/ghl-push.js$flags"
-          node blog/ghl-push.js $flags
+          set --
+          if [ "$DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi
+          if [ -n "$LIMIT" ] && [ "$LIMIT" != "0" ]; then set -- "$@" --limit "$LIMIT"; fi
+          echo "node blog/ghl-push.js $*"
+          node blog/ghl-push.js "$@"

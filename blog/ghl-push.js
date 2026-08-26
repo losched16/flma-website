@@ -6,6 +6,7 @@
  *   node blog/ghl-push.js                      # actually create them
  *   node blog/ghl-push.js --only some-slug     # one post, to test the shape
  *   node blog/ghl-push.js --limit 3            # the first few, to test the shape
+ *   node blog/ghl-push.js --blog "FLMA Blog"   # when the location has several
  *
  * Env (same two the site build already uses, plus nothing else):
  *   GHL_LOCATION_ID   the sub-account location id
@@ -34,6 +35,14 @@ const DRY = flag('--dry-run');
 const ONLY = value('--only', '');
 const LIMIT = Number(value('--limit', '0')) || 0;
 const IN = path.resolve(ROOT, value('--in', 'blog/import/posts.json'));
+// Which blog / author / category to post under, by name or id. Only needed
+// when the location has more than one of something.
+const BLOG = value('--blog', process.env.GHL_BLOG || '');
+const AUTHOR = value('--author', process.env.GHL_AUTHOR || '');
+const CATEGORY = value('--category', process.env.GHL_CATEGORY || '');
+
+// GHL rejects any list request asking for more than 50 at a time.
+const PAGE = 50;
 
 const BASE = (process.env.GHL_API_BASE || 'https://services.leadconnectorhq.com').replace(/\/$/, '');
 const LOCATION = process.env.GHL_LOCATION_ID || '';
@@ -77,6 +86,47 @@ function list(data, ...keys) {
 
 const idOf = (x) => x && (x._id || x.id);
 
+/**
+ * Pick one blog / author / category out of what the location has.
+ *
+ * Silently taking the first is how forty posts end up in the wrong blog, so
+ * with more than one and no name given this stops and prints the options.
+ * Matching is on name or id, case-insensitively.
+ */
+function choose(rows, wanted, label, nameOf, flagName) {
+  if (!rows.length) {
+    if (label === 'blog') {
+      console.error('this location has no blog yet. Create one in Growth Suite (Sites → Blogs) and run this again.');
+      process.exit(1);
+    }
+    console.log(`  ${label}: none found — posts will be sent without one`);
+    return null;
+  }
+
+  if (wanted) {
+    const want = wanted.trim().toLowerCase();
+    const hit = rows.find((r) => String(nameOf(r) || '').trim().toLowerCase() === want)
+      || rows.find((r) => String(idOf(r)) === wanted.trim());
+    if (!hit) {
+      console.error(`no ${label} called "${wanted}" on this location. Found:`);
+      rows.forEach((r) => console.error(`  - ${nameOf(r) || '(unnamed)'}   ${idOf(r)}`));
+      process.exit(1);
+    }
+    console.log(`  ${label}: ${nameOf(hit)}`);
+    return hit;
+  }
+
+  if (rows.length > 1) {
+    console.error(`this location has ${rows.length} ${label}s, so which one is not obvious:`);
+    rows.forEach((r) => console.error(`  - ${nameOf(r) || '(unnamed)'}   ${idOf(r)}`));
+    console.error(`re-run with ${flagName} "<name>" to say which.`);
+    process.exit(1);
+  }
+
+  console.log(`  ${label}: ${nameOf(rows[0])}`);
+  return rows[0];
+}
+
 // ---------- main -------------------------------------------------------------
 (async () => {
   if (!fs.existsSync(IN)) {
@@ -109,22 +159,22 @@ const idOf = (x) => x && (x._id || x.id);
     console.error('this location has no blog yet. Create one in Growth Suite (Sites → Blogs) and run this again.');
     process.exit(1);
   }
-  const blogId = idOf(sites[0]);
-  console.log(`  blog: ${sites[0].name || blogId}${sites.length > 1 ? ` (of ${sites.length}; using the first)` : ''}`);
+  const blog = choose(sites, BLOG, 'blog', (s) => s.name, '--blog');
+  const blogId = idOf(blog);
 
-  const authors = list(await api('GET', `/blogs/authors?locationId=${encodeURIComponent(LOCATION)}&limit=100&offset=0`), 'authors');
-  const authorId = idOf(authors[0]);
-  console.log(`  author: ${authors.length ? (authors[0].name || authorId) : 'none found — posts will be sent without one'}`);
+  const authors = list(await api('GET', `/blogs/authors?locationId=${encodeURIComponent(LOCATION)}&limit=${PAGE}&offset=0`), 'authors');
+  const author = choose(authors, AUTHOR, 'author', (a) => a.name, '--author');
+  const authorId = idOf(author);
 
-  const categories = list(await api('GET', `/blogs/categories?locationId=${encodeURIComponent(LOCATION)}&limit=100&offset=0`), 'categories');
-  const categoryIds = categories.length ? [idOf(categories[0])] : [];
-  console.log(`  category: ${categories.length ? (categories[0].label || categories[0].name) : 'none found — posts will be sent without one'}`);
+  const categories = list(await api('GET', `/blogs/categories?locationId=${encodeURIComponent(LOCATION)}&limit=${PAGE}&offset=0`), 'categories');
+  const category = choose(categories, CATEGORY, 'category', (c) => c.label || c.name, '--category');
+  const categoryIds = category ? [idOf(category)] : [];
 
   // Anything already there is updated in place, so a re-run never duplicates.
   const existing = new Map();
   try {
     const current = list(
-      await api('GET', `/blogs/posts/all?locationId=${encodeURIComponent(LOCATION)}&blogId=${encodeURIComponent(blogId)}&limit=100&offset=0`),
+      await api('GET', `/blogs/posts/all?locationId=${encodeURIComponent(LOCATION)}&blogId=${encodeURIComponent(blogId)}&limit=${PAGE}&offset=0`),
       'blogs',
     );
     current.forEach((p) => { if (p && p.urlSlug) existing.set(p.urlSlug, idOf(p)); });
