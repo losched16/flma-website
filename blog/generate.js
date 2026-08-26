@@ -289,43 +289,84 @@ async function fetchPage(url, headers) {
   return unwrap(await res.json());
 }
 
+async function fetchAllPages(api, headers) {
+  const url = new URL(api);
+  const limit = Number(url.searchParams.get('limit')) || 0;
+  let offset = Number(url.searchParams.get('offset')) || 0;
+  const collected = [];
+
+  // GHL caps each response at `limit`; keep paging while it returns full ones
+  // so post 11 onward doesn't quietly vanish from the site.
+  for (let page = 0; page < 20; page++) {
+    if (limit) url.searchParams.set('offset', String(offset));
+    const batch = await fetchPage(url.toString(), headers);
+    collected.push(...batch);
+    if (!limit || batch.length < limit) break;
+    offset += limit;
+  }
+  return collected;
+}
+
+// Find the location's blogs, so nobody has to look up a blog id by hand and
+// paste it into an environment variable.
+async function discoverGhlPosts(headers) {
+  const base = process.env.GHL_API_BASE || 'https://services.leadconnectorhq.com';
+  const location = process.env.GHL_LOCATION_ID;
+
+  const sites = await fetchAllPages(
+    `${base}/blogs/site/all?locationId=${encodeURIComponent(location)}&limit=50&skip=0`,
+    headers,
+  );
+  const blogIds = sites.map((b) => b && (b._id || b.id)).filter(Boolean);
+
+  if (!blogIds.length) {
+    console.warn('no blogs found on this location — create one in Growth Suite under Sites → Blogs.');
+    return [];
+  }
+  console.log(`found ${blogIds.length} blog(s) on location ${location}`);
+
+  const posts = [];
+  for (const blogId of blogIds) {
+    posts.push(...await fetchAllPages(
+      `${base}/blogs/posts/all?locationId=${encodeURIComponent(location)}`
+      + `&blogId=${encodeURIComponent(blogId)}&limit=100&offset=0`,
+      headers,
+    ));
+  }
+  return posts;
+}
+
 async function loadPosts() {
   if (useSample) {
     const file = path.join(__dirname, 'posts.sample.json');
     console.log('using sample posts:', file);
     return JSON.parse(fs.readFileSync(file, 'utf8')).posts || [];
   }
+
   const api = process.env.BLOG_API;
-  if (!api) {
-    console.warn('BLOG_API not set — writing the blog index in its empty state.');
+  const token = process.env.BLOG_API_TOKEN;
+  const location = process.env.GHL_LOCATION_ID;
+
+  if (!api && !(token && location)) {
+    console.warn('no blog source configured — set GHL_LOCATION_ID and BLOG_API_TOKEN '
+      + '(or BLOG_API). Writing the blog index in its empty state.');
     return [];
   }
+
+  const headers = { accept: 'application/json' };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+    headers.Version = process.env.BLOG_API_VERSION || '2021-07-28';
+  }
+
   try {
-    const headers = { accept: 'application/json' };
-    // Set when reading the GHL blog API directly rather than through a
-    // middleware endpoint that already handles auth.
-    if (process.env.BLOG_API_TOKEN) {
-      headers.Authorization = `Bearer ${process.env.BLOG_API_TOKEN}`;
-      headers.Version = process.env.BLOG_API_VERSION || '2021-07-28';
-    }
-
-    const url = new URL(api);
-    const limit = Number(url.searchParams.get('limit')) || 0;
-    let offset = Number(url.searchParams.get('offset')) || 0;
-    const collected = [];
-
-    // GHL caps each response at `limit`; keep paging while it returns full ones
-    // so post 11 onward doesn't quietly vanish from the site.
-    for (let page = 0; page < 20; page++) {
-      if (limit) url.searchParams.set('offset', String(offset));
-      const batch = await fetchPage(url.toString(), headers);
-      collected.push(...batch);
-      if (!limit || batch.length < limit) break;
-      offset += limit;
-    }
-
-    console.log(`fetched ${collected.length} post(s) from ${url.origin}${url.pathname}`);
-    return collected;
+    // An explicit BLOG_API wins, so a middleware endpoint or a hand-built GHL
+    // URL can still override the discovery path.
+    const posts = api
+      ? await fetchAllPages(api, headers)
+      : await discoverGhlPosts(headers);
+    console.log(`fetched ${posts.length} post(s)`);
+    return posts;
   } catch (err) {
     // A broken feed must not take the whole site's deploy down with it.
     console.error('could not read the blog feed:', err.message);

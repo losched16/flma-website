@@ -26,33 +26,32 @@ what Growth Suite actually holds.
 
 ## Wiring it up
 
-**1. Expose the posts.** Read the GHL blog API directly (see below), or point
-`BLOG_API` at a Growth Suite endpoint (`/api/website/blog/{locationId}`,
-matching the existing gallery endpoint).
+**1. Point it at Growth Suite.** Set two variables in Vercel
+(Settings → Environment Variables), for all environments:
 
-Reading GHL directly needs a Private Integration token with blog read scope,
-the location id, and the blog id:
+| Variable | Value |
+|---|---|
+| `GHL_LOCATION_ID` | the sub-account location id |
+| `BLOG_API_TOKEN` | a Private Integration token with blog read scope (`pit-...`) |
 
-```
-BLOG_API=https://services.leadconnectorhq.com/blogs/posts/all?locationId=<loc>&blogId=<blog>&limit=100&offset=0
-BLOG_API_TOKEN=pit-...
-```
+The build finds the location's blogs itself and pulls every published post, so
+there is no blog id to look up. Drafts and scheduled posts are skipped, and a
+library larger than one page is paged through rather than truncated.
 
-Keep `limit` in the URL — the generator pages through the results using it, so
-without it only the first page of posts reaches the site. GHL's field names
-(`urlSlug`, `rawHTML`, `imageUrl`, `status: PUBLISHED`) are mapped
-automatically, as is the plain shape below.
+**2. Optional overrides.**
 
-**2. Set the environment variables** in Vercel → Settings → Environment Variables:
+| Variable | Purpose |
+|---|---|
+| `BLOG_API` | Read one explicit URL instead of discovering blogs - a middleware endpoint, or a hand-built GHL URL. Keep `limit` in it so paging works. |
+| `GHL_API_BASE` | Non-default API host. Defaults to `https://services.leadconnectorhq.com`. |
+| `BLOG_API_VERSION` | GHL API version header. Defaults to `2021-07-28`. |
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `BLOG_API` | yes | Full URL returning the posts payload |
-| `BLOG_API_TOKEN` | only for direct GHL | Bearer token |
-| `BLOG_API_VERSION` | no | GHL API version header, defaults to `2021-07-28` |
+With nothing configured - or if the token is rejected, or the feed is
+unreachable - the build writes the index in its empty state and exits 0. A blog
+problem can never take the site's deploy down with it.
 
-Without `BLOG_API` the build still succeeds and writes the index in its empty
-state — a missing feed never takes the site down with it.
+The token is a live credential: it belongs in Vercel's environment variables
+only, never in this repo.
 
 **3. Rebuild on publish.** Create a Vercel Deploy Hook
 (Settings → Git → Deploy Hooks) and have a Growth Suite workflow POST to it when
