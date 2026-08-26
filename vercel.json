@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node blog/generate.js",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [

@@ -1,0 +1,305 @@
+#!/usr/bin/env node
+/**
+ * Build the blog into static HTML.
+ *
+ * Posts are authored in Growth Suite. This reads them from the website API
+ * (same host the gallery already uses) and writes real HTML files, so every
+ * post is a normal indexable page rather than something assembled in the
+ * browser after load.
+ *
+ *   node blog/generate.js                 # live: reads BLOG_API
+ *   node blog/generate.js --sample        # local preview from posts.sample.json
+ *
+ * Env:
+ *   BLOG_API         full URL returning the posts payload (see README.md)
+ *   BLOG_API_TOKEN   optional bearer token, for reading the GHL API directly
+ *   BLOG_API_VERSION optional GHL API version header (default 2021-07-28)
+ *
+ * With no BLOG_API and no --sample, it writes the index in its empty state
+ * and exits 0, so a deploy never fails just because the feed is unreachable.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.join(__dirname, '..');
+const OUT = __dirname;
+const SHELL = path.join(ROOT, 'faqs', 'index.html');
+const SITE = 'https://folsomlakemontessori.com';
+
+const args = process.argv.slice(2);
+const useSample = args.includes('--sample');
+
+// ---------- helpers ----------------------------------------------------------
+const esc = (s = '') => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+const stripTags = (s = '') => String(s).replace(/<[^>]*>/g, ' ')
+  .replace(/\s+/g, ' ').trim();
+
+function formatDate(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-US', {
+    month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+  });
+}
+
+function excerptOf(post) {
+  if (post.excerpt) return stripTags(post.excerpt);
+  const text = stripTags(post.content || '');
+  return text.length > 180 ? text.slice(0, 177).trimEnd() + '…' : text;
+}
+
+// ---------- page shell -------------------------------------------------------
+// Reuse a real page so the blog inherits the site's header, footer, fonts and
+// tokens verbatim, and keeps inheriting them whenever those change.
+const shellHtml = fs.readFileSync(SHELL, 'utf8');
+
+const BLOG_CSS = `
+/* ---- blog ---- */
+.flma-site .post-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.flma-site .post-card {
+  width: calc((100% - 2 * 1.75rem) / 3);
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: all .2s;
+}
+@media (max-width: 980px) { .flma-site .post-card { width: calc((100% - 1.75rem) / 2); } }
+@media (max-width: 640px) { .flma-site .post-card { width: 100%; } }
+.flma-site .post-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -15px rgba(134,189,64,0.3);
+}
+.flma-site .post-card-art { aspect-ratio: 16 / 10; overflow: hidden; background: var(--green-tint); }
+.flma-site .post-card-art img { width: 100%; height: 100%; object-fit: cover; }
+.flma-site .post-card-body { padding: 1.5rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+.flma-site .post-meta {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 0.6rem;
+}
+.flma-site .post-meta .sep { color: var(--rule); margin: 0 0.45rem; }
+.flma-site .post-meta .post-date { color: var(--text-muted); white-space: nowrap; }
+.flma-site .post-card h2 { font-size: 1.3rem; line-height: 1.2; margin-bottom: 0.5rem; }
+.flma-site .post-card p { font-size: 0.95rem; line-height: 1.6; color: var(--text); flex: 1; }
+.flma-site .post-card .post-cue { font-size: 0.85rem; font-weight: 600; color: var(--green-darker); margin-top: 0.9rem; }
+
+.flma-site .post-empty {
+  max-width: 34em;
+  margin-inline: auto;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.flma-site .post-header { max-width: 42em; margin-inline: auto; text-align: center; }
+.flma-site .post-header h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); margin-bottom: 1rem; }
+.flma-site .post-byline { color: var(--text-muted); font-size: 0.95rem; }
+.flma-site .post-hero-img {
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.flma-site .post-body { max-width: 38em; margin-inline: auto; }
+.flma-site .post-body p { font-size: 1.08rem; line-height: 1.75; color: var(--text); margin-bottom: 1.3rem; }
+.flma-site .post-body h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: 2.5rem; margin-bottom: 1rem; }
+.flma-site .post-body h3 { font-size: 1.3rem; margin-top: 2rem; margin-bottom: 0.7rem; }
+.flma-site .post-body ul, .flma-site .post-body ol { margin: 0 0 1.3rem 1.3rem; }
+.flma-site .post-body li { margin-bottom: 0.5rem; line-height: 1.7; }
+.flma-site .post-body img { border-radius: var(--r-md); margin: 2rem 0; }
+.flma-site .post-body blockquote {
+  border-left: 3px solid var(--green);
+  padding-left: 1.3rem;
+  margin: 2rem 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.flma-site .post-back { text-align: center; margin-top: 3rem; }
+`;
+
+function renderShell({ title, description, canonical, main }) {
+  let html = shellHtml;
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+  html = html.replace(/<meta name="description" content="[\s\S]*?">/,
+    `<meta name="description" content="${esc(description)}">`);
+  html = html.replace(/<meta property="og:title" content="[\s\S]*?">/,
+    `<meta property="og:title" content="${esc(title)}">`);
+  html = html.replace(/<meta property="og:description" content="[\s\S]*?">/,
+    `<meta property="og:description" content="${esc(description)}">`);
+  html = html.replace('<meta property="og:type" content="website">',
+    `<meta property="og:type" content="website">\n<link rel="canonical" href="${esc(canonical)}">`);
+
+  html = html.replace('</style>', `${BLOG_CSS}\n</style>`);
+
+  // The shell's own nav highlight belongs to the page it came from.
+  html = html.replace(/ class="active"/g, '');
+
+  const start = html.indexOf('<main>');
+  const end = html.indexOf('</main>');
+  if (start === -1 || end === -1) throw new Error('shell has no <main> block');
+  return html.slice(0, start + '<main>'.length) + '\n' + main + '\n  ' + html.slice(end);
+}
+
+// ---------- page bodies ------------------------------------------------------
+const CTA_BAND = `
+  <section class="cta-band">
+    <div class="container">
+      <span class="eyebrow">Connect With Us</span>
+      <h2>Come see it in person.</h2>
+      <p class="lede">Reading about a Montessori classroom only goes so far. Visit us, call with questions, or start an application whenever you are ready.</p>
+      <div class="btns">
+        <a href="/admission" class="btn btn-primary">Visit our Admission Center</a>
+        <a href="tel:+19163519448" class="btn btn-orange">Call (916) 351-9448</a>
+      </div>
+    </div>
+  </section>`;
+
+function renderIndex(posts) {
+  const cards = posts.map((p) => `
+        <a href="/blog/${esc(p.slug)}" class="post-card">
+          ${p.image ? `<div class="post-card-art"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || '')}" loading="lazy"></div>` : ''}
+          <div class="post-card-body">
+            <div class="post-meta">${p.category ? esc(p.category) : 'Notes'}<span class="sep">·</span><span class="post-date">${esc(formatDate(p.publishedAt))}</span></div>
+            <h2>${esc(p.title)}</h2>
+            <p>${esc(excerptOf(p))}</p>
+            <span class="post-cue">Read more &rarr;</span>
+          </div>
+        </a>`).join('\n');
+
+  const body = posts.length ? `
+      <div class="post-grid">
+${cards}
+      </div>` : `
+      <div class="post-empty">
+        <p>New posts are on the way. In the meantime, the best look at our classrooms is an in-person visit.</p>
+        <a href="/admission" class="btn btn-primary" style="margin-top:1rem;">Visit our Admission Center</a>
+      </div>`;
+
+  return `
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">From Our Classrooms</span>
+      <h1>Notes from Folsom Lake Montessori</h1>
+      <p class="lede">Montessori explained by the people who practice it every day &mdash; what the materials do, how children grow into them, and what it looks like at home.</p>
+    </div>
+  </section>
+
+  <section style="padding-top: clamp(2.5rem, 5vw, 4rem);">
+    <div class="container">${body}
+    </div>
+  </section>
+${CTA_BAND}`;
+}
+
+function renderPost(post) {
+  return `
+  <section class="page-hero">
+    <div class="container">
+      <div class="post-header">
+        <div class="post-meta">${post.category ? esc(post.category) : 'Notes'}<span class="sep">·</span><span class="post-date">${esc(formatDate(post.publishedAt))}</span></div>
+        <h1>${esc(post.title)}</h1>
+        ${post.author ? `<p class="post-byline">By ${esc(post.author)}</p>` : ''}
+      </div>
+      ${post.image ? `<div class="post-hero-img"><img src="${esc(post.image)}" alt="${esc(post.imageAlt || '')}"></div>` : ''}
+    </div>
+  </section>
+
+  <section style="padding-top: clamp(2rem, 4vw, 3rem);">
+    <div class="container">
+      <div class="post-body">
+${post.content || ''}
+      </div>
+      <div class="post-back"><a href="/blog" class="btn btn-secondary">&larr; All posts</a></div>
+    </div>
+  </section>
+${CTA_BAND}`;
+}
+
+// ---------- fetch ------------------------------------------------------------
+async function loadPosts() {
+  if (useSample) {
+    const file = path.join(__dirname, 'posts.sample.json');
+    console.log('using sample posts:', file);
+    return JSON.parse(fs.readFileSync(file, 'utf8')).posts || [];
+  }
+  const api = process.env.BLOG_API;
+  if (!api) {
+    console.warn('BLOG_API not set — writing the blog index in its empty state.');
+    return [];
+  }
+  try {
+    const headers = { accept: 'application/json' };
+    // Set when reading the GHL blog API directly rather than through a
+    // middleware endpoint that already handles auth.
+    if (process.env.BLOG_API_TOKEN) {
+      headers.Authorization = `Bearer ${process.env.BLOG_API_TOKEN}`;
+      headers.Version = process.env.BLOG_API_VERSION || '2021-07-28';
+    }
+    const res = await fetch(api, { headers });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    const data = await res.json();
+    const posts = Array.isArray(data) ? data : data.posts || [];
+    console.log(`fetched ${posts.length} posts from ${api}`);
+    return posts;
+  } catch (err) {
+    // A broken feed must not take the whole site's deploy down with it.
+    console.error('could not read the blog feed:', err.message);
+    console.error('writing the index in its empty state instead.');
+    return [];
+  }
+}
+
+// ---------- main -------------------------------------------------------------
+(async () => {
+  const all = await loadPosts();
+  const posts = all
+    .filter((p) => p && p.slug && p.title)
+    .filter((p) => p.status === undefined || p.status === 'published')
+    .sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
+
+  if (all.length !== posts.length) {
+    console.log(`skipped ${all.length - posts.length} post(s): unpublished or missing a slug/title`);
+  }
+
+  fs.writeFileSync(path.join(OUT, 'index.html'), renderShell({
+    title: 'Blog — Folsom Lake Montessori Academy',
+    description: 'Montessori explained by the guides who practice it — the materials, the classrooms, and what it looks like at home.',
+    canonical: `${SITE}/blog`,
+    main: renderIndex(posts),
+  }));
+
+  for (const post of posts) {
+    const dir = path.join(OUT, post.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), renderShell({
+      title: `${post.seoTitle || post.title} — Folsom Lake Montessori Academy`,
+      description: post.seoDescription || excerptOf(post),
+      canonical: `${SITE}/blog/${post.slug}`,
+      main: renderPost(post),
+    }));
+  }
+
+  console.log(`wrote /blog and ${posts.length} post page(s)`);
+})();

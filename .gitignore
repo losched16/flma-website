@@ -6,3 +6,7 @@
 content-review/content.json
 content-review/node_modules
 content-review/package*.json
+
+# blog pages are generated at build time from Growth Suite
+blog/index.html
+blog/*/index.html

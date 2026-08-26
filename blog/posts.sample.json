@@ -1,0 +1,41 @@
+{
+  "_comment": "Local preview only — never deployed. Shows the shape the Growth Suite blog endpoint must return, so the site build and the API can be developed independently. Run: node blog/generate.js --sample",
+  "posts": [
+    {
+      "slug": "what-the-pink-tower-is-actually-teaching",
+      "title": "What the Pink Tower is actually teaching",
+      "excerpt": "It looks like stacking blocks. What your child is really building is the ability to see difference — the same skill that later sorts letters from letters and numbers from numbers.",
+      "category": "In the Classroom",
+      "author": "Folsom Lake Montessori",
+      "publishedAt": "2026-08-04",
+      "status": "published",
+      "image": "/img/approach/sensorial.jpg",
+      "imageAlt": "A child working with Montessori sensorial materials",
+      "content": "<p>Walk past a Children's House classroom and you will see a three-year-old carrying one pink cube at a time across the room, making ten trips to build a tower they will take apart five minutes later. It looks inefficient. It is the opposite.</p><h2>One thing changes at a time</h2><p>The ten cubes of the Pink Tower differ in exactly one way: size. Same color, same material, same weight distribution. That isolation is deliberate. A child comparing them cannot be distracted by anything else, so the only judgement available is <em>bigger</em> or <em>smaller</em>.</p><p>This is how every sensorial material works. The Brown Stair isolates width. The Red Rods isolate length. The Color Tablets isolate hue. Each one hands the child a single question and enough repetition to answer it.</p><h2>Why it matters later</h2><p>The child who has spent months noticing fine gradations of size is the child who later notices that <strong>b</strong> and <strong>d</strong> are not the same shape, and that 6 and 9 are not the same number. Visual discrimination is not a reading skill or a math skill. It is the skill underneath both.</p><blockquote>The senses, being explorers of the world, open the way to knowledge.</blockquote><p>So when your child tells you they played with the pink blocks today, they did. They also spent forty minutes training the eye that will teach them to read.</p>"
+    },
+    {
+      "slug": "why-we-do-not-say-good-job",
+      "title": "Why we don't say \"good job\"",
+      "excerpt": "Praise feels like encouragement. Used constantly, it quietly teaches a child to work for your reaction instead of their own satisfaction. Here's what our guides say instead.",
+      "category": "Montessori at Home",
+      "author": "Folsom Lake Montessori",
+      "publishedAt": "2026-07-21",
+      "status": "published",
+      "image": "/img/approach/practical-life.jpg",
+      "imageAlt": "A child pouring water during practical life work",
+      "content": "<p>A child finishes pouring water from one pitcher to another without spilling. They look up. The adult says \"good job!\" The child smiles and moves on.</p><p>Nothing went wrong there. But repeat it a few hundred times and something shifts: the child begins looking up <em>before</em> they have finished, checking whether you noticed.</p><h2>What we say instead</h2><ul><li><strong>Describe what you see.</strong> \"You carried that all the way across the room without spilling.\"</li><li><strong>Name the effort, not the result.</strong> \"You worked on that for a long time.\"</li><li><strong>Ask a real question.</strong> \"How did you figure out where to hold it?\"</li><li><strong>Sometimes, say nothing.</strong> A child deep in concentration does not need an audience.</li></ul><h2>This is not about withholding warmth</h2><p>Our classrooms are affectionate places. The point is not to be sparing with encouragement — it is to make sure a child's satisfaction comes from the work itself, because that is the version that keeps going when no adult is watching.</p><p>Try describing instead of praising for a week at home. Most parents notice the same thing: the child talks more about what they did, and looks up less to check.</p>"
+    },
+    {
+      "slug": "the-three-hour-work-cycle",
+      "title": "The three-hour work cycle, and why we protect it",
+      "excerpt": "The single most unusual thing about a Montessori morning is what doesn't happen: no bell, no transitions, no interruptions. Here's why that matters more than any material on the shelf.",
+      "category": "Our Approach",
+      "author": "Folsom Lake Montessori",
+      "publishedAt": "2026-07-08",
+      "status": "published",
+      "image": "/img/approach/math.jpg",
+      "imageAlt": "A child working with the Montessori golden bead material",
+      "content": "<p>From 8:30 to 11:00 every morning, our Children's House classroom does not stop. There is no circle time in the middle, no scheduled snack that pulls everyone to the same table, no transition bell. Children choose work, do it for as long as it holds them, put it away, and choose again.</p><h2>Concentration has a shape</h2><p>Dr. Montessori observed that a child's morning follows a curve. Early work tends to be easy and familiar. Then comes a restless stretch that looks, to an adult, like the moment to intervene. If nobody interrupts, that restlessness resolves into the deepest concentration of the day.</p><p>An adult who steps in during the restless middle — with a well-meant activity, a snack, a transition — ends the curve before it peaks. The child never reaches the part that matters.</p><h2>What it asks of the guide</h2><p>Mostly, restraint. Our guides spend the work cycle observing, giving individual lessons at the moment a child is ready, and otherwise staying out of the way. It is harder than leading a group activity, and it is the whole job.</p><p>You can see it for yourself. Visits run Monday through Friday, and mid-morning is the honest time to come.</p>"
+    }
+  ]
+}
