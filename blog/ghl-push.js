@@ -35,6 +35,8 @@ const value = (name, fallback) => {
 const DRY = flag('--dry-run');
 // Read the library back and report which fields survived the round trip.
 const AUDIT = flag('--audit');
+// Find which field the API is rejecting, by removing them one at a time.
+const PROBE = flag('--probe');
 const ONLY = value('--only', '');
 const LIMIT = Number(value('--limit', '0')) || 0;
 const IN = path.resolve(ROOT, value('--in', 'blog/import/posts.json'));
@@ -43,6 +45,10 @@ const IN = path.resolve(ROOT, value('--in', 'blog/import/posts.json'));
 const BLOG = value('--blog', process.env.GHL_BLOG || '');
 const AUTHOR = value('--author', process.env.GHL_AUTHOR || '');
 const CATEGORY = value('--category', process.env.GHL_CATEGORY || '');
+// Post without an author or a category. Both are optional to GHL, and a stale
+// id for either is enough to reject the whole create.
+const NO_AUTHOR = flag('--no-author');
+const NO_CATEGORY = flag('--no-category');
 
 // GHL rejects any list request asking for more than 50 at a time.
 const PAGE = 50;
@@ -70,9 +76,15 @@ async function api(method, pathname, body) {
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch (_) { data = { raw: text }; }
   if (!res.ok) {
-    // GHL's own message is far more useful than anything invented here.
-    const msg = (data && (data.message || data.error)) || text.slice(0, 300) || res.statusText;
-    throw new Error(`${method} ${pathname} → ${res.status}: ${msg}`);
+    // GHL's own message is far more useful than anything invented here. Its
+    // top-level "message" is often generic ("Error while blog create") while
+    // the real reason sits in a nested errors/details array, so keep both.
+    const parts = [];
+    if (data && (data.message || data.error)) parts.push(data.message || data.error);
+    const detail = data && (data.errors || data.details || data.error_description);
+    if (detail) parts.push(typeof detail === 'string' ? detail : JSON.stringify(detail));
+    if (!parts.length) parts.push(text.slice(0, 300) || res.statusText);
+    throw new Error(`${method} ${pathname} → ${res.status}: ${parts.join(' | ')}`);
   }
   return data;
 }
@@ -165,13 +177,22 @@ function choose(rows, wanted, label, nameOf, flagName) {
   const blog = choose(sites, BLOG, 'blog', (s) => s.name, '--blog');
   const blogId = idOf(blog);
 
-  const authors = list(await api('GET', `/blogs/authors?locationId=${encodeURIComponent(LOCATION)}&limit=${PAGE}&offset=0`), 'authors');
-  const author = choose(authors, AUTHOR, 'author', (a) => a.name, '--author');
-  const authorId = idOf(author);
+  let authorId = '';
+  if (NO_AUTHOR) {
+    console.log('  author: skipped (--no-author)');
+  } else {
+    const authors = list(await api('GET', `/blogs/authors?locationId=${encodeURIComponent(LOCATION)}&limit=${PAGE}&offset=0`), 'authors');
+    authorId = idOf(choose(authors, AUTHOR, 'author', (a) => a.name, '--author'));
+  }
 
-  const categories = list(await api('GET', `/blogs/categories?locationId=${encodeURIComponent(LOCATION)}&limit=${PAGE}&offset=0`), 'categories');
-  const category = choose(categories, CATEGORY, 'category', (c) => c.label || c.name, '--category');
-  const categoryIds = category ? [idOf(category)] : [];
+  let categoryIds = [];
+  if (NO_CATEGORY) {
+    console.log('  category: skipped (--no-category)');
+  } else {
+    const categories = list(await api('GET', `/blogs/categories?locationId=${encodeURIComponent(LOCATION)}&limit=${PAGE}&offset=0`), 'categories');
+    const category = choose(categories, CATEGORY, 'category', (c) => c.label || c.name, '--category');
+    categoryIds = category ? [idOf(category)] : [];
+  }
 
   // Anything already there is updated in place, so a re-run never duplicates.
   // This has to page: a library bigger than one page would look half-empty and
@@ -209,6 +230,63 @@ function choose(rows, wanted, label, nameOf, flagName) {
     });
     const sample = current.find((p) => p.imageUrl);
     console.log(`\nsample imageUrl: ${sample ? sample.imageUrl : '(none stored on any post)'}`);
+    return;
+  }
+
+  // When every create fails on a payload that worked yesterday, the useful
+  // question is which field GHL has stopped accepting. This sends the same
+  // post several times with one thing removed each time and reports what got
+  // through — a bisect against the live API, which beats guessing from here.
+  if (PROBE) {
+    console.log('\n--- resolved ids ---');
+    console.log(`  blogId     ${blogId}`);
+    console.log(`  authorId   ${authorId || '(none)'}`);
+    console.log(`  categoryId ${categoryIds[0] || '(none)'}`);
+
+    const base = {
+      title: 'Import probe — safe to delete',
+      locationId: LOCATION,
+      blogId,
+      rawHTML: '<p>Created by the import probe to test which fields the API accepts. Safe to delete.</p>',
+      description: 'Created by the import probe. Safe to delete.',
+      status: 'PUBLISHED',
+      publishedAt: '2026-01-01T09:00:00.000Z',
+      imageUrl: 'https://folsomlakemontessori.org/wp-content/uploads/2022/11/IMG_7804.jpg',
+      imageAltText: 'probe',
+      ...(authorId ? { author: authorId } : {}),
+      ...(categoryIds.length ? { categories: categoryIds } : {}),
+    };
+
+    const drop = (obj, ...fields) => {
+      const copy = { ...obj };
+      fields.forEach((f) => delete copy[f]);
+      return copy;
+    };
+
+    const variants = [
+      ['everything, as the real push sends it', base],
+      ['without categories', drop(base, 'categories')],
+      ['without author', drop(base, 'author')],
+      ['without author or categories', drop(base, 'author', 'categories')],
+      ['without imageUrl', drop(base, 'imageUrl', 'imageAltText')],
+      ['without publishedAt', drop(base, 'publishedAt')],
+      ['bare minimum', drop(base, 'author', 'categories', 'imageUrl', 'imageAltText', 'publishedAt', 'description')],
+    ];
+
+    console.log('\n--- probing ---\n');
+    for (let i = 0; i < variants.length; i += 1) {
+      const [label, payload] = variants[i];
+      try {
+        await api('POST', '/blogs/posts', { ...payload, urlSlug: `zz-import-probe-${i + 1}` });
+        console.log(`  OK    ${label}`);
+      } catch (err) {
+        console.log(`  fail  ${label}`);
+        console.log(`          ${err.message.replace('POST /blogs/posts → ', '')}`);
+      }
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    console.log('\nThe first OK line names the field to drop. Delete any zz-import-probe-* '
+      + 'posts from the blog afterwards.');
     return;
   }
 

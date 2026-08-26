@@ -19,6 +19,18 @@ on:
         description: 'Preview only — send nothing to Growth Suite'
         type: boolean
         default: true
+      probe:
+        description: 'Diagnose: which field is the API rejecting? (creates a few throwaway posts)'
+        type: boolean
+        default: false
+      no_author:
+        description: 'Post without an author'
+        type: boolean
+        default: false
+      no_category:
+        description: 'Post without a category'
+        type: boolean
+        default: false
       limit:
         description: 'How many posts to push (0 = all 40)'
         type: string
@@ -67,13 +79,19 @@ jobs:
           # Passed as env rather than interpolated into the shell line, so a
           # name with a quote or a space in it cannot break the command.
           DRY_RUN: ${{ inputs.dry_run }}
+          PROBE: ${{ inputs.probe }}
+          NO_AUTHOR: ${{ inputs.no_author }}
+          NO_CATEGORY: ${{ inputs.no_category }}
           LIMIT: ${{ inputs.limit }}
           GHL_BLOG: ${{ inputs.blog }}
           GHL_AUTHOR: ${{ inputs.author }}
           GHL_CATEGORY: ${{ inputs.category }}
         run: |
           set --
+          if [ "$PROBE" = "true" ]; then set -- "$@" --probe; fi
           if [ "$DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi
+          if [ "$NO_AUTHOR" = "true" ]; then set -- "$@" --no-author; fi
+          if [ "$NO_CATEGORY" = "true" ]; then set -- "$@" --no-category; fi
           if [ -n "$LIMIT" ] && [ "$LIMIT" != "0" ]; then set -- "$@" --limit "$LIMIT"; fi
           echo "node blog/ghl-push.js $*"
           node blog/ghl-push.js "$@"
