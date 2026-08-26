@@ -10,3 +10,6 @@ content-review/package*.json
 # blog pages are generated at build time from Growth Suite
 blog/index.html
 blog/*/index.html
+
+# the raw WordPress export — re-fetchable, and only wp-import.js reads it
+blog/import/wp-export.json

@@ -36,6 +36,12 @@ const SITE = (() => {
 
 const args = process.argv.slice(2);
 const useSample = args.includes('--sample');
+// Read a payload off disk instead of the network — how the WordPress import is
+// checked over before any of it reaches Growth Suite.
+const fileArg = (() => {
+  const i = args.indexOf('--file');
+  return i !== -1 && args[i + 1] ? path.resolve(ROOT, args[i + 1]) : '';
+})();
 
 // ---------- helpers ----------------------------------------------------------
 const esc = (s = '') => String(s)
@@ -347,10 +353,11 @@ async function discoverGhlPosts(headers) {
 }
 
 async function loadPosts() {
-  if (useSample) {
-    const file = path.join(__dirname, 'posts.sample.json');
-    console.log('using sample posts:', file);
-    return JSON.parse(fs.readFileSync(file, 'utf8')).posts || [];
+  if (useSample || fileArg) {
+    const file = fileArg || path.join(__dirname, 'posts.sample.json');
+    console.log('reading posts from', path.relative(ROOT, file));
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Array.isArray(data) ? data : data.posts || [];
   }
 
   const api = process.env.BLOG_API;

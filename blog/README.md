@@ -103,9 +103,66 @@ header and the blog follows on the next build — there is no second copy of the
 chrome to keep in sync. Blog-specific CSS lives in `BLOG_CSS` in
 `generate.js`.
 
-## Migrating existing posts
+## Migrating the WordPress library
 
-The GHL API can create posts programmatically, so the school's current library
-can be imported rather than retyped. Preserve the existing slugs where possible
-— that turns the old-URL redirect mapping into a mechanical job instead of a
-manual one.
+The school's 40 existing posts live on `folsomlakemontessori.org`. Two scripts
+move them across: one converts, one pushes. They are separate on purpose — the
+converted library can be read and edited before anything is written to the
+client's account.
+
+**1. Export.** Save what the old site's API returns to
+`blog/import/wp-export.json` (gitignored):
+
+```
+https://folsomlakemontessori.org/wp-json/wp/v2/posts?per_page=100
+```
+
+**2. Convert.**
+
+```bash
+node blog/wp-import.js --in blog/import/wp-export.json
+```
+
+Writes `blog/import/`:
+
+| File | |
+|---|---|
+| `posts.json` | the converted library, in the payload shape above |
+| `REPORT.md` | what changed and what still needs a decision — read this |
+| `redirects.json` | old URL → new URL, already merged into `vercel.json` |
+| `images.txt` | every image still hosted on the old domain |
+| `orphans.json` | content cut out of a post, kept rather than deleted |
+
+It strips the WordPress markup (`<span style="font-weight: 400">` around every
+paragraph, justified-text wrappers, faked headings, lazy-load placeholders),
+rewrites internal links to this site's pages, and keeps every slug so the
+redirects stay mechanical. It changes no words.
+
+It also recovers real publication dates. The old site republished its whole
+archive on 12 Nov 2022, so 24 posts state their true date in the body
+("Published on: 3 April 2018") while WordPress reports 2022. The import uses the
+real one and deletes the line; `--keep-wp-dates` opts out.
+
+**3. Read it.**
+
+```bash
+node blog/generate.js --file blog/import/posts.json
+npx http-server -p 8099          # then open /blog
+```
+
+**4. Push.**
+
+```bash
+export GHL_LOCATION_ID=…  BLOG_API_TOKEN=pit-…
+node blog/ghl-push.js --dry-run          # prints the payloads, sends nothing
+node blog/ghl-push.js --limit 1          # one post, to confirm the shape
+node blog/ghl-push.js                    # the rest
+```
+
+Posts are matched by slug, so a second run updates rather than duplicates and a
+partial failure is safe to retry. Nothing is ever deleted. The blog, author and
+category have to exist in Growth Suite first — the script reads their ids and
+fails with GHL's own message if they don't.
+
+The images still point at the old domain and break the day it comes down.
+`images.txt` lists them for a bulk download and re-upload to Growth Suite.
