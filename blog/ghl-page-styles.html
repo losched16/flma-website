@@ -1,0 +1,250 @@
+<!--
+  Brand the Growth Suite blog to match folsomlakemontessori.
+
+  Paste everything below into the blog page's header code:
+    Sites → (your funnel/website) → the blog page → Settings → Tracking Code
+    → Header, then Save and Publish.
+
+  Selectors are written two ways on purpose. Growth Suite renames its blog
+  classes from time to time, so each rule targets both the tag inside a blog
+  container and any class containing "blog". If a future update renames
+  something, the tag-level rules still hold the branding.
+
+  Every colour, font and radius here is copied from the site's own tokens, so
+  the two stay in step. Changing a brand colour means changing it in both
+  places - this is a copy, not a link.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+
+<style>
+/* ---------------------------------------------------------------- tokens */
+:root {
+  --flma-white: #FFFFFF;
+  --flma-off-white: #F8FBFF;
+  --flma-ink: #0A1828;
+  --flma-text: #2A3A4F;
+  --flma-text-muted: #6B7B8F;
+  --flma-rule: #D8DFE8;
+  --flma-green: #86BD40;
+  --flma-green-deep: #6FA033;
+  --flma-green-darker: #557E1F;
+  --flma-green-tint: #EEF6DC;
+  --flma-orange: #FE4D00;
+  --flma-orange-deep: #D43F00;
+  --flma-display: 'Noto Serif', Georgia, serif;
+  --flma-body: 'Noto Sans', system-ui, -apple-system, sans-serif;
+  --flma-radius: 18px;
+}
+
+/* ------------------------------------------------------------------ base */
+body,
+[class*="blog"] {
+  font-family: var(--flma-body);
+  color: var(--flma-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[class*="blog"] h1,
+[class*="blog"] h2,
+[class*="blog"] h3,
+[class*="blog"] h4,
+[class*="blog"] h5 {
+  font-family: var(--flma-display);
+  color: var(--flma-ink);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+[class*="blog"] a { color: var(--flma-green); text-decoration: none; transition: color .2s; }
+[class*="blog"] a:hover { color: var(--flma-orange); }
+[class*="blog"] img { max-width: 100%; height: auto; }
+
+/* ------------------------------------------------------- the post itself */
+/* One column, held to a readable measure. Long lines are the single biggest
+   thing that makes an unstyled blog feel unfinished. */
+/* Container tags only. Matching the class alone would also catch
+   blog-post-title, which then carries the gutter as an indent and pushes the
+   headline out of line with everything under it. */
+div[class*="blog-post"]:not([class*="title"]):not([class*="meta"]),
+div[class*="blog-detail"],
+section[class*="blog-post"],
+article[class*="blog-post"],
+main[class*="blog"] {
+  max-width: 38em;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* GHL nests the content block inside the post wrapper, so both match the rule
+   above and the body ends up indented one gutter further than its own title.
+   The outer one holds the measure; the inner one stops repeating it.
+   The :not() chain is repeated here so this rule outranks the one above -
+   without it the reset loses on specificity and the indent comes back. */
+div[class*="blog"] div[class*="blog-post"]:not([class*="title"]):not([class*="meta"]),
+div[class*="blog"] div[class*="content"]:not([class*="title"]):not([class*="meta"]),
+section[class*="blog"] div[class*="content"]:not([class*="title"]):not([class*="meta"]),
+main[class*="blog"] div[class*="content"]:not([class*="title"]):not([class*="meta"]) {
+  max-width: none;
+  padding-inline: 0;
+}
+
+[class*="blog"] h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.6rem; }
+
+[class*="blog-post"] h2,
+[class*="blog-content"] h2,
+[class*="post-content"] h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin: 2.5rem 0 1rem;
+}
+
+[class*="blog-post"] h3,
+[class*="blog-content"] h3,
+[class*="post-content"] h3 {
+  font-size: 1.3rem;
+  margin: 2rem 0 0.7rem;
+}
+
+[class*="blog-post"] p,
+[class*="blog-content"] p,
+[class*="post-content"] p {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--flma-text);
+  margin: 0 0 1.3rem;
+}
+
+[class*="blog-post"] ul, [class*="blog-post"] ol,
+[class*="blog-content"] ul, [class*="blog-content"] ol,
+[class*="post-content"] ul, [class*="post-content"] ol {
+  margin: 0 0 1.3rem 1.3rem;
+  padding: 0;
+}
+
+[class*="blog-post"] li,
+[class*="blog-content"] li,
+[class*="post-content"] li {
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+
+[class*="blog-post"] img,
+[class*="blog-content"] img,
+[class*="post-content"] img {
+  border-radius: var(--flma-radius);
+  margin: 2rem 0;
+}
+
+[class*="blog"] blockquote {
+  border-left: 3px solid var(--flma-green);
+  padding-left: 1.3rem;
+  margin: 2rem 0;
+  font-family: var(--flma-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--flma-ink);
+}
+
+/* ------------------------------------------------- category / date / author */
+/* The small orange all-caps line above a title. */
+[class*="blog-category"],
+[class*="blog-tag"],
+[class*="post-category"] {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--flma-orange);
+}
+
+[class*="blog-date"],
+[class*="published"],
+[class*="blog-author"],
+[class*="post-meta"] {
+  font-size: 0.85rem;
+  color: var(--flma-text-muted);
+}
+
+/* --------------------------------------------------- the listing of posts */
+/* Only the card itself gets the border and the radius. Matching on the class
+   alone would also catch blog-card-title and blog-card-body, which puts a
+   rounded box around every headline - so this matches container tags, skips
+   the inner wrappers by name, and otherwise relies on being a direct child of
+   the list. */
+[class*="blog-list"] > *,
+[class*="blogs-list"] > *,
+[class*="blog-grid"] > *,
+article[class*="blog"],
+li[class*="blog-item"],
+div[class*="blog-card"]:not([class*="title"]):not([class*="body"]):not([class*="content"]):not([class*="description"]):not([class*="meta"]) {
+  background: var(--flma-white);
+  border: 1px solid var(--flma-rule);
+  border-radius: var(--flma-radius);
+  overflow: hidden;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+
+[class*="blog-list"] > *:hover,
+[class*="blogs-list"] > *:hover,
+[class*="blog-grid"] > *:hover,
+article[class*="blog"]:hover,
+li[class*="blog-item"]:hover,
+div[class*="blog-card"]:not([class*="title"]):not([class*="body"]):not([class*="content"]):not([class*="description"]):not([class*="meta"]):hover {
+  border-color: var(--flma-green);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -15px rgba(134, 189, 64, 0.3);
+}
+
+[class*="blog-card"] img,
+[class*="blog-item"] img {
+  border-radius: 0;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--flma-green-tint);
+}
+
+[class*="blog-card"] h2,
+[class*="blog-card"] h3,
+[class*="blog-item"] h2,
+[class*="blog-item"] h3 {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+/* ---------------------------------------------------------------- buttons */
+[class*="blog"] button,
+[class*="blog"] .btn,
+[class*="blog"] a[class*="button"] {
+  font-family: var(--flma-body);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.75rem 1.6rem;
+  background: var(--flma-green);
+  border: 1px solid var(--flma-green);
+  color: var(--flma-white) !important;
+  transition: background .2s, border-color .2s;
+}
+
+[class*="blog"] button:hover,
+[class*="blog"] .btn:hover,
+[class*="blog"] a[class*="button"]:hover {
+  background: var(--flma-green-deep);
+  border-color: var(--flma-green-deep);
+  color: var(--flma-white) !important;
+}
+
+/* ------------------------------------------------------------- small screens */
+@media (max-width: 640px) {
+  [class*="blog-post"],
+  [class*="blog-content"],
+  [class*="post-content"] { padding-inline: 1rem; }
+}
+</style>
