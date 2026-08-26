@@ -26,9 +26,22 @@ what Growth Suite actually holds.
 
 ## Wiring it up
 
-**1. Expose the posts.** Either point `BLOG_API` at a Growth Suite endpoint
-(`/api/website/blog/{locationId}`, matching the existing gallery endpoint), or
-read the GHL blog API directly and set `BLOG_API_TOKEN` for the bearer header.
+**1. Expose the posts.** Read the GHL blog API directly (see below), or point
+`BLOG_API` at a Growth Suite endpoint (`/api/website/blog/{locationId}`,
+matching the existing gallery endpoint).
+
+Reading GHL directly needs a Private Integration token with blog read scope,
+the location id, and the blog id:
+
+```
+BLOG_API=https://services.leadconnectorhq.com/blogs/posts/all?locationId=<loc>&blogId=<blog>&limit=100&offset=0
+BLOG_API_TOKEN=pit-...
+```
+
+Keep `limit` in the URL — the generator pages through the results using it, so
+without it only the first page of posts reaches the site. GHL's field names
+(`urlSlug`, `rawHTML`, `imageUrl`, `status: PUBLISHED`) are mapped
+automatically, as is the plain shape below.
 
 **2. Set the environment variables** in Vercel → Settings → Environment Variables:
 

@@ -237,7 +237,58 @@ ${post.content || ''}
 ${CTA_BAND}`;
 }
 
+// ---------- normalising ------------------------------------------------------
+// GHL names its blog fields differently (urlSlug, rawHTML, imageUrl…), so accept
+// either its shape or the plain one documented in README.md.
+function normalize(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+
+  const status = String(raw.status || 'published').toLowerCase();
+  const categories = Array.isArray(raw.categories) ? raw.categories : [];
+  // GHL sends category ids unless they have been expanded; a bare id is worse
+  // than no label at all.
+  const categoryName = categories
+    .map((c) => (typeof c === 'string' ? null : c && (c.label || c.name)))
+    .find(Boolean) || raw.category || '';
+
+  return {
+    slug: raw.urlSlug || raw.slug || '',
+    title: raw.title || '',
+    content: raw.rawHTML || raw.content || '',
+    excerpt: raw.excerpt || raw.description || '',
+    author: typeof raw.author === 'string' && raw.author.length < 60
+      ? raw.author
+      : (raw.author && (raw.author.name || raw.author.label)) || '',
+    category: categoryName,
+    publishedAt: raw.publishedAt || raw.publishedDate || raw.updatedAt || '',
+    status,
+    image: raw.imageUrl || raw.image || '',
+    imageAlt: raw.imageAltText || raw.imageAlt || '',
+    seoTitle: raw.seoTitle || (raw.seo && raw.seo.title) || '',
+    seoDescription: raw.seoDescription || (raw.seo && raw.seo.description) || raw.description || '',
+  };
+}
+
+// GHL nests the array under a few different keys depending on endpoint.
+function unwrap(data) {
+  if (Array.isArray(data)) return data;
+  for (const key of ['posts', 'blogs', 'blogPosts', 'data']) {
+    if (Array.isArray(data?.[key])) return data[key];
+  }
+  if (Array.isArray(data?.data?.posts)) return data.data.posts;
+  return [];
+}
+
 // ---------- fetch ------------------------------------------------------------
+async function fetchPage(url, headers) {
+  const res = await fetch(url, { headers });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw new Error(`${res.status} ${res.statusText}${body ? ` — ${body.slice(0, 200)}` : ''}`);
+  }
+  return unwrap(await res.json());
+}
+
 async function loadPosts() {
   if (useSample) {
     const file = path.join(__dirname, 'posts.sample.json');
@@ -257,12 +308,24 @@ async function loadPosts() {
       headers.Authorization = `Bearer ${process.env.BLOG_API_TOKEN}`;
       headers.Version = process.env.BLOG_API_VERSION || '2021-07-28';
     }
-    const res = await fetch(api, { headers });
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-    const data = await res.json();
-    const posts = Array.isArray(data) ? data : data.posts || [];
-    console.log(`fetched ${posts.length} posts from ${api}`);
-    return posts;
+
+    const url = new URL(api);
+    const limit = Number(url.searchParams.get('limit')) || 0;
+    let offset = Number(url.searchParams.get('offset')) || 0;
+    const collected = [];
+
+    // GHL caps each response at `limit`; keep paging while it returns full ones
+    // so post 11 onward doesn't quietly vanish from the site.
+    for (let page = 0; page < 20; page++) {
+      if (limit) url.searchParams.set('offset', String(offset));
+      const batch = await fetchPage(url.toString(), headers);
+      collected.push(...batch);
+      if (!limit || batch.length < limit) break;
+      offset += limit;
+    }
+
+    console.log(`fetched ${collected.length} post(s) from ${url.origin}${url.pathname}`);
+    return collected;
   } catch (err) {
     // A broken feed must not take the whole site's deploy down with it.
     console.error('could not read the blog feed:', err.message);
@@ -273,14 +336,22 @@ async function loadPosts() {
 
 // ---------- main -------------------------------------------------------------
 (async () => {
-  const all = await loadPosts();
+  const all = (await loadPosts()).map(normalize).filter(Boolean);
   const posts = all
-    .filter((p) => p && p.slug && p.title)
-    .filter((p) => p.status === undefined || p.status === 'published')
+    .filter((p) => p.slug && p.title)
+    .filter((p) => p.status === 'published')
     .sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
 
   if (all.length !== posts.length) {
-    console.log(`skipped ${all.length - posts.length} post(s): unpublished or missing a slug/title`);
+    console.log(`skipped ${all.length - posts.length} post(s): unpublished, or missing a slug or title`);
+  }
+
+  // Drop previously generated post pages first, so a post unpublished or
+  // renamed in Growth Suite doesn't leave its old URL live.
+  for (const entry of fs.readdirSync(OUT, { withFileTypes: true })) {
+    if (entry.isDirectory() && fs.existsSync(path.join(OUT, entry.name, 'index.html'))) {
+      fs.rmSync(path.join(OUT, entry.name), { recursive: true, force: true });
+    }
   }
 
   fs.writeFileSync(path.join(OUT, 'index.html'), renderShell({
