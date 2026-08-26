@@ -1,0 +1,60 @@
+# Push the converted WordPress library into the Growth Suite blog.
+#
+# Run it from the Actions tab — there is nothing to install and no terminal
+# involved. It only ever runs when someone presses the button.
+#
+# Needs two repository secrets (Settings -> Secrets and variables -> Actions):
+#   GHL_LOCATION_ID   the sub-account location id
+#   BLOG_API_TOKEN    a Private Integration token with blogs read + write scope
+#
+# Start with dry_run left on. That sends nothing and prints exactly what would
+# be created, which is the cheapest way to find out the blog, author or
+# category has not been set up yet.
+name: Import blog posts into Growth Suite
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview only — send nothing to Growth Suite'
+        type: boolean
+        default: true
+      limit:
+        description: 'How many posts to push (0 = all 40)'
+        type: string
+        default: '1'
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check the credentials are set
+        env:
+          GHL_LOCATION_ID: ${{ secrets.GHL_LOCATION_ID }}
+          BLOG_API_TOKEN: ${{ secrets.BLOG_API_TOKEN }}
+        run: |
+          missing=""
+          [ -z "$GHL_LOCATION_ID" ] && missing="$missing GHL_LOCATION_ID"
+          [ -z "$BLOG_API_TOKEN" ] && missing="$missing BLOG_API_TOKEN"
+          if [ -n "$missing" ]; then
+            echo "Missing repository secret(s):$missing"
+            echo "Add them under Settings -> Secrets and variables -> Actions, then run this again."
+            exit 1
+          fi
+
+      - name: Push
+        env:
+          GHL_LOCATION_ID: ${{ secrets.GHL_LOCATION_ID }}
+          BLOG_API_TOKEN: ${{ secrets.BLOG_API_TOKEN }}
+        run: |
+          flags=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then flags="$flags --dry-run"; fi
+          if [ "${{ inputs.limit }}" != "0" ]; then flags="$flags --limit ${{ inputs.limit }}"; fi
+          echo "node blog/ghl-push.js$flags"
+          node blog/ghl-push.js $flags
