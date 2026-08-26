@@ -1,0 +1,68 @@
+# Copy the blog's images off the old WordPress domain into this repo.
+#
+# The posts point their images at folsomlakemontessori.org/wp-content/uploads/.
+# That works only while the old site is up. This downloads them, commits them to
+# img/blog/, and repoints blog/import/posts.json at the local copies.
+#
+# Run it once, then run "Import blog posts into Growth Suite" again so Growth
+# Suite gets the new URLs.
+#
+# Audit mode sends nothing and downloads nothing — it just reports which fields
+# Growth Suite is actually holding, which is how you tell "GHL dropped the
+# image" apart from "the old site would not serve it".
+name: Fetch blog images from the old site
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'What to do'
+        type: choice
+        default: 'audit'
+        options:
+          - audit
+          - dry-run
+          - download-and-commit
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Audit what Growth Suite holds
+        if: inputs.mode == 'audit'
+        env:
+          GHL_LOCATION_ID: ${{ secrets.GHL_LOCATION_ID }}
+          BLOG_API_TOKEN: ${{ secrets.BLOG_API_TOKEN }}
+          GHL_BLOG: 'FLMA Blog'
+        run: node blog/ghl-push.js --audit
+
+      - name: List what would be downloaded
+        if: inputs.mode == 'dry-run'
+        run: node blog/fetch-images.js --dry-run
+
+      - name: Download
+        if: inputs.mode == 'download-and-commit'
+        run: node blog/fetch-images.js
+
+      - name: Commit
+        if: inputs.mode == 'download-and-commit'
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "nothing changed — no images downloaded"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img/blog blog/import/posts.json
+          git commit \
+            -m "Blog: host the post images here instead of on the old domain" \
+            -m "Downloaded by the Fetch blog images workflow. posts.json now points at /img/blog/ so the blog stops depending on a site that is going away."
+          git push

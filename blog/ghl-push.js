@@ -7,6 +7,7 @@
  *   node blog/ghl-push.js --only some-slug     # one post, to test the shape
  *   node blog/ghl-push.js --limit 3            # the first few, to test the shape
  *   node blog/ghl-push.js --blog "FLMA Blog"   # when the location has several
+ *   node blog/ghl-push.js --audit              # what did GHL actually keep?
  *
  * Env (same two the site build already uses, plus nothing else):
  *   GHL_LOCATION_ID   the sub-account location id
@@ -32,6 +33,8 @@ const value = (name, fallback) => {
 };
 
 const DRY = flag('--dry-run');
+// Read the library back and report which fields survived the round trip.
+const AUDIT = flag('--audit');
 const ONLY = value('--only', '');
 const LIMIT = Number(value('--limit', '0')) || 0;
 const IN = path.resolve(ROOT, value('--in', 'blog/import/posts.json'));
@@ -171,16 +174,42 @@ function choose(rows, wanted, label, nameOf, flagName) {
   const categoryIds = category ? [idOf(category)] : [];
 
   // Anything already there is updated in place, so a re-run never duplicates.
+  // This has to page: a library bigger than one page would look half-empty and
+  // the missing half would be created a second time.
   const existing = new Map();
+  let current = [];
   try {
-    const current = list(
-      await api('GET', `/blogs/posts/all?locationId=${encodeURIComponent(LOCATION)}&blogId=${encodeURIComponent(blogId)}&limit=${PAGE}&offset=0`),
-      'blogs',
-    );
+    for (let offset = 0; ; offset += PAGE) {
+      const page = list(
+        await api('GET', `/blogs/posts/all?locationId=${encodeURIComponent(LOCATION)}`
+          + `&blogId=${encodeURIComponent(blogId)}&limit=${PAGE}&offset=${offset}`),
+        'blogs',
+      );
+      current.push(...page);
+      if (page.length < PAGE) break;
+    }
     current.forEach((p) => { if (p && p.urlSlug) existing.set(p.urlSlug, idOf(p)); });
     console.log(`  already published: ${existing.size}`);
   } catch (err) {
     console.warn(`  could not list existing posts (${err.message}) — treating every post as new`);
+  }
+
+  // What did GHL actually keep? Worth asking directly rather than inferring it
+  // from a blank space on the rendered page.
+  if (AUDIT) {
+    console.log(`\n--- what Growth Suite holds: ${current.length} post(s) ---\n`);
+    const missing = { imageUrl: [], description: [], publishedAt: [], rawHTML: [] };
+    current.forEach((p) => {
+      Object.keys(missing).forEach((f) => { if (!p[f]) missing[f].push(p.urlSlug); });
+    });
+    Object.entries(missing).forEach(([field, slugs]) => {
+      const kept = current.length - slugs.length;
+      console.log(`${field}: kept on ${kept}/${current.length}`);
+      if (slugs.length) console.log(`  missing: ${slugs.slice(0, 5).join(', ')}${slugs.length > 5 ? ` …and ${slugs.length - 5} more` : ''}`);
+    });
+    const sample = current.find((p) => p.imageUrl);
+    console.log(`\nsample imageUrl: ${sample ? sample.imageUrl : '(none stored on any post)'}`);
+    return;
   }
 
   const payloadFor = (p) => ({
