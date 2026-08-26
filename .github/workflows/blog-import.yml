@@ -35,6 +35,10 @@ on:
         description: 'How many posts to push (0 = all 40)'
         type: string
         default: '1'
+      site_url:
+        description: 'Where the site is served from — the post images live there now'
+        type: string
+        default: 'https://flma-vercel.vercel.app'
       blog:
         description: 'Which blog to post into — the location has more than one'
         type: string
@@ -83,6 +87,7 @@ jobs:
           NO_AUTHOR: ${{ inputs.no_author }}
           NO_CATEGORY: ${{ inputs.no_category }}
           LIMIT: ${{ inputs.limit }}
+          SITE_URL: ${{ inputs.site_url }}
           GHL_BLOG: ${{ inputs.blog }}
           GHL_AUTHOR: ${{ inputs.author }}
           GHL_CATEGORY: ${{ inputs.category }}

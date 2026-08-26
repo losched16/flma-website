@@ -49,6 +49,8 @@ const CATEGORY = value('--category', process.env.GHL_CATEGORY || '');
 // id for either is enough to reject the whole create.
 const NO_AUTHOR = flag('--no-author');
 const NO_CATEGORY = flag('--no-category');
+// Where the site is served from, used to turn /img/blog/… into a real URL.
+const SITE = (value('--site', process.env.SITE_URL || '')).replace(/\/$/, '');
 
 // GHL rejects any list request asking for more than 50 at a time.
 const PAGE = 50;
@@ -100,6 +102,21 @@ function list(data, ...keys) {
 }
 
 const idOf = (x) => x && (x._id || x.id);
+
+// The images live in this repo, so posts.json stores them as /img/blog/… —
+// a path that keeps working when the site moves to its real domain. GHL wants
+// a real URL, so they become absolute here, at the last moment, rather than
+// being written into the repo pinned to whatever host the site is on today.
+function absolute(url) {
+  const u = String(url || '');
+  if (!u || /^https?:\/\//i.test(u)) return u;
+  if (!u.startsWith('/')) return u;
+  if (!SITE) return u;
+  return SITE + u;
+}
+
+const rewriteBodyImages = (html) => String(html || '')
+  .replace(/(<img[^>]+src=")(\/[^"]*)(")/gi, (m, a, src, b) => `${a}${absolute(src)}${b}`);
 
 /**
  * Pick one blog / author / category out of what the location has.
@@ -157,6 +174,18 @@ function choose(rows, wanted, label, nameOf, flagName) {
 
   if (!posts.length) {
     console.error(ONLY ? `no post with slug "${ONLY}"` : 'no posts to push');
+    process.exit(1);
+  }
+
+  // A relative imageUrl is rejected by GHL with a generic 404 on every single
+  // post, which reads as a broken script rather than a missing setting. Catch
+  // it here, before anything is sent.
+  const relative = posts.filter((p) => p.image && p.image.startsWith('/'));
+  if (relative.length && !SITE) {
+    console.error(`${relative.length} post(s) point at images in this repo (e.g. ${relative[0].image}).`);
+    console.error('Growth Suite needs a full URL, so set SITE_URL to wherever the site is served from');
+    console.error('  e.g. SITE_URL=https://flma-vercel.vercel.app');
+    console.error('or pass --site https://…');
     process.exit(1);
   }
 
@@ -294,10 +323,10 @@ function choose(rows, wanted, label, nameOf, flagName) {
     title: p.title,
     locationId: LOCATION,
     blogId,
-    imageUrl: p.image || '',
+    imageUrl: absolute(p.image),
     imageAltText: p.imageAlt || p.title,
     description: p.seoDescription || p.excerpt || '',
-    rawHTML: p.content,
+    rawHTML: rewriteBodyImages(p.content),
     status: 'PUBLISHED',
     urlSlug: p.slug,
     publishedAt: new Date(`${p.publishedAt}T09:00:00.000Z`).toISOString(),
