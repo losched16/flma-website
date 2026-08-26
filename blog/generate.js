@@ -256,25 +256,45 @@ ${CTA_BAND}`;
 // ---------- normalising ------------------------------------------------------
 // GHL names its blog fields differently (urlSlug, rawHTML, imageUrl…), so accept
 // either its shape or the plain one documented in README.md.
+
+// Filled in from /blogs/authors and /blogs/categories before any post is
+// normalised. GHL stores both as ids on the post itself.
+const AUTHOR_NAMES = new Map();
+const CATEGORY_NAMES = new Map();
+
+// A GHL id is a long run of letters and digits with no spaces. A person's name
+// or a category label is not. Printing an id where a name belongs puts
+// "By 68f3a1c9d2e4b5…" under every post, so anything id-shaped is dropped.
+const looksLikeId = (s) => /^[A-Za-z0-9_-]{16,}$/.test(String(s || ''));
+
+/** A display name for an id, a nested object, or a plain string. */
+function nameOf(value, lookup) {
+  if (!value) return '';
+  if (typeof value === 'string') {
+    if (lookup.has(value)) return lookup.get(value);
+    return looksLikeId(value) ? '' : value;
+  }
+  const id = value._id || value.id;
+  if (id && lookup.has(id)) return lookup.get(id);
+  const label = value.name || value.label || '';
+  return looksLikeId(label) ? '' : label;
+}
+
 function normalize(raw) {
   if (!raw || typeof raw !== 'object') return null;
 
   const status = String(raw.status || 'published').toLowerCase();
   const categories = Array.isArray(raw.categories) ? raw.categories : [];
-  // GHL sends category ids unless they have been expanded; a bare id is worse
-  // than no label at all.
   const categoryName = categories
-    .map((c) => (typeof c === 'string' ? null : c && (c.label || c.name)))
-    .find(Boolean) || raw.category || '';
+    .map((c) => nameOf(c, CATEGORY_NAMES))
+    .find(Boolean) || (looksLikeId(raw.category) ? '' : raw.category) || '';
 
   return {
     slug: raw.urlSlug || raw.slug || '',
     title: raw.title || '',
     content: raw.rawHTML || raw.content || '',
     excerpt: raw.excerpt || raw.description || '',
-    author: typeof raw.author === 'string' && raw.author.length < 60
-      ? raw.author
-      : (raw.author && (raw.author.name || raw.author.label)) || '',
+    author: nameOf(raw.author, AUTHOR_NAMES),
     category: categoryName,
     publishedAt: raw.publishedAt || raw.publishedDate || raw.updatedAt || '',
     status,
@@ -288,7 +308,7 @@ function normalize(raw) {
 // GHL nests the array under a few different keys depending on endpoint.
 function unwrap(data) {
   if (Array.isArray(data)) return data;
-  for (const key of ['posts', 'blogs', 'blogPosts', 'data']) {
+  for (const key of ['posts', 'blogs', 'blogPosts', 'authors', 'categories', 'data']) {
     if (Array.isArray(data?.[key])) return data[key];
   }
   if (Array.isArray(data?.data?.posts)) return data.data.posts;
@@ -340,6 +360,31 @@ async function discoverGhlPosts(headers) {
     return [];
   }
   console.log(`found ${blogIds.length} blog(s) on location ${location}`);
+
+  // Posts carry author and category ids, not names. Resolve them once here so
+  // the templates have something to print. A failure is not fatal: the byline
+  // and the category label are decoration, and losing them beats losing the
+  // deploy.
+  await Promise.all([
+    ['/blogs/authors', AUTHOR_NAMES],
+    ['/blogs/categories', CATEGORY_NAMES],
+  ].map(async ([endpoint, into]) => {
+    try {
+      const rows = await fetchAllPages(
+        `${base}${endpoint}?locationId=${encodeURIComponent(location)}&limit=100&offset=0`,
+        headers,
+      );
+      rows.forEach((row) => {
+        const id = row && (row._id || row.id);
+        const name = row && (row.name || row.label);
+        if (id && name) into.set(id, name);
+      });
+      console.log(`resolved ${into.size} ${endpoint.split('/').pop()}`);
+    } catch (err) {
+      console.warn(`could not read ${endpoint} (${err.message}) — posts will show no `
+        + `${endpoint.includes('authors') ? 'byline' : 'category'}`);
+    }
+  }));
 
   const posts = [];
   for (const blogId of blogIds) {
