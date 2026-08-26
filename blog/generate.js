@@ -24,7 +24,15 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const OUT = __dirname;
 const SHELL = path.join(ROOT, 'faqs', 'index.html');
-const SITE = 'https://folsomlakemontessori.com';
+// Canonical URLs must name the real production domain. Vercel provides it at
+// build time; SITE_URL overrides. Guessing here would be worse than omitting
+// the tag, so when neither is set no canonical is written at all.
+const SITE = (() => {
+  const explicit = process.env.SITE_URL;
+  if (explicit) return explicit.replace(/\/$/, '');
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return vercel ? `https://${vercel.replace(/^https?:\/\//, '').replace(/\/$/, '')}` : '';
+})();
 
 const args = process.argv.slice(2);
 const useSample = args.includes('--sample');
@@ -148,8 +156,10 @@ function renderShell({ title, description, canonical, main }) {
     `<meta property="og:title" content="${esc(title)}">`);
   html = html.replace(/<meta property="og:description" content="[\s\S]*?">/,
     `<meta property="og:description" content="${esc(description)}">`);
-  html = html.replace('<meta property="og:type" content="website">',
-    `<meta property="og:type" content="website">\n<link rel="canonical" href="${esc(canonical)}">`);
+  if (canonical) {
+    html = html.replace('<meta property="og:type" content="website">',
+      `<meta property="og:type" content="website">\n<link rel="canonical" href="${esc(canonical)}">`);
+  }
 
   html = html.replace('</style>', `${BLOG_CSS}\n</style>`);
 
@@ -398,7 +408,7 @@ async function loadPosts() {
   fs.writeFileSync(path.join(OUT, 'index.html'), renderShell({
     title: 'Blog — Folsom Lake Montessori Academy',
     description: 'Montessori explained by the guides who practice it — the materials, the classrooms, and what it looks like at home.',
-    canonical: `${SITE}/blog`,
+    canonical: SITE ? `${SITE}/blog` : '',
     main: renderIndex(posts),
   }));
 
@@ -408,7 +418,7 @@ async function loadPosts() {
     fs.writeFileSync(path.join(dir, 'index.html'), renderShell({
       title: `${post.seoTitle || post.title} — Folsom Lake Montessori Academy`,
       description: post.seoDescription || excerptOf(post),
-      canonical: `${SITE}/blog/${post.slug}`,
+      canonical: SITE ? `${SITE}/blog/${post.slug}` : '',
       main: renderPost(post),
     }));
   }
