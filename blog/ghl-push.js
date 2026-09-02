@@ -341,6 +341,23 @@ function choose(rows, wanted, label, nameOf, flagName) {
     });
     const sample = current.find((p) => p.imageUrl);
     console.log(`\nsample imageUrl: ${sample ? sample.imageUrl : '(none stored on any post)'}`);
+
+    // The listing never carries a body. The site build fetches posts one at a
+    // time to get it, so show what that request actually returns.
+    const one = current.find((p) => idOf(p));
+    if (one) {
+      try {
+        const data = await api('GET', `/blogs/posts/${encodeURIComponent(idOf(one))}`);
+        const post = data.blog || data.post || data.data || data;
+        const body = (post && (post.rawHTML || post.content)) || '';
+        console.log(`\nGET /blogs/posts/{id} for "${one.urlSlug}":`);
+        console.log(`  top-level keys: ${Object.keys(data || {}).join(', ')}`);
+        console.log(`  body: ${body ? `${body.length} chars` : 'NONE'}`);
+        console.log(`  raw: ${String(lastRaw).replace(/\s+/g, ' ').slice(0, 400)}`);
+      } catch (err) {
+        console.log(`\nGET /blogs/posts/{id} → ${err.message}`);
+      }
+    }
     return;
   }
 

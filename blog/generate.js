@@ -297,6 +297,7 @@ function normalize(raw) {
     .find(Boolean) || (looksLikeId(raw.category) ? '' : raw.category) || '';
 
   return {
+    id: raw._id || raw.id || '',
     slug: raw.urlSlug || raw.slug || '',
     title: raw.title || '',
     content: raw.rawHTML || raw.content || '',
@@ -348,6 +349,35 @@ async function fetchAllPages(api, headers) {
     offset += limit;
   }
   return collected;
+}
+
+// Connection details, kept once the feed is configured so single posts can be
+// fetched later in the build.
+const GHL = { headers: null, base: '' };
+
+// The listing carries everything about a post except its body, so each post
+// that needs one is asked for on its own. Best effort: a post that cannot be
+// fetched is left bodiless, and the caller decides what that means.
+async function fetchBodies(list) {
+  if (!list.length || !GHL.headers) return;
+  let got = 0;
+  let firstFailure = '';
+  for (const p of list) {
+    if (!p.id) continue;
+    try {
+      const res = await fetch(`${GHL.base}/blogs/posts/${encodeURIComponent(p.id)}`, { headers: GHL.headers });
+      const text = await res.text();
+      if (!res.ok) throw new Error(`${res.status} ${text.slice(0, 160)}`);
+      const data = JSON.parse(text);
+      const post = data.blog || data.post || data.data || data;
+      const body = post && (post.rawHTML || post.content || '');
+      if (stripTags(body)) { p.content = body; got += 1; }
+    } catch (err) {
+      if (!firstFailure) firstFailure = err.message;
+    }
+  }
+  console.log(`fetched bodies for ${got} of ${list.length} post(s) written in Growth Suite`);
+  if (firstFailure) console.warn(`  first failure: ${firstFailure}`);
 }
 
 // Find the location's blogs, so nobody has to look up a blog id by hand and
@@ -445,6 +475,8 @@ async function loadPosts() {
     headers.Authorization = `Bearer ${token}`;
     headers.Version = process.env.BLOG_API_VERSION || '2021-07-28';
   }
+  GHL.headers = headers;
+  GHL.base = process.env.GHL_API_BASE || 'https://services.leadconnectorhq.com';
 
   try {
     // An explicit BLOG_API wins, so a middleware endpoint or a hand-built GHL
@@ -494,6 +526,11 @@ async function loadPosts() {
       (JSON.parse(fs.readFileSync(baseline, 'utf8')).posts || [])
         .map(normalize).filter(Boolean).map((p) => [p.slug, p]),
     );
+
+    // Posts written in Growth Suite have no baseline. Their body has to come
+    // from GHL itself, one request per post, before the baseline is consulted.
+    await fetchBodies(posts.filter((p) => !stripTags(p.content) && !bodies.has(p.slug)));
+
     let filled = 0;
     const dropped = [];
     posts = posts.filter((p) => {
