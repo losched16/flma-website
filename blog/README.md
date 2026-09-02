@@ -174,5 +174,17 @@ and lists them rather than guessing; `--blog "FLMA Blog"` (and `--author`,
 `--category`) says which. Picking the first silently is how forty posts end up
 somewhere nobody meant to put them.
 
+Two things about the GHL API that cost real time, recorded so nobody pays
+twice:
+
+- **The post listing needs a `status` filter.** Without one it answers
+  `{"blogs":[]}` for a blog holding forty published posts. Both scripts pass
+  it now. Before they did, every run saw "nothing there" and created again.
+- **A taken slug is not rejected — it is suffixed.** `some-post` becomes
+  `some-post-5959`. That is how the bug above turned into duplicates.
+  `node blog/ghl-push.js --dedupe` lists numbered copies of known posts;
+  `--dedupe --yes` archives them (never deletes). The workflow has it as the
+  `dedupe` input.
+
 The images still point at the old domain and break the day it comes down.
 `images.txt` lists them for a bulk download and re-upload to Growth Suite.

@@ -23,6 +23,14 @@ on:
         description: 'Diagnose: which field is the API rejecting? (creates a few throwaway posts)'
         type: boolean
         default: false
+      dedupe:
+        description: 'Numbered duplicate copies of known posts: leave alone, list them, or archive them'
+        type: choice
+        default: 'off'
+        options:
+          - 'off'
+          - report
+          - archive
       no_author:
         description: 'Post without an author'
         type: boolean
@@ -84,6 +92,7 @@ jobs:
           # name with a quote or a space in it cannot break the command.
           DRY_RUN: ${{ inputs.dry_run }}
           PROBE: ${{ inputs.probe }}
+          DEDUPE: ${{ inputs.dedupe }}
           NO_AUTHOR: ${{ inputs.no_author }}
           NO_CATEGORY: ${{ inputs.no_category }}
           LIMIT: ${{ inputs.limit }}
@@ -94,6 +103,8 @@ jobs:
         run: |
           set --
           if [ "$PROBE" = "true" ]; then set -- "$@" --probe; fi
+          if [ "$DEDUPE" = "report" ]; then set -- "$@" --dedupe; fi
+          if [ "$DEDUPE" = "archive" ]; then set -- "$@" --dedupe --yes; fi
           if [ "$DRY_RUN" = "true" ]; then set -- "$@" --dry-run; fi
           if [ "$NO_AUTHOR" = "true" ]; then set -- "$@" --no-author; fi
           if [ "$NO_CATEGORY" = "true" ]; then set -- "$@" --no-category; fi

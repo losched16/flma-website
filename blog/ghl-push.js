@@ -8,6 +8,7 @@
  *   node blog/ghl-push.js --limit 3            # the first few, to test the shape
  *   node blog/ghl-push.js --blog "FLMA Blog"   # when the location has several
  *   node blog/ghl-push.js --audit              # what did GHL actually keep?
+ *   node blog/ghl-push.js --dedupe [--yes]     # list / archive numbered duplicate copies
  *
  * Env (same two the site build already uses, plus nothing else):
  *   GHL_LOCATION_ID   the sub-account location id
@@ -37,6 +38,9 @@ const DRY = flag('--dry-run');
 const AUDIT = flag('--audit');
 // Find which field the API is rejecting, by removing them one at a time.
 const PROBE = flag('--probe');
+// Find (and with --yes, archive) numbered duplicate copies of known posts.
+const DEDUPE = flag('--dedupe');
+const YES = flag('--yes');
 const ONLY = value('--only', '');
 const LIMIT = Number(value('--limit', '0')) || 0;
 const IN = path.resolve(ROOT, value('--in', 'blog/import/posts.json'));
@@ -233,22 +237,69 @@ function choose(rows, wanted, label, nameOf, flagName) {
   // Anything already there is updated in place, so a re-run never duplicates.
   // This has to page: a library bigger than one page would look half-empty and
   // the missing half would be created a second time.
+  // GHL answers {"blogs":[]} to a listing with no status filter, however many
+  // posts the blog holds - which is how this script spent a week creating
+  // duplicates while reporting "already published: 0". Every status is asked
+  // for, so a draft with the same slug is found too and updated rather than
+  // doubled.
   const existing = new Map();
   let current = [];
   try {
-    for (let offset = 0; ; offset += PAGE) {
-      const page = list(
-        await api('GET', `/blogs/posts/all?locationId=${encodeURIComponent(LOCATION)}`
-          + `&blogId=${encodeURIComponent(blogId)}&limit=${PAGE}&offset=${offset}`),
-        'blogs',
-      );
-      current.push(...page);
-      if (page.length < PAGE) break;
+    for (const status of ['PUBLISHED', 'DRAFT', 'SCHEDULED', 'ARCHIVED']) {
+      for (let offset = 0; ; offset += PAGE) {
+        const page = list(
+          await api('GET', `/blogs/posts/all?locationId=${encodeURIComponent(LOCATION)}`
+            + `&blogId=${encodeURIComponent(blogId)}&status=${status}&limit=${PAGE}&offset=${offset}`),
+          'blogs',
+        );
+        current.push(...page.map((p) => ({ ...p, status: p.status || status })));
+        if (page.length < PAGE) break;
+      }
     }
-    current.forEach((p) => { if (p && p.urlSlug) existing.set(p.urlSlug, idOf(p)); });
-    console.log(`  already published: ${existing.size}`);
+    current.forEach((p) => { if (p && p.urlSlug && !existing.has(p.urlSlug)) existing.set(p.urlSlug, idOf(p)); });
+    console.log(`  already in the blog: ${existing.size} (${current.filter((p) => p.status === 'PUBLISHED').length} published)`);
   } catch (err) {
     console.warn(`  could not list existing posts (${err.message}) — treating every post as new`);
+  }
+
+  // Duplicates made by the bug above: GHL keeps a slug unique by appending a
+  // number, so a second copy of "some-post" is "some-post-5959". A post whose
+  // slug is a known slug plus such a suffix is a copy, and is archived rather
+  // than deleted - archived posts never render, and nothing is destroyed.
+  if (DEDUPE) {
+    const known = new Set(posts.map((p) => p.slug));
+    const copies = current.filter((p) => {
+      const m = /^(.*)-(\d{2,6})$/.exec(p.urlSlug || '');
+      return m && known.has(m[1]) && p.status !== 'ARCHIVED';
+    });
+    console.log(`\n--- duplicates: ${copies.length} ---\n`);
+    copies.forEach((p) => console.log(`  ${p.urlSlug}   ${idOf(p)}   ${p.status}`));
+    if (!copies.length) return;
+    if (!YES) {
+      console.log('\nre-run with --yes to archive these. Nothing is deleted.');
+      return;
+    }
+    let archived = 0;
+    for (const p of copies) {
+      try {
+        await api('PUT', `/blogs/posts/${idOf(p)}`, {
+          title: p.title, locationId: LOCATION, blogId,
+          rawHTML: p.rawHTML || '<p></p>', description: p.description || '',
+          urlSlug: p.urlSlug, imageUrl: p.imageUrl || '', imageAltText: p.imageAltText || '',
+          publishedAt: p.publishedAt || new Date().toISOString(),
+          ...(authorId ? { author: authorId } : {}),
+          ...(categoryIds.length ? { categories: categoryIds } : {}),
+          status: 'ARCHIVED',
+        });
+        archived += 1;
+        console.log(`archived ${p.urlSlug}`);
+      } catch (err) {
+        console.error(`FAILED   ${p.urlSlug}: ${err.message}`);
+      }
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    console.log(`\n${archived} of ${copies.length} archived`);
+    return;
   }
 
   // What did GHL actually keep? Worth asking directly rather than inferring it

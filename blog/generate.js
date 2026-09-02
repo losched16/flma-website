@@ -411,9 +411,11 @@ async function discoverGhlPosts(headers) {
 
   const posts = [];
   for (const blogId of blogIds) {
+    // Without a status filter the listing answers {"blogs":[]} for a blog
+    // that holds forty published posts. Learned the hard way.
     posts.push(...await fetchAllPages(
       `${base}/blogs/posts/all?locationId=${encodeURIComponent(location)}`
-      + `&blogId=${encodeURIComponent(blogId)}&limit=${PAGE}&offset=0`,
+      + `&blogId=${encodeURIComponent(blogId)}&status=PUBLISHED&limit=${PAGE}&offset=0`,
       headers,
     ));
   }
