@@ -373,7 +373,7 @@ async function fetchBodies(list) {
       const text = await res.text();
       if (!res.ok) throw new Error(`${res.status} ${text.slice(0, 160)}`);
       const data = JSON.parse(text);
-      const post = data.blog || data.post || data.data || data;
+      const post = data.blogPost || data.blog || data.post || data.data || data;
       const body = post && (post.rawHTML || post.content || '');
       if (stripTags(body)) { p.content = body; got += 1; }
     } catch (err) {

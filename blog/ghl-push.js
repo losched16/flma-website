@@ -348,10 +348,11 @@ function choose(rows, wanted, label, nameOf, flagName) {
     if (one) {
       try {
         const data = await api('GET', `/blogs/posts/${encodeURIComponent(idOf(one))}?locationId=${encodeURIComponent(LOCATION)}`);
-        const post = data.blog || data.post || data.data || data;
+        const post = data.blogPost || data.blog || data.post || data.data || data;
         const body = (post && (post.rawHTML || post.content)) || '';
         console.log(`\nGET /blogs/posts/{id} for "${one.urlSlug}":`);
         console.log(`  top-level keys: ${Object.keys(data || {}).join(', ')}`);
+        console.log(`  post keys: ${Object.keys(post || {}).join(', ')}`);
         console.log(`  body: ${body ? `${body.length} chars` : 'NONE'}`);
         console.log(`  raw: ${String(lastRaw).replace(/\s+/g, ' ').slice(0, 400)}`);
       } catch (err) {
