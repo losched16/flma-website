@@ -479,10 +479,40 @@ async function loadPosts() {
   // build-time hiccup. It is only used when the live feed yields nothing, so
   // it can never resurrect a post that was deliberately removed upstream.
   const baseline = path.join(__dirname, 'import', 'posts.json');
-  if (!posts.length && !useSample && !fileArg && fs.existsSync(baseline)) {
+  const haveBaseline = !useSample && !fileArg && fs.existsSync(baseline);
+  if (!posts.length && haveBaseline) {
     console.warn(`the live feed yielded no published posts — falling back to ${path.relative(ROOT, baseline)}`);
     all = JSON.parse(fs.readFileSync(baseline, 'utf8')).posts || [];
     posts = publishable(all);
+  } else if (haveBaseline) {
+    // GHL's listing carries everything about a post except its body. For the
+    // imported library the body is in the baseline, keyed by slug, so take the
+    // live feed's word on title, image, date and status, and its body from
+    // here. A post with no body anywhere is not published: an empty page is
+    // worse than a missing one.
+    const bodies = new Map(
+      (JSON.parse(fs.readFileSync(baseline, 'utf8')).posts || [])
+        .map(normalize).filter(Boolean).map((p) => [p.slug, p]),
+    );
+    let filled = 0;
+    const dropped = [];
+    posts = posts.filter((p) => {
+      if (stripTags(p.content)) return true;
+      const b = bodies.get(p.slug);
+      if (b && stripTags(b.content)) {
+        p.content = b.content;
+        p.excerpt = p.excerpt || b.excerpt;
+        p.seoDescription = p.seoDescription || b.seoDescription;
+        filled += 1;
+        return true;
+      }
+      dropped.push(p.slug);
+      return false;
+    });
+    if (filled) console.log(`${filled} post(s) took their body from ${path.relative(ROOT, baseline)}`);
+    if (dropped.length) {
+      console.warn(`${dropped.length} post(s) have no body in the live feed or the baseline and were not published: ${dropped.join(', ')}`);
+    }
   }
 
   if (all.length !== posts.length) {
