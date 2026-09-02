@@ -365,7 +365,11 @@ async function fetchBodies(list) {
   for (const p of list) {
     if (!p.id) continue;
     try {
-      const res = await fetch(`${GHL.base}/blogs/posts/${encodeURIComponent(p.id)}`, { headers: GHL.headers });
+      // The id is in the path, and GHL still insists on the location as a query.
+      const res = await fetch(
+        `${GHL.base}/blogs/posts/${encodeURIComponent(p.id)}?locationId=${encodeURIComponent(process.env.GHL_LOCATION_ID || '')}`,
+        { headers: GHL.headers },
+      );
       const text = await res.text();
       if (!res.ok) throw new Error(`${res.status} ${text.slice(0, 160)}`);
       const data = JSON.parse(text);

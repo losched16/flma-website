@@ -347,7 +347,7 @@ function choose(rows, wanted, label, nameOf, flagName) {
     const one = current.find((p) => idOf(p));
     if (one) {
       try {
-        const data = await api('GET', `/blogs/posts/${encodeURIComponent(idOf(one))}`);
+        const data = await api('GET', `/blogs/posts/${encodeURIComponent(idOf(one))}?locationId=${encodeURIComponent(LOCATION)}`);
         const post = data.blog || data.post || data.data || data;
         const body = (post && (post.rawHTML || post.content)) || '';
         console.log(`\nGET /blogs/posts/{id} for "${one.urlSlug}":`);
