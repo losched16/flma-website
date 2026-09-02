@@ -180,8 +180,10 @@ function choose(rows, wanted, label, nameOf, flagName) {
   // A relative imageUrl is rejected by GHL with a generic 404 on every single
   // post, which reads as a broken script rather than a missing setting. Catch
   // it here, before anything is sent.
+  // Only when something would actually be sent: an audit reads, a probe
+  // carries its own image, and neither needs the site's address.
   const relative = posts.filter((p) => p.image && p.image.startsWith('/'));
-  if (relative.length && !SITE) {
+  if (relative.length && !SITE && !AUDIT && !PROBE) {
     console.error(`${relative.length} post(s) point at images in this repo (e.g. ${relative[0].image}).`);
     console.error('Growth Suite needs a full URL, so set SITE_URL to wherever the site is served from');
     console.error('  e.g. SITE_URL=https://flma-vercel.vercel.app');

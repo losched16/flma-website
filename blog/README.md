@@ -47,9 +47,13 @@ library larger than one page is paged through rather than truncated.
 | `GHL_API_BASE` | Non-default API host. Defaults to `https://services.leadconnectorhq.com`. |
 | `BLOG_API_VERSION` | GHL API version header. Defaults to `2021-07-28`. |
 
-With nothing configured - or if the token is rejected, or the feed is
-unreachable - the build writes the index in its empty state and exits 0. A blog
-problem can never take the site's deploy down with it.
+Growth Suite is the source of truth whenever it answers. When it does not -
+nothing configured, a rejected token, an outage, or nothing published yet -
+the build falls back to `blog/import/posts.json`, the imported library, and
+says so in the build log. The fallback only kicks in when the live feed yields
+*nothing*, so it can never bring back a post that was deliberately removed
+upstream. Either way the build exits 0: a blog problem can never take the
+site's deploy down with it, and it can never ship an empty blog either.
 
 The token is a live credential: it belongs in Vercel's environment variables
 only, never in this repo.

@@ -434,7 +434,7 @@ async function loadPosts() {
 
   if (!api && !(token && location)) {
     console.warn('no blog source configured — set GHL_LOCATION_ID and BLOG_API_TOKEN '
-      + '(or BLOG_API). Writing the blog index in its empty state.');
+      + '(or BLOG_API).');
     return [];
   }
 
@@ -455,18 +455,33 @@ async function loadPosts() {
   } catch (err) {
     // A broken feed must not take the whole site's deploy down with it.
     console.error('could not read the blog feed:', err.message);
-    console.error('writing the index in its empty state instead.');
     return [];
   }
 }
 
 // ---------- main -------------------------------------------------------------
 (async () => {
-  const all = (await loadPosts()).map(normalize).filter(Boolean);
-  const posts = all
+  const publishable = (list) => list
+    .map(normalize).filter(Boolean)
     .filter((p) => p.slug && p.title)
     .filter((p) => p.status === 'published')
     .sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
+
+  let all = await loadPosts();
+  let posts = publishable(all);
+
+  // Growth Suite is the source of truth when it answers. When it does not -
+  // missing variables, a rejected token, an outage, or simply nothing
+  // published yet - the imported library is a known-good baseline, and a blog
+  // with forty posts in it must never deploy as an empty page because of a
+  // build-time hiccup. It is only used when the live feed yields nothing, so
+  // it can never resurrect a post that was deliberately removed upstream.
+  const baseline = path.join(__dirname, 'import', 'posts.json');
+  if (!posts.length && !useSample && !fileArg && fs.existsSync(baseline)) {
+    console.warn(`the live feed yielded no published posts — falling back to ${path.relative(ROOT, baseline)}`);
+    all = JSON.parse(fs.readFileSync(baseline, 'utf8')).posts || [];
+    posts = publishable(all);
+  }
 
   if (all.length !== posts.length) {
     console.log(`skipped ${all.length - posts.length} post(s): unpublished, or missing a slug or title`);
