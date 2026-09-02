@@ -180,6 +180,11 @@ twice:
 - **The post listing needs a `status` filter.** Without one it answers
   `{"blogs":[]}` for a blog holding forty published posts. Both scripts pass
   it now. Before they did, every run saw "nothing there" and created again.
+- **The listing never includes a post's body.** `rawHTML` comes only from
+  `GET /blogs/posts/{id}?locationId=…`, answered under a `blogPost` key. The
+  build takes bodies for the imported library from `import/posts.json` and
+  fetches each Growth-Suite-written post individually. A post with no body
+  anywhere is named in the build log and not published.
 - **A taken slug is not rejected — it is suffixed.** `some-post` becomes
   `some-post-5959`. That is how the bug above turned into duplicates.
   `node blog/ghl-push.js --dedupe` lists numbered copies of known posts;
