@@ -171,8 +171,10 @@ function renderShell({ title, description, canonical, main }) {
 
   html = html.replace('</style>', `${BLOG_CSS}\n</style>`);
 
-  // The shell's own nav highlight belongs to the page it came from.
+  // The shell's own nav highlight belongs to the page it came from; these
+  // pages are the blog, so mark that instead.
   html = html.replace(/ class="active"/g, '');
+  html = html.replace('<li><a href="/blog">Blog</a></li>', '<li><a href="/blog" class="active">Blog</a></li>');
 
   const start = html.indexOf('<main>');
   const end = html.indexOf('</main>');
