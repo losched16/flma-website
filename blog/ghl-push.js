@@ -68,6 +68,10 @@ const headers = {
 };
 
 // ---------- api --------------------------------------------------------------
+// The body of the most recent response, kept so an audit that finds nothing
+// can show what GHL actually said rather than what this script made of it.
+let lastRaw = '';
+
 async function api(method, pathname, body) {
   const res = await fetch(`${BASE}${pathname}`, {
     method,
@@ -75,6 +79,7 @@ async function api(method, pathname, body) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
+  lastRaw = text;
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch (_) { data = { raw: text }; }
   if (!res.ok) {
@@ -250,6 +255,30 @@ function choose(rows, wanted, label, nameOf, flagName) {
   // from a blank space on the rendered page.
   if (AUDIT) {
     console.log(`\n--- what Growth Suite holds: ${current.length} post(s) ---\n`);
+
+    // Zero is the interesting answer: either the posts are gone, or the
+    // listing is being read wrong. Only the raw body can tell those apart, so
+    // show it, then ask the same question a few slightly different ways.
+    if (!current.length) {
+      const show = (label, raw) => console.log(`${label}\n  ${String(raw || '(empty body)').replace(/\s+/g, ' ').slice(0, 700)}\n`);
+      show('raw body of the listing as sent:', lastRaw);
+      const loc = encodeURIComponent(LOCATION);
+      const variants = [
+        ['without offset', `/blogs/posts/all?locationId=${loc}&blogId=${encodeURIComponent(blogId)}&limit=10`],
+        ['with skip instead of offset', `/blogs/posts/all?locationId=${loc}&blogId=${encodeURIComponent(blogId)}&limit=10&skip=0`],
+        ['with status=PUBLISHED', `/blogs/posts/all?locationId=${loc}&blogId=${encodeURIComponent(blogId)}&limit=10&offset=0&status=PUBLISHED`],
+        ['without blogId', `/blogs/posts/all?locationId=${loc}&limit=10&offset=0`],
+      ];
+      for (const [label, url] of variants) {
+        try {
+          const data = await api('GET', url);
+          const rows = list(data, 'blogs');
+          show(`${label} → ${rows.length} post(s); raw:`, lastRaw);
+        } catch (err) {
+          show(`${label} → error:`, err.message);
+        }
+      }
+    }
     const missing = { imageUrl: [], description: [], publishedAt: [], rawHTML: [] };
     current.forEach((p) => {
       Object.keys(missing).forEach((f) => { if (!p[f]) missing[f].push(p.urlSlug); });
