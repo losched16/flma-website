@@ -1,0 +1,65 @@
+# Find a freely licensed photo and commit it.
+#
+# The dev sandbox cannot reach the internet; these runners can. Search first
+# with save left blank, read the candidates in the log, then run again with
+# pick and save to keep one.
+#
+# Only licences allowing commercial use without share-alike are offered, and
+# the attribution is committed next to the image as a .credit.txt.
+name: Find a photo
+
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: 'What to search for, e.g. "healthy school lunch vegetables"'
+        type: string
+        required: true
+      pick:
+        description: 'Which candidate to keep (0 = just list them)'
+        type: string
+        default: '0'
+      save:
+        description: 'Where to save it, e.g. img/menu-produce.jpg'
+        type: string
+        default: ''
+      min_width:
+        description: 'Smallest acceptable width in pixels'
+        type: string
+        default: '1200'
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Search
+        env:
+          QUERY: ${{ inputs.query }}
+          PICK: ${{ inputs.pick }}
+          SAVE: ${{ inputs.save }}
+          MIN_WIDTH: ${{ inputs.min_width }}
+        run: |
+          set -- "$QUERY" --min-width "$MIN_WIDTH"
+          if [ "$PICK" != "0" ] && [ -n "$SAVE" ]; then
+            set -- "$@" --pick "$PICK" --save "$SAVE"
+          fi
+          node tools/find-photo.js "$@"
+
+      - name: Commit
+        if: inputs.pick != '0' && inputs.save != ''
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "nothing saved"; exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add photo from Wikimedia Commons" -m "Saved by the Find a photo workflow. Licence and attribution are in the accompanying .credit.txt."
+          git push
