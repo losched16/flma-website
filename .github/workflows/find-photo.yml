@@ -27,6 +27,10 @@ on:
         description: 'Smallest acceptable width in pixels'
         type: string
         default: '1200'
+      unsplash_url:
+        description: 'An Unsplash share link. Set this to use a chosen photo instead of searching.'
+        type: string
+        default: ''
 
 jobs:
   find:
@@ -39,7 +43,19 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Resolve an Unsplash link
+        if: inputs.unsplash_url != ''
+        env:
+          URL: ${{ inputs.unsplash_url }}
+          SAVE: ${{ inputs.save }}
+          MIN_WIDTH: ${{ inputs.min_width }}
+        run: |
+          set -- "$URL" --width "$MIN_WIDTH"
+          if [ -n "$SAVE" ]; then set -- "$@" --save "$SAVE"; fi
+          node tools/unsplash.js "$@"
+
       - name: Search
+        if: inputs.unsplash_url == ''
         env:
           QUERY: ${{ inputs.query }}
           PICK: ${{ inputs.pick }}
@@ -53,7 +69,7 @@ jobs:
           node tools/find-photo.js "$@"
 
       - name: Commit
-        if: inputs.pick != '0' && inputs.save != ''
+        if: inputs.save != '' && (inputs.pick != '0' || inputs.unsplash_url != '')
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "nothing saved"; exit 0
@@ -61,5 +77,5 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Add photo from Wikimedia Commons" -m "Saved by the Find a photo workflow. Licence and attribution are in the accompanying .credit.txt."
+          git commit -m "Add photo" -m "Saved by the Find a photo workflow. Licence and attribution are in the accompanying .credit.txt."
           git push
