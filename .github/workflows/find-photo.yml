@@ -31,6 +31,14 @@ on:
         description: 'An Unsplash share link. Set this to use a chosen photo instead of searching.'
         type: string
         default: ''
+      image_url:
+        description: 'A direct image URL to copy into the repo. Wins over the other two.'
+        type: string
+        default: ''
+      note:
+        description: 'Where that image came from, recorded beside it'
+        type: string
+        default: ''
 
 jobs:
   find:
@@ -43,8 +51,16 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Fetch a direct image URL
+        if: inputs.image_url != ''
+        env:
+          URL: ${{ inputs.image_url }}
+          SAVE: ${{ inputs.save }}
+          NOTE: ${{ inputs.note }}
+        run: node tools/fetch-image.js "$URL" --save "$SAVE" --note "$NOTE"
+
       - name: Resolve an Unsplash link
-        if: inputs.unsplash_url != ''
+        if: inputs.image_url == '' && inputs.unsplash_url != ''
         env:
           URL: ${{ inputs.unsplash_url }}
           SAVE: ${{ inputs.save }}
@@ -55,7 +71,7 @@ jobs:
           node tools/unsplash.js "$@"
 
       - name: Search
-        if: inputs.unsplash_url == ''
+        if: inputs.image_url == '' && inputs.unsplash_url == ''
         env:
           QUERY: ${{ inputs.query }}
           PICK: ${{ inputs.pick }}
@@ -69,7 +85,7 @@ jobs:
           node tools/find-photo.js "$@"
 
       - name: Commit
-        if: inputs.save != '' && (inputs.pick != '0' || inputs.unsplash_url != '')
+        if: inputs.save != '' && (inputs.pick != '0' || inputs.unsplash_url != '' || inputs.image_url != '')
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "nothing saved"; exit 0
