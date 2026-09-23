@@ -69,12 +69,27 @@ async function viaOembed(pageUrl) {
   return { base: j.thumbnail_url.split('?')[0], author: j.author_name || '', how: 'oEmbed' };
 }
 
-/** The download endpoint 302s straight to the CDN. */
+/**
+ * The download endpoint redirects to the CDN, sometimes via another hop, so
+ * the redirect chain is followed and the URL it lands on is what counts.
+ */
 async function viaDownload(id) {
-  const res = await fetch(`https://unsplash.com/photos/${id}/download`, { headers: ua, redirect: 'manual' });
-  const loc = res.headers.get('location') || '';
-  if (!/images\.unsplash\.com/.test(loc)) throw new Error(`download redirect gave HTTP ${res.status}`);
-  return { base: loc.split('?')[0], author: '', how: 'download redirect' };
+  const res = await fetch(`https://unsplash.com/photos/${id}/download?force=true`, { headers: ua, redirect: 'follow' });
+  const landed = res.url || '';
+  if (/images\.unsplash\.com/.test(landed)) {
+    return { base: landed.split('?')[0], author: '', how: 'download redirect' };
+  }
+  throw new Error(`download landed on ${landed || '(nowhere)'} with HTTP ${res.status}`);
+}
+
+/** source.unsplash.com, retired but still redirecting for some photos. */
+async function viaSource(id) {
+  const res = await fetch(`https://source.unsplash.com/${id}/1600x1000`, { headers: ua, redirect: 'follow' });
+  const landed = res.url || '';
+  if (/images\.unsplash\.com/.test(landed)) {
+    return { base: landed.split('?')[0], author: '', how: 'source.unsplash.com' };
+  }
+  throw new Error(`source landed on ${landed || '(nowhere)'} with HTTP ${res.status}`);
 }
 
 /** Scraping the page. Works from a browser, 401s from a datacenter. */
@@ -89,37 +104,14 @@ async function viaPage(pageUrl) {
   return { base: og.split('?')[0], author, how: 'page og:image' };
 }
 
-(async () => {
-  const pageUrl = /^https?:\/\//.test(input)
-    ? input.split('?')[0]
-    : `https://unsplash.com/photos/${input}`;
-  // The id is the last hyphen-separated token of the slug.
-  const id = pageUrl.split('/').pop().split('-').pop();
-  console.log(`resolving ${pageUrl}\nphoto id     ${id}`);
-
-  let found = null;
-  const tried = [];
-  for (const attempt of [() => viaOembed(pageUrl), () => viaDownload(id), () => viaPage(pageUrl)]) {
-    try { found = await attempt(); break; }
-    catch (e) { tried.push(e.message); }
-  }
-  if (!found) {
-    console.error('could not resolve that link. Tried:');
-    tried.forEach((t) => console.error(`  - ${t}`));
-    process.exit(1);
-  }
-  tried.forEach((t) => console.log(`  (skipped: ${t})`));
-
-  const base = found.base;
-  const author = found.author || 'Unsplash contributor';
-  const description = '';
-  // Ask the CDN for what the site needs rather than whatever size answered.
+/**
+ * Fetch the image at the size the site needs and write it, with the
+ * photographer recorded beside it.
+ */
+async function keep(base, author, source) {
   const download = `${base}?w=${WIDTH}&q=80&auto=format&fit=crop`;
-
-  console.log(`resolved by  ${found.how}`);
   console.log(`\nphoto        ${base}`);
-  console.log(`by           ${author.slice(0, 80)}`);
-  if (description) console.log(`described as ${description.slice(0, 120)}`);
+  console.log(`by           ${String(author).slice(0, 80)}`);
   console.log(`use          ${download}`);
 
   if (!SAVE) {
@@ -134,11 +126,58 @@ async function viaPage(pageUrl) {
   const buf = Buffer.from(await img.arrayBuffer());
   if (!buf.length) throw new Error('empty download');
 
-  const out = path.resolve(ROOT, SAVE);
+  // auto=format can answer with WebP. Saving that as .jpg would leave the
+  // file lying about itself, so the name follows the bytes.
+  const ext = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/avif': '.avif' }[type] || '.jpg';
+  let target = SAVE;
+  if (path.extname(SAVE).toLowerCase() !== ext) {
+    target = SAVE.replace(/\.[a-z0-9]+$/i, '') + ext;
+    console.log(`note: served as ${type}, so saving as ${target}`);
+  }
+
+  const out = path.resolve(ROOT, target);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, buf);
   fs.writeFileSync(out.replace(/\.[a-z0-9]+$/i, '') + '.credit.txt',
-    `Photo by ${author}\nUnsplash Licence\n${pageUrl}\n`);
+    `Photo by ${author}\nUnsplash Licence\n${source}\n`);
 
-  console.log(`\nsaved ${SAVE} (${Math.round(buf.length / 1024)}KB, ${type}) and its .credit.txt`);
+  console.log(`\nsaved ${target} (${Math.round(buf.length / 1024)}KB, ${type}) and its .credit.txt`);
+}
+
+(async () => {
+  // Someone may hand over the CDN URL directly, in which case there is
+  // nothing to resolve.
+  if (/^https?:\/\/images\.unsplash\.com\//.test(input)) {
+    const direct = input.split('?')[0];
+    console.log(`given the CDN URL directly: ${direct}`);
+    await keep(direct, 'Unsplash contributor', direct);
+    return;
+  }
+
+  const pageUrl = /^https?:\/\//.test(input)
+    ? input.split('?')[0]
+    : `https://unsplash.com/photos/${input}`;
+  // The id is the last hyphen-separated token of the slug.
+  const id = pageUrl.split('/').pop().split('-').pop();
+  console.log(`resolving ${pageUrl}\nphoto id     ${id}`);
+
+  let found = null;
+  const tried = [];
+  for (const attempt of [() => viaDownload(id), () => viaSource(id), () => viaOembed(pageUrl), () => viaPage(pageUrl)]) {
+    try { found = await attempt(); break; }
+    catch (e) { tried.push(e.message); }
+  }
+  if (!found) {
+    console.error('could not resolve that link. Tried:');
+    tried.forEach((t) => console.error(`  - ${t}`));
+    console.error('\nUnsplash refuses datacenter addresses, and this runs on one.');
+    console.error('Open the photo in a browser, right-click the image, copy its');
+    console.error('address (it starts https://images.unsplash.com/photo-...) and');
+    console.error('pass that instead. It is accepted directly.');
+    process.exit(1);
+  }
+  tried.forEach((t) => console.log(`  (skipped: ${t})`));
+  console.log(`resolved by  ${found.how}`);
+
+  await keep(found.base, found.author || 'Unsplash contributor', pageUrl);
 })().catch((err) => { console.error(err.message); process.exit(1); });
