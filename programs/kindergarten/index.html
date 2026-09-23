@@ -583,44 +583,6 @@
 }
 .flma-site .section-divider { width: 60px; height: 2px; background: var(--orange); border: none; margin: 3rem auto; }
 
-/* Admission-specific */
-.flma-site .offers-card {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-lg);
-  padding: clamp(2rem, 4vw, 3rem);
-  position: relative;
-  box-shadow: 0 20px 50px -20px rgba(134,189,64,0.2);
-}
-.flma-site .offers-card::before {
-  content: 'Limited Time';
-  position: absolute;
-  top: -14px;
-  left: 2rem;
-  background: var(--orange);
-  color: var(--white);
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.45rem 1rem;
-  border-radius: 99px;
-  font-weight: 700;
-}
-.flma-site .offers-card h3 { margin-top: 0.5rem; }
-.flma-site .offers-card ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.7rem; }
-.flma-site .offers-card ul li { padding-left: 1.75rem; position: relative; }
-.flma-site .offers-card ul li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.5em;
-  width: 8px;
-  height: 8px;
-  background: var(--green);
-  border-radius: 50%;
-}
-.flma-site .offers-card ul li strong { color: var(--ink); }
-
 .flma-site .downloads-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -731,7 +693,7 @@
 <div class="flma-site">
 
   <div class="top-banner">
-    <span class="top-banner-msg">Now Enrolling for the Fall and Spring &nbsp;&middot;&nbsp; <strong>Admission is open</strong></span>
+    <span class="top-banner-msg">Now Enrolling &nbsp;&middot;&nbsp; <strong>Admission is open</strong></span>
     <!-- TODO: confirm FLMA's own Montessori Compass and Brightwheel portal URLs before go-live. -->
     <span class="portal-links">
       <a href="https://www.montessoricompass.com/login" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Montessori Compass</a>
@@ -848,7 +810,6 @@
     </div>
   </section>
 
-
   <section style="padding-block: clamp(3rem, 6vw, 5rem); background: var(--off-white); border-block: 1px solid var(--rule);">
     <div class="container">
       <figure style="margin:0; text-align:center; max-width:40em; margin-inline:auto;">
@@ -870,7 +831,6 @@
       </div>
     </div>
   </section>
-
 
   </main>
 

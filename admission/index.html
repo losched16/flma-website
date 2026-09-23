@@ -647,42 +647,6 @@
 .flma-site .section-divider { width: 60px; height: 2px; background: var(--orange); border: none; margin: 3rem auto; }
 
 /* Admission-specific */
-.flma-site .offers-card {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-lg);
-  padding: clamp(2rem, 4vw, 3rem);
-  position: relative;
-  box-shadow: 0 20px 50px -20px rgba(134,189,64,0.2);
-}
-.flma-site .offers-card::before {
-  content: 'Limited Time';
-  position: absolute;
-  top: -14px;
-  left: 2rem;
-  background: var(--orange);
-  color: var(--white);
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.45rem 1rem;
-  border-radius: 99px;
-  font-weight: 700;
-}
-.flma-site .offers-card h3 { margin-top: 0.5rem; }
-.flma-site .offers-card ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.7rem; }
-.flma-site .offers-card ul li { padding-left: 1.75rem; position: relative; }
-.flma-site .offers-card ul li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.5em;
-  width: 8px;
-  height: 8px;
-  background: var(--green);
-  border-radius: 50%;
-}
-.flma-site .offers-card ul li strong { color: var(--ink); }
 
 .flma-site .downloads-grid {
   display: grid;
@@ -794,7 +758,7 @@
 <div class="flma-site">
 
   <div class="top-banner">
-    <span class="top-banner-msg">Now Enrolling for the Fall and Spring &nbsp;&middot;&nbsp; <strong>Admission is open</strong></span>
+    <span class="top-banner-msg">Now Enrolling &nbsp;&middot;&nbsp; <strong>Admission is open</strong></span>
     <!-- TODO: confirm FLMA's own Montessori Compass and Brightwheel portal URLs before go-live. -->
     <span class="portal-links">
       <a href="https://www.montessoricompass.com/login" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Montessori Compass</a>
@@ -879,20 +843,6 @@
     </div>
   </section>
 
-  <section style="background: var(--off-white);">
-    <div class="container-narrow">
-      <div class="offers-card">
-        <h3>Enroll before March 31, 2026</h3>
-        <p style="color: var(--text-muted); margin-bottom: 0;">Families who enroll early this season receive:</p>
-        <ul>
-          <li><strong>50% off Registration</strong> &nbsp;<span style="color: var(--text-muted); font-size: 0.9em;">($100 value)</span></li>
-          <li><strong>5% Sibling Tuition Discount</strong></li>
-          <li><strong>10% Tuition Discount</strong> for Healthcare Workers &amp; Educators</li>
-          <li><strong>100% Refundable Registration Fee</strong> &nbsp;<span style="color: var(--text-muted); font-size: 0.9em;">($200 value)</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
   <section id="connect">
     <div class="container">
