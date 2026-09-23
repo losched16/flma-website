@@ -4,7 +4,7 @@
  *
  *   node tools/find-photo.js "fruit salad"
  *   node tools/find-photo.js "fruit salad|vegetable platter|fresh berries"
- *   node tools/find-photo.js "fruit salad" --save img/menu-produce.jpg --pick 2
+ *   node tools/find-photo.js "fruit salad" --save img/menu-lunch.jpg --pick 2
  *
  * Commons search ANDs every word, so short queries find more than long ones.
  * Several queries separated by | are run in one pass, because each run costs
