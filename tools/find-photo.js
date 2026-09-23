@@ -2,8 +2,13 @@
 /**
  * Find a photo that is actually licensed for the school to use.
  *
- *   node tools/find-photo.js "healthy school lunch vegetables"
- *   node tools/find-photo.js "…" --save img/menu-produce.jpg --pick 2
+ *   node tools/find-photo.js "fruit salad"
+ *   node tools/find-photo.js "fruit salad|vegetable platter|fresh berries"
+ *   node tools/find-photo.js "fruit salad" --save img/menu-produce.jpg --pick 2
+ *
+ * Commons search ANDs every word, so short queries find more than long ones.
+ * Several queries separated by | are run in one pass, because each run costs
+ * a minute of someone waiting on a GitHub runner.
  *
  * Searches Wikimedia Commons, which needs no API key and states a licence for
  * every file. Only licences that permit commercial use with no share-alike
@@ -44,16 +49,31 @@ const ua = { 'user-agent': 'flma-website-photo-search/1.0 (https://github.com/lo
 
 const text = (v) => String(v || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
-(async () => {
+async function search(term) {
   const url = `${api}?action=query&format=json&generator=search`
-    + `&gsrsearch=${encodeURIComponent('filetype:bitmap ' + query)}`
+    + `&gsrsearch=${encodeURIComponent('filetype:bitmap ' + term)}`
     + '&gsrnamespace=6&gsrlimit=40'
     + '&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1600';
-
   const res = await fetch(url, { headers: ua });
   if (!res.ok) throw new Error(`Commons search failed: ${res.status}`);
   const data = await res.json();
-  const pages = Object.values((data.query && data.query.pages) || {});
+  return Object.values((data.query && data.query.pages) || {});
+}
+
+(async () => {
+  const terms = query.split('|').map((t) => t.trim()).filter(Boolean);
+  const pages = [];
+  const seen = new Set();
+  for (const t of terms) {
+    const found = await search(t);
+    for (const p of found) {
+      if (seen.has(p.title)) continue;
+      seen.add(p.title);
+      p._term = t;
+      pages.push(p);
+    }
+  }
+  if (terms.length > 1) console.log(`searched ${terms.length} terms: ${terms.join(', ')}`);
 
   const candidates = [];
   for (const p of pages) {
@@ -73,18 +93,20 @@ const text = (v) => String(v || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '
       // thumburl is a resized render; descriptionurl is the human page.
       download: info.thumburl || info.url,
       page: info.descriptionurl,
+      term: p._term,
     });
   }
 
   if (!candidates.length) {
     console.log(`no freely licensed candidates for "${query}" at >=${MIN_W}px wide.`);
+    console.log('Commons ANDs every word, so try fewer words per query.');
     console.log('Commons is a photo archive, not a stock library, so this happens.');
     return;
   }
 
   candidates.forEach((c, i) => {
     console.log(`\n[${i + 1}] ${c.title}`);
-    console.log(`    ${c.width}x${c.height}  ${c.licence}  by ${c.author.slice(0, 60)}`);
+    console.log(`    ${c.width}x${c.height}  ${c.licence}  by ${c.author.slice(0, 60)}  [${c.term}]`);
     console.log(`    page: ${c.page}`);
   });
   console.log(`\n${candidates.length} candidate(s). Re-run with --pick <n> --save <path> to keep one.`);
