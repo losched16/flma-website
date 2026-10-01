@@ -122,6 +122,10 @@
   white-space: nowrap;
 }
 .flma-site .portal-links a:hover { color: var(--orange-soft); }
+/* The services' own icon-only marks, identifying where each link goes.
+   Decorative here: the link text already names the service, so a
+   screen reader repeating it would be noise. */
+.flma-site .portal-icon { width: 15px; height: 15px; flex-shrink: 0; display: block; }
 @media (max-width: 860px) {
   .flma-site .top-banner { grid-template-columns: 1fr; }
   .flma-site .top-banner-msg, .flma-site .portal-links { grid-column: 1; justify-self: center; }
@@ -706,8 +710,8 @@
     <span class="top-banner-msg">Now Enrolling &nbsp;&middot;&nbsp; <strong>Admission is open</strong></span>
     <!-- TODO: confirm FLMA's own Montessori Compass and Brightwheel portal URLs before go-live. -->
     <span class="portal-links">
-      <a href="https://www.montessoricompass.com/login" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Montessori Compass</a>
-      <a href="https://mybrightwheel.com/sign-in" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Brightwheel</a>
+      <a href="https://www.montessoricompass.com/login" target="_blank" rel="noopener"><img src="/img/portals/montessori-compass.png" alt="" width="15" height="15" class="portal-icon" loading="lazy" decoding="async"> Montessori Compass</a>
+      <a href="https://mybrightwheel.com/sign-in" target="_blank" rel="noopener"><img src="/img/portals/brightwheel.png" alt="" width="15" height="15" class="portal-icon" loading="lazy" decoding="async"> Brightwheel</a>
     </span>
   </div>
 
