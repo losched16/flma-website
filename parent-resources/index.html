@@ -801,58 +801,67 @@
   <section style="padding-block: clamp(3rem, 6vw, 5rem);">
     <div class="container-narrow">
 
-      <div class="resources-section-header">
-        <h3>This Month&rsquo;s Menu</h3>
-        <span class="month">August 2026</span>
+      <!-- The menu and the newsletters below are published by the school from
+           its Growth Suite dashboard and read live from the documents feed.
+           The markup inside each block is the fallback: it is what visitors
+           see before the school's first upload, and if the feed is ever
+           unreachable. Never leave it stale. -->
+      <div data-live-section="menu">
+        <div class="resources-section-header">
+          <h3>This Month&rsquo;s Menu</h3>
+          <span class="month" data-live-month>July 2026</span>
+        </div>
+
+        <div class="menu-feature" data-live-body>
+          <a href="/files/July-food-menu.pdf" class="menu-card" target="_blank" rel="noopener">
+            <img src="/img/menu-lunch.jpg" alt="A lunch of mandarin segments, apple slices, cherry tomatoes, egg and vegetables" loading="lazy" width="1600" height="900">
+            <div class="menu-card-body">
+              <div>
+                <h4>Lunch &amp; Snack Menu</h4>
+                <p>July 2026 &middot; PDF</p>
+              </div>
+              <span class="menu-card-cue">View the menu &rarr;</span>
+            </div>
+          </a>
+        </div>
       </div>
 
-      <div class="menu-feature">
-        <a href="/files/July-food-menu.pdf" class="menu-card" target="_blank" rel="noopener">
-          <img src="/img/menu-lunch.jpg" alt="A lunch of mandarin segments, apple slices, cherry tomatoes, egg and vegetables" loading="lazy" width="1600" height="900">
-          <div class="menu-card-body">
+      <div data-live-section="newsletter">
+        <div class="resources-section-header">
+          <h3>Classroom Newsletters &amp; Lesson Plans</h3>
+          <span class="month" data-live-month>August 2026</span>
+        </div>
+
+        <div class="downloads-grid" style="margin-top: 1.5rem;" data-live-body>
+          <a href="/files/Maple-Tree-August-2026-NL-LP.pdf" class="download-card" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
             <div>
-              <h4>Lunch &amp; Snack Menu</h4>
+              <h4>Maple Tree Classroom</h4>
               <p>August 2026 &middot; PDF</p>
             </div>
-            <span class="menu-card-cue">View the menu &rarr;</span>
-          </div>
-        </a>
-      </div>
-
-      <div class="resources-section-header">
-        <h3>Classroom Newsletters &amp; Lesson Plans</h3>
-        <span class="month">August 2026</span>
-      </div>
-
-      <div class="downloads-grid" style="margin-top: 1.5rem;">
-        <a href="/files/Maple-Tree-August-2026-NL-LP.pdf" class="download-card" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-          <div>
-            <h4>Maple Tree Classroom</h4>
-            <p>August 2026 &middot; PDF</p>
-          </div>
-        </a>
-        <a href="/files/Evergreen-August-2026-NL-LP.pdf" class="download-card" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-          <div>
-            <h4>Evergreen Classroom</h4>
-            <p>August 2026 &middot; PDF</p>
-          </div>
-        </a>
-        <a href="/files/Seedling-August-2026-NL-LP.pdf" class="download-card" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-          <div>
-            <h4>Seedlings Classroom</h4>
-            <p>August 2026 &middot; PDF</p>
-          </div>
-        </a>
-        <a href="/files/Redwoods-August-2026-NL-LP.pdf" class="download-card" target="_blank" rel="noopener">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-          <div>
-            <h4>Redwoods Classroom</h4>
-            <p>August 2026 &middot; PDF</p>
-          </div>
-        </a>
+          </a>
+          <a href="/files/Evergreen-August-2026-NL-LP.pdf" class="download-card" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <div>
+              <h4>Evergreen Classroom</h4>
+              <p>August 2026 &middot; PDF</p>
+            </div>
+          </a>
+          <a href="/files/Seedling-August-2026-NL-LP.pdf" class="download-card" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <div>
+              <h4>Seedlings Classroom</h4>
+              <p>August 2026 &middot; PDF</p>
+            </div>
+          </a>
+          <a href="/files/Redwoods-August-2026-NL-LP.pdf" class="download-card" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <div>
+              <h4>Redwoods Classroom</h4>
+              <p>August 2026 &middot; PDF</p>
+            </div>
+          </a>
+        </div>
       </div>
 
       <div class="resources-section-header">
@@ -957,6 +966,94 @@
   </footer>
 
 </div>
+<script>
+// Monthly menus and classroom newsletters come from the school's own
+// dashboard (Growth Suite > Website > Newsletters & Menus), through the same
+// public feed pattern the photo gallery uses. The school uploads next
+// month's set and this page follows; nobody has to commit a PDF or deploy.
+//
+// The markup already in the page is the fallback. It is only replaced once a
+// section comes back from the feed with at least one document, so a failed
+// request, an empty feed, or a visitor with JavaScript off still sees a
+// complete page rather than an empty slot.
+(function () {
+  var API = 'https://growth-suite-dashboards.vercel.app';
+  var LOCATION = '4prHssBwoHXJFBApYlKy';
+
+  var blocks = document.querySelectorAll('[data-live-section]');
+  if (!blocks.length || !window.fetch) return;
+
+  var PDF_ICON = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>';
+
+  function fileUrl(id) { return API + '/api/website/documents/file/' + encodeURIComponent(id); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // "application/pdf" -> "PDF"; anything else gets a plain word so the
+  // sub-label never claims a format the file isn't.
+  function kindOf(mime) {
+    if (!mime) return 'Download';
+    if (mime.indexOf('pdf') !== -1) return 'PDF';
+    if (mime.indexOf('image/') === 0) return 'Image';
+    if (mime.indexOf('word') !== -1) return 'Document';
+    return 'Download';
+  }
+
+  function card(doc, period) {
+    var sub = [period, kindOf(doc.mime)].filter(Boolean).join(' · ');
+    return '<a href="' + esc(fileUrl(doc.id)) + '" class="download-card" target="_blank" rel="noopener">'
+      + PDF_ICON
+      + '<div><h4>' + esc(doc.label) + '</h4><p>' + esc(sub) + '</p></div></a>';
+  }
+
+  // The menu keeps its photo, which the feed knows nothing about, so it is
+  // rebuilt from the existing card rather than from scratch.
+  function menuCard(block, doc, period) {
+    var existing = block.querySelector('.menu-card');
+    if (!existing) return card(doc, period);
+    existing.setAttribute('href', fileUrl(doc.id));
+    var h4 = existing.querySelector('.menu-card-body h4');
+    var p = existing.querySelector('.menu-card-body p');
+    if (h4) h4.textContent = doc.label;
+    if (p) p.textContent = [period, kindOf(doc.mime)].filter(Boolean).join(' · ');
+    return null;
+  }
+
+  function fill(block, section) {
+    var newest = (section.months || [])[0];
+    if (!newest || !newest.documents || !newest.documents.length) return;
+
+    var period = newest.period_label || '';
+    var monthEl = block.querySelector('[data-live-month]');
+    if (monthEl && period) monthEl.textContent = period;
+
+    var body = block.querySelector('[data-live-body]');
+    if (!body) return;
+
+    if (block.getAttribute('data-live-section') === 'menu') {
+      if (menuCard(block, newest.documents[0], period) === null) return;
+    }
+    body.innerHTML = newest.documents.map(function (d) { return card(d, period); }).join('');
+  }
+
+  fetch(API + '/api/website/documents/' + LOCATION)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !data.sections) return;
+      var bySection = {};
+      data.sections.forEach(function (s) { bySection[s.key] = s; });
+      Array.prototype.forEach.call(blocks, function (block) {
+        var s = bySection[block.getAttribute('data-live-section')];
+        if (s) fill(block, s);
+      });
+    })
+    .catch(function () { /* keep the markup that is already on the page */ });
+})();
+</script>
 <script>
 (function () {
   var toggle = document.querySelector('.nav-toggle');
