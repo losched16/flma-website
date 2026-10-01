@@ -39,6 +39,10 @@ on:
         description: 'Where that image came from, recorded beside it'
         type: string
         default: ''
+      favicon_site:
+        description: "A site whose icon-only mark to fetch, e.g. https://mybrightwheel.com"
+        type: string
+        default: ''
 
 jobs:
   find:
@@ -51,8 +55,15 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Fetch a site's icon
+        if: inputs.favicon_site != ''
+        env:
+          SITE: ${{ inputs.favicon_site }}
+          SAVE: ${{ inputs.save }}
+        run: node tools/fetch-favicon.js "$SITE" --save "$SAVE"
+
       - name: Fetch a direct image URL
-        if: inputs.image_url != ''
+        if: inputs.favicon_site == '' && inputs.image_url != ''
         env:
           URL: ${{ inputs.image_url }}
           SAVE: ${{ inputs.save }}
@@ -60,7 +71,7 @@ jobs:
         run: node tools/fetch-image.js "$URL" --save "$SAVE" --note "$NOTE"
 
       - name: Resolve an Unsplash link
-        if: inputs.image_url == '' && inputs.unsplash_url != ''
+        if: inputs.favicon_site == '' && inputs.image_url == '' && inputs.unsplash_url != ''
         env:
           URL: ${{ inputs.unsplash_url }}
           SAVE: ${{ inputs.save }}
@@ -71,7 +82,7 @@ jobs:
           node tools/unsplash.js "$@"
 
       - name: Search
-        if: inputs.image_url == '' && inputs.unsplash_url == ''
+        if: inputs.favicon_site == '' && inputs.image_url == '' && inputs.unsplash_url == ''
         env:
           QUERY: ${{ inputs.query }}
           PICK: ${{ inputs.pick }}
@@ -85,7 +96,7 @@ jobs:
           node tools/find-photo.js "$@"
 
       - name: Commit
-        if: inputs.save != '' && (inputs.pick != '0' || inputs.unsplash_url != '' || inputs.image_url != '')
+        if: inputs.save != '' && (inputs.pick != '0' || inputs.unsplash_url != '' || inputs.image_url != '' || inputs.favicon_site != '')
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "nothing saved"; exit 0
