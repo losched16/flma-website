@@ -1,0 +1,78 @@
+{
+  "year_label": "2026 – 2027",
+  "source": "Academic_year_calendar_2026_2027.docx, supplied by the school",
+  "note": "Dates the school listed without a year are resolved against the academic year: August to December fall in 2026, January to July in 2027. Two typed years that fell outside the academic year were read as the obvious intent and are recorded in \"corrections\".",
+  "corrections": [
+    "Tooth Fairy Visit was typed 2/5/26; read as 2/5/27.",
+    "Day After Thanksgiving was typed 11/27/25; read as 11/27/26."
+  ],
+  "events": [
+    { "start": "2026-08-10", "kind": "important", "label": "First day of the 2026 – 2027 academic year, with TK and Kindergarten orientation" },
+
+    { "start": "2026-09-07", "kind": "closure", "label": "Labor Day" },
+    { "start": "2026-09-11", "kind": "celebration", "label": "Grandparents Day" },
+    { "start": "2026-09-23", "kind": "important", "label": "Picture Day" },
+    { "start": "2026-09-25", "kind": "trip", "label": "Field trip to Apple Hill" },
+
+    { "start": "2026-10-12", "kind": "celebration", "label": "Columbus Day" },
+    { "start": "2026-10-23", "kind": "trip", "label": "Field trip to the pumpkin patch" },
+    { "start": "2026-10-30", "kind": "celebration", "label": "Halloween parade" },
+
+    { "start": "2026-11-06", "kind": "celebration", "label": "Diwali" },
+    { "start": "2026-11-07", "kind": "celebration", "label": "Dr. Maria Montessori’s birthday" },
+    { "start": "2026-11-09", "end": "2026-11-20", "kind": "important", "label": "Parent conferences" },
+    { "start": "2026-11-11", "kind": "celebration", "label": "Veterans Day" },
+    { "start": "2026-11-24", "kind": "celebration", "label": "Thanksgiving feast" },
+    { "start": "2026-11-26", "kind": "closure", "label": "Thanksgiving" },
+    { "start": "2026-11-27", "kind": "closure", "label": "Day after Thanksgiving" },
+
+    { "start": "2026-12-04", "kind": "celebration", "label": "Hanukkah" },
+    { "start": "2026-12-11", "kind": "event", "label": "Around the World Celebrations", "time": "5:00 – 7:00pm" },
+    { "start": "2026-12-18", "kind": "celebration", "label": "Christmas stocking exchange" },
+    { "start": "2026-12-24", "kind": "closure", "label": "Christmas Eve" },
+    { "start": "2026-12-25", "kind": "closure", "label": "Christmas Day" },
+    { "start": "2026-12-30", "kind": "celebration", "label": "New Year" },
+
+    { "start": "2027-01-01", "kind": "closure", "label": "New Year’s Day" },
+    { "start": "2027-01-04", "kind": "important", "label": "TK and Kindergarten open enrollment opens for 2027 – 2028" },
+    { "start": "2027-01-18", "kind": "closure", "label": "Martin Luther King Jr. Day" },
+    { "start": "2027-01-23", "kind": "event", "label": "Open House", "time": "2:00 – 4:00pm" },
+    { "start": "2027-01-23", "kind": "staff", "label": "Staff development day", "time": "8:00am – 5:00pm" },
+
+    { "start": "2027-02-05", "kind": "event", "label": "Tooth Fairy visit" },
+    { "start": "2027-02-06", "kind": "celebration", "label": "Lunar New Year" },
+    { "start": "2027-02-12", "kind": "celebration", "label": "Valentine’s Day friendship party" },
+    { "start": "2027-02-15", "kind": "closure", "label": "Presidents’ Day" },
+
+    { "start": "2027-03-07", "kind": "celebration", "label": "Dr. Seuss’s birthday" },
+    { "start": "2027-03-09", "kind": "celebration", "label": "Eid" },
+    { "start": "2027-03-14", "kind": "celebration", "label": "National Pi Day" },
+    { "start": "2027-03-16", "kind": "important", "label": "Picture Day" },
+    { "start": "2027-03-17", "kind": "celebration", "label": "St. Patrick’s Day leprechaun mischief" },
+    { "start": "2027-03-26", "kind": "celebration", "label": "Easter egg hunt" },
+
+    { "start": "2027-04-02", "kind": "important", "label": "Summer camp open enrollment opens" },
+    { "start": "2027-04-12", "end": "2027-04-23", "kind": "important", "label": "Parent conferences" },
+    { "start": "2027-04-22", "kind": "celebration", "label": "Earth Day gardening project" },
+
+    { "start": "2027-05-03", "end": "2027-05-07", "kind": "event", "label": "Teacher Appreciation Week" },
+    { "start": "2027-05-05", "kind": "celebration", "label": "Cinco de Mayo" },
+    { "start": "2027-05-07", "kind": "celebration", "label": "Mother’s Day celebration" },
+    { "start": "2027-05-15", "kind": "event", "label": "Kindergarten graduation" },
+    { "start": "2027-05-31", "kind": "closure", "label": "Memorial Day" },
+
+    { "start": "2027-06-01", "kind": "important", "label": "First day of summer camp" },
+    { "start": "2027-06-11", "kind": "trip", "label": "Summer field trip" },
+    { "start": "2027-06-18", "kind": "celebration", "label": "Father’s Day celebration" },
+    { "start": "2027-06-19", "kind": "celebration", "label": "Juneteenth" },
+    { "start": "2027-06-25", "kind": "trip", "label": "Summer field trip" },
+    { "start": "2027-06-26", "kind": "event", "label": "Open House", "time": "2:00 – 4:00pm" },
+    { "start": "2027-06-27", "kind": "staff", "label": "Staff development day", "time": "8:00am – 5:00pm" },
+
+    { "start": "2027-07-05", "kind": "closure", "label": "Independence Day, observed" },
+    { "start": "2027-07-07", "kind": "event", "label": "Fire department visit", "time": "10:00 – 11:00am" },
+    { "start": "2027-07-09", "kind": "trip", "label": "Summer field trip" },
+    { "start": "2027-07-23", "kind": "trip", "label": "Summer field trip" },
+    { "start": "2027-07-30", "kind": "event", "label": "TK and Kindergarten orientation", "time": "6:00 – 8:00pm" }
+  ]
+}
