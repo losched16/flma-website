@@ -1,0 +1,3 @@
+Icon of https://www.montessoricompass.com, used to label the link to that service.
+https://www.montessoricompass.com/apple-touch-icon.png
+fetched 2026-10-01
