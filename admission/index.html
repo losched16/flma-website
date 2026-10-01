@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admission — Folsom Lake Montessori Academy</title>
-<meta name="description" content="Apply to Folsom Lake Montessori. Three-step admission process. Enrolling for Summer Camp and Fall 2026.">
+<meta name="description" content="Apply to Folsom Lake Montessori. A three-step admission process, a waived registration fee, and discounts for siblings, educators and healthcare workers.">
 <meta property="og:title" content="Admission — Folsom Lake Montessori Academy">
-<meta property="og:description" content="Apply to Folsom Lake Montessori. Three-step admission process. Enrolling for Summer Camp and Fall 2026.">
+<meta property="og:description" content="Apply to Folsom Lake Montessori. A three-step admission process, a waived registration fee, and discounts for siblings, educators and healthcare workers.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' stroke='%2386BD40' stroke-width='2' fill='none'/%3E%3Cpath d='M20 8 C 14 14, 14 22, 20 32 C 26 22, 26 14, 20 8 Z' fill='%2386BD40'/%3E%3C/svg%3E">
 </head>
@@ -647,6 +647,43 @@
 .flma-site .section-divider { width: 60px; height: 2px; background: var(--orange); border: none; margin: 3rem auto; }
 
 /* Admission-specific */
+.flma-site .offers-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: clamp(2rem, 4vw, 3rem);
+  position: relative;
+  box-shadow: 0 20px 50px -20px rgba(134,189,64,0.2);
+}
+.flma-site .offers-card::before {
+  content: 'Enrollment Offers';
+  position: absolute;
+  top: -14px;
+  left: 2rem;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem;
+  border-radius: 99px;
+  font-weight: 700;
+}
+.flma-site .offers-card h3 { margin-top: 0.5rem; }
+.flma-site .offers-card ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.7rem; }
+.flma-site .offers-card ul li { padding-left: 1.75rem; position: relative; }
+.flma-site .offers-card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+}
+.flma-site .offers-card ul li strong { color: var(--ink); }
+
 
 .flma-site .downloads-grid {
   display: grid;
@@ -852,6 +889,19 @@
     </div>
   </section>
 
+
+  <section style="background: var(--off-white);">
+    <div class="container-narrow">
+      <div class="offers-card">
+        <h3>What enrolling families receive</h3>
+        <ul>
+          <li><strong>Waived Registration Fee</strong> &nbsp;<span style="color: var(--text-muted); font-size: 0.9em;">($200 value)</span></li>
+          <li><strong>5% Sibling Discount</strong> &nbsp;<span style="color: var(--text-muted); font-size: 0.9em;">each additional child</span></li>
+          <li><strong>10% Tuition Discount</strong> for Educators &amp; Healthcare Workers</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section id="connect">
     <div class="container">
