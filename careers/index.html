@@ -173,7 +173,7 @@
 .flma-site .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .flma-site .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .flma-site .mobile-nav { display: none; }
-@media (max-width: 1240px) {
+@media (max-width: 1160px) {
   /* The whole <nav>, not just the list - an empty nav still takes a flex
      slot and leaves the button floating mid-header. */
   .flma-site .nav-wrap > nav { display: none; }
@@ -707,11 +707,11 @@
             <a href="/parent-resources">Parent Resources <span class="caret">&#9662;</span></a>
             <ul class="submenu">
               <li><a href="/parent-resources">Parent Resources</a></li>
+              <li><a href="/blog">Blog</a></li>
               <li><a href="/gallery">Photo Gallery</a></li>
               <li><a href="/faqs">FAQ</a></li>
             </ul>
           </li>
-          <li><a href="/blog">Blog</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
@@ -733,9 +733,9 @@
         <li class="sub"><a href="/tuition">Tuition &amp; Financial Aid</a></li>
         <li><a href="/our-approach">Our Approach</a></li>
         <li><a href="/parent-resources">Parent Resources</a></li>
+        <li class="sub"><a href="/blog">Blog</a></li>
         <li class="sub"><a href="/gallery">Photo Gallery</a></li>
         <li class="sub"><a href="/faqs">FAQ</a></li>
-        <li><a href="/blog">Blog</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
       <a href="/admission" class="btn btn-primary">Admission Center</a>
@@ -880,7 +880,7 @@
     if (e.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); }
   });
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 1240 && !panel.hidden) setOpen(false);
+    if (window.innerWidth > 1160 && !panel.hidden) setOpen(false);
   });
 })();
 </script>

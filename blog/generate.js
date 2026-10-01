@@ -175,9 +175,17 @@ function renderShell({ title, description, canonical, main }) {
   // pages are the blog, so mark that instead.
   html = html.replace(/ class="active"/g, '');
   // Both header lists - the desktop nav and the mobile menu - but not the
-  // footer, which has no active state.
+  // footer, which has no active state. Blog sits under Parent Resources now,
+  // so its parent highlights too, the way every other nested page does.
   html = html.replace(/<header class="site-header">[\s\S]*?<\/header>/, (header) => header
-    .split('<li><a href="/blog">Blog</a></li>').join('<li><a href="/blog" class="active">Blog</a></li>'));
+    .split('<li><a href="/blog">Blog</a></li>')
+    .join('<li><a href="/blog" class="active">Blog</a></li>')
+    .split('<li class="sub"><a href="/blog">Blog</a></li>')
+    .join('<li class="sub"><a href="/blog" class="active">Blog</a></li>')
+    .split('<a href="/parent-resources">Parent Resources <span class="caret">&#9662;</span></a>')
+    .join('<a href="/parent-resources" class="active">Parent Resources <span class="caret">&#9662;</span></a>')
+    .split('<li><a href="/parent-resources">Parent Resources</a></li>\n        <li class="sub"><a href="/blog" class="active">Blog</a></li>')
+    .join('<li><a href="/parent-resources" class="active">Parent Resources</a></li>\n        <li class="sub"><a href="/blog" class="active">Blog</a></li>'));
 
   const start = html.indexOf('<main>');
   const end = html.indexOf('</main>');
@@ -191,7 +199,7 @@ const CTA_BAND = `
     <div class="container">
       <span class="eyebrow">Connect With Us</span>
       <h2>Come see it in person.</h2>
-      <p class="lede">Reading about a Montessori classroom only goes so far. Visit us, call with questions, or start an application whenever you are ready.</p>
+      <p class="lede">Reading about a Montessori classroom only goes so far. Visit us, call with questions, or start an application.</p>
       <div class="btns">
         <a href="/admission" class="btn btn-primary">Visit our Admission Center</a>
         <a href="tel:+19163519448" class="btn btn-orange">Call (916) 351-9448</a>
