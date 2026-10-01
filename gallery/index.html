@@ -126,12 +126,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: clamp(1rem, 2vw, 2rem);
   padding: 1rem var(--gutter);
-  max-width: 1280px;
+  max-width: 1360px;
   margin-inline: auto;
 }
-.flma-site .logo { display: flex; align-items: center; gap: 0.7rem; }
+.flma-site .logo {
+  flex-shrink: 0; display: flex; align-items: center; gap: 0.7rem; }
 .flma-site .nav-list { display: flex; gap: 2rem; list-style: none; align-items: center; }
 .flma-site .nav-list a {
   color: var(--ink-soft);
@@ -154,7 +155,7 @@
 /* Desktop nav: labels and the button never break mid-phrase, and the gap
    gives way before the items do. */
 .flma-site .nav-list a, .flma-site .nav-wrap > .btn { white-space: nowrap; }
-.flma-site .nav-list { gap: clamp(1.1rem, 1.8vw, 2rem); }
+.flma-site .nav-list { gap: clamp(0.85rem, 1.5vw, 1.6rem); }
 
 /* Mobile menu */
 .flma-site .nav-toggle {
@@ -172,7 +173,7 @@
 .flma-site .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .flma-site .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .flma-site .mobile-nav { display: none; }
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   /* The whole <nav>, not just the list - an empty nav still takes a flex
      slot and leaves the button floating mid-header. */
   .flma-site .nav-wrap > nav { display: none; }
@@ -500,7 +501,7 @@
   <header class="site-header">
     <div class="nav-wrap">
       <a href="/" class="logo">
-        <img src="/img/flma-logo.png" alt="Folsom Lake Montessori Academy" style="height: clamp(58px, 6vw, 76px); width: auto;">
+        <img src="/img/flma-logo.png" alt="Folsom Lake Montessori Academy" width="1000" height="300" style="height: clamp(58px, 6vw, 76px); width: auto; object-fit: contain;">
       </a>
       <nav>
         <ul class="nav-list">
@@ -842,7 +843,7 @@
     if (e.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); }
   });
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 1100 && !panel.hidden) setOpen(false);
+    if (window.innerWidth > 1240 && !panel.hidden) setOpen(false);
   });
 })();
 </script>
