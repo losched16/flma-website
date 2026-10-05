@@ -343,6 +343,24 @@
 .flma-site .contact-detail a.ci-value:hover { color: var(--orange); }
 .flma-site .contact-info .btn { margin-top: 0.75rem; }
 
+.flma-site .tour-callout {
+  display: flex; align-items: center; gap: 0.9rem;
+  margin: -0.5rem 0 2rem; padding: 1rem 1.15rem;
+  background: var(--orange-tint); border: 1px solid rgba(254,77,0,0.25);
+  border-radius: var(--r-md); color: var(--ink);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.flma-site .tour-callout:hover {
+  color: var(--ink); border-color: var(--orange);
+  transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(254,77,0,0.55);
+}
+.flma-site .tour-callout .tc-icon {
+  flex: none; width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center; background: var(--white); color: var(--orange);
+}
+.flma-site .tour-callout strong { display: block; font-size: 1.02rem; }
+.flma-site .tour-callout .tc-text > span { font-size: 0.9rem; color: var(--orange-deep); font-weight: 600; }
+
 .flma-site .staff-contacts {
   margin: 2rem 0;
   padding-top: 1.75rem;
@@ -533,6 +551,16 @@
         <div class="contact-info">
           <h2>Get in touch</h2>
           <p>Questions about programs, tuition, or scheduling a tour? We usually reply the same day.</p>
+
+          <a href="/tour" class="tour-callout">
+            <span class="tc-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <span class="tc-text">
+              <strong>Looking to book a tour?</strong>
+              <span>Pick a time to visit the classrooms &rarr;</span>
+            </span>
+          </a>
 
           <div class="contact-detail">
             <div class="ci-icon">
