@@ -1,0 +1,42 @@
+# Sends one contact message and one open house RSVP to the live website-form
+# endpoint, exactly as a browser on the school's site would (same Origin
+# header, same fields), and prints what came back.
+#
+# This creates REAL records: a contact in the school's GHL sub-account named
+# "Website Test" <website-form-test@example.com>, tagged and with notes that
+# say they are tests. Delete it in GHL afterwards. Run it on demand only, to
+# prove the path into GHL end to end; it is not a scheduled check.
+name: Website form smoke test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Contact form
+        run: |
+          curl -sS -w '\nHTTP %{http_code}\n' \
+            -X POST 'https://growth-suite-dashboards.vercel.app/api/website/contact/4prHssBwoHXJFBApYlKy' \
+            -H 'Origin: https://flma-vercel.vercel.app' \
+            -H 'Content-Type: application/json' \
+            -d '{"first_name":"Website","last_name":"Test","email":"website-form-test@example.com","phone":"","program":"Not sure yet","message":"Automated test of the website contact form. Safe to delete.","intent":"contact","website":"","elapsed_ms":5000}'
+
+      - name: Open house RSVP
+        run: |
+          curl -sS -w '\nHTTP %{http_code}\n' \
+            -X POST 'https://growth-suite-dashboards.vercel.app/api/website/contact/4prHssBwoHXJFBApYlKy' \
+            -H 'Origin: https://flma-vercel.vercel.app' \
+            -H 'Content-Type: application/json' \
+            -d '{"event":"2027-01-23","first_name":"Website","last_name":"Test","email":"website-form-test@example.com","party_size":"2","child_ages":"3","program":"","message":"Automated test of the open house RSVP form. Safe to delete.","intent":"open-house","website":"","elapsed_ms":5000}'
+
+      - name: A request from an unlisted site must be refused
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -X POST 'https://growth-suite-dashboards.vercel.app/api/website/contact/4prHssBwoHXJFBApYlKy' \
+            -H 'Origin: https://not-the-school.example' \
+            -H 'Content-Type: application/json' \
+            -d '{"first_name":"X","email":"x@example.com","message":"x"}')
+          echo "HTTP $code (expected 403)"
+          test "$code" = "403"
