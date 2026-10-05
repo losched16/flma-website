@@ -706,6 +706,41 @@
 .flma-site .submenu a::after { display: none !important; }
 .flma-site .submenu a:hover { background: var(--green-tint); color: var(--green-darker); }
 .flma-site .submenu a.active { color: var(--green-darker); background: var(--green-tint); }
+
+/* Zig-zag: photo and text alternate sides down the philosophy section. */
+.flma-site .zz-section {
+  background: var(--off-white);
+  border-block: 1px solid var(--rule);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+.flma-site .zz-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.flma-site .zz-row + .zz-row { margin-top: clamp(3rem, 7vw, 6rem); }
+.flma-site .zz-flip .zz-img { order: 2; }
+.flma-site .zz-img img {
+  width: 100%; aspect-ratio: 5 / 4; object-fit: cover;
+  border-radius: var(--r-lg);
+  box-shadow: 0 30px 70px -40px rgba(10,24,40,0.45);
+}
+.flma-site .zz-text h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 1.1rem; }
+.flma-site .zz-text p { font-size: 1.06rem; line-height: 1.75; color: var(--text); }
+/* Each section ends on a short line that carries its point; set it apart. */
+.flma-site .zz-text .zz-kicker {
+  font-family: var(--display); font-style: italic;
+  font-size: 1.2rem; line-height: 1.5; color: var(--green-darker);
+  padding-left: 1rem; border-left: 3px solid var(--orange);
+  margin: 1.4rem 0 0;
+}
+@media (max-width: 860px) {
+  .flma-site .zz-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  .flma-site .zz-flip .zz-img { order: 0; }
+}
 </style>
 
 <div class="flma-site">
@@ -810,27 +845,51 @@
     </div>
   </section>
 
-  <section style="padding-block: clamp(3rem, 6vw, 5rem); background: var(--off-white); border-block: 1px solid var(--rule);">
-    <div class="prose">
-      <h2>An environment designed for the child</h2>
-      <p>A Montessori classroom is not simply a room containing Montessori materials. The entire environment is intentionally prepared. Shelves are orderly and accessible. Furniture fits children&rsquo;s bodies. Materials have a clear purpose and a consistent place. Children can reach what they need, complete meaningful work, return materials, care for their surroundings, and move through the day with increasing independence.</p>
-      <p>The environment quietly communicates something powerful to a child: &ldquo;You are capable of functioning here.&rdquo;</p>
-
-      <hr class="section-divider"><h2>A guide who observes before intervening</h2>
-      <p>Montessori educators are often called guides because their role is different from that of a teacher directing the entire class through the same lesson at the same time. A guide observes each child, tracks progress, introduces new materials when readiness appears, models how to use them carefully, and then steps back.</p>
-      <p>The sequence is simple but intentional: prepare, present, observe, and allow the child to practice.</p>
-
-      <hr class="section-divider"><h2>Freedom, with responsibility</h2>
-      <p>Montessori children have meaningful freedom, but Montessori is not a classroom where children simply do whatever they want. Children choose purposeful work from an environment prepared for them. They learn to use materials respectfully, move safely, finish or restore their work, respect another child&rsquo;s concentration, and contribute to the classroom community.</p>
-      <p>Freedom grows alongside responsibility.</p>
-
-      <hr class="section-divider"><h2>Time to concentrate</h2>
-      <p>Deep concentration cannot always be scheduled into short blocks. Montessori classrooms protect uninterrupted work periods so children have time to choose work, settle into it, repeat it, encounter difficulty, solve problems, and reach mastery without being constantly redirected to the next group activity.</p>
-      <p>Over time, children learn something increasingly rare: how to direct and sustain their own attention.</p>
-
-      <hr class="section-divider"><h2>Children learning with, and from, one another</h2>
-      <p>Montessori classrooms intentionally bring children of different ages and stages together. Younger children observe what is possible by watching older classmates. Older children gain confidence, empathy, responsibility, and leadership as they become models for others.</p>
-      <p>Instead of every child being compared against children at exactly the same age, each child has room to be a learner in one moment and a leader in another.</p>
+  <section class="zz-section">
+    <div class="container">
+      <!-- Photo and text alternate sides row by row; on a phone every row
+           stacks with the photo first, so the zig-zag never leaves text
+           above its own picture. -->
+      <div class="zz-row">
+        <div class="zz-img"><img src="/img/approach/zz-environment.jpg" alt="A boy pouring water at a child-height table, with low open shelves behind him" width="1000" height="800" loading="lazy" decoding="async"></div>
+        <div class="zz-text">
+          <h2>An environment designed for the child</h2>
+          <p>A Montessori classroom is not simply a room containing Montessori materials. The entire environment is intentionally prepared. Shelves are orderly and accessible. Furniture fits children&rsquo;s bodies. Materials have a clear purpose and a consistent place. Children can reach what they need, complete meaningful work, return materials, care for their surroundings, and move through the day with increasing independence.</p>
+          <p class="zz-kicker">The environment quietly communicates something powerful to a child: &ldquo;You are capable of functioning here.&rdquo;</p>
+        </div>
+      </div>
+      <div class="zz-row zz-flip">
+        <div class="zz-img"><img src="/img/approach/zz-guide.jpg" alt="A guide kneeling at the children’s level to present a material" width="1000" height="800" loading="lazy" decoding="async"></div>
+        <div class="zz-text">
+          <h2>A guide who observes before intervening</h2>
+          <p>Montessori educators are often called guides because their role is different from that of a teacher directing the entire class through the same lesson at the same time. A guide observes each child, tracks progress, introduces new materials when readiness appears, models how to use them carefully, and then steps back.</p>
+          <p class="zz-kicker">The sequence is simple but intentional: prepare, present, observe, and allow the child to practice.</p>
+        </div>
+      </div>
+      <div class="zz-row">
+        <div class="zz-img"><img src="/img/approach/zz-freedom.jpg" alt="Two toddlers choosing objects from a shared basket" width="1000" height="800" loading="lazy" decoding="async"></div>
+        <div class="zz-text">
+          <h2>Freedom, with responsibility</h2>
+          <p>Montessori children have meaningful freedom, but Montessori is not a classroom where children simply do whatever they want. Children choose purposeful work from an environment prepared for them. They learn to use materials respectfully, move safely, finish or restore their work, respect another child&rsquo;s concentration, and contribute to the classroom community.</p>
+          <p class="zz-kicker">Freedom grows alongside responsibility.</p>
+        </div>
+      </div>
+      <div class="zz-row zz-flip">
+        <div class="zz-img"><img src="/img/approach/zz-concentrate.jpg" alt="A child’s hands absorbed in placing pegs on a board" width="1000" height="800" loading="lazy" decoding="async"></div>
+        <div class="zz-text">
+          <h2>Time to concentrate</h2>
+          <p>Deep concentration cannot always be scheduled into short blocks. Montessori classrooms protect uninterrupted work periods so children have time to choose work, settle into it, repeat it, encounter difficulty, solve problems, and reach mastery without being constantly redirected to the next group activity.</p>
+          <p class="zz-kicker">Over time, children learn something increasingly rare: how to direct and sustain their own attention.</p>
+        </div>
+      </div>
+      <div class="zz-row">
+        <div class="zz-img"><img src="/img/approach/zz-together.jpg" alt="Children of different ages working together around a table with their guide" width="1000" height="800" loading="lazy" decoding="async"></div>
+        <div class="zz-text">
+          <h2>Children learning with, and from, one another</h2>
+          <p>Montessori classrooms intentionally bring children of different ages and stages together. Younger children observe what is possible by watching older classmates. Older children gain confidence, empathy, responsibility, and leadership as they become models for others.</p>
+          <p class="zz-kicker">Instead of every child being compared against children at exactly the same age, each child has room to be a learner in one moment and a leader in another.</p>
+        </div>
+      </div>
     </div>
   </section>
 
