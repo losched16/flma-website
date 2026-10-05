@@ -244,8 +244,39 @@
   text-align: center;
   background: linear-gradient(180deg, var(--green-tint) 0%, var(--white) 100%);
 }
-.flma-site .page-hero h1 { max-width: 20ch; margin-inline: auto; margin-bottom: 1rem; }
+.flma-site .page-hero h1 {
+  /* The programme heroes run this size in a 560px column beside a photo;
+     centred across the full width it reads much bigger, so it steps down. */
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  max-width: 20ch; margin-inline: auto; margin-bottom: 1rem;
+}
 .flma-site .page-hero .lede { max-width: 42em; margin-inline: auto; }
+
+/* Social links, in the footer's first column. Brand glyphs are set as
+   currentColor so they pick up the footer's own palette on hover. */
+.flma-site .footer-grid .social-links {
+  list-style: none;
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+.flma-site .social-links a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.85);
+  transition: background .2s, color .2s, transform .2s;
+}
+.flma-site .social-links a:hover {
+  background: var(--green);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.flma-site .social-links svg { width: 19px; height: 19px; display: block; }
 
 .flma-site .site-footer { background: var(--ink); color: rgba(255,255,255,0.8); padding: 4rem 0 2rem; }
 .flma-site .footer-grid {
@@ -311,6 +342,39 @@
 .flma-site .contact-detail .ci-value { font-size: 1.02rem; color: var(--ink); font-weight: 500; line-height: 1.4; }
 .flma-site .contact-detail a.ci-value:hover { color: var(--orange); }
 .flma-site .contact-info .btn { margin-top: 0.75rem; }
+
+.flma-site .staff-contacts {
+  margin: 2rem 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.flma-site .staff-contacts h3 {
+  font-family: var(--body);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+}
+.flma-site .staff-contacts ul { list-style: none; display: grid; gap: 1.1rem; }
+.flma-site .staff-contacts li { display: grid; gap: 0.1rem; }
+.flma-site .staff-name { font-weight: 700; color: var(--ink); }
+.flma-site .staff-role { font-size: 0.85rem; color: var(--text-muted); }
+.flma-site .staff-contacts a { font-weight: 600; }
+.flma-site .staff-email { margin: 1.1rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
+
+/* Sticky header offset, so an anchored jump does not hide the form's top. */
+.flma-site .anchor-target { display: block; position: relative; top: -120px; visibility: hidden; }
+
+.flma-site .hp-field {
+  position: absolute; left: -9999px; width: 1px; height: 1px;
+  overflow: hidden; opacity: 0;
+}
+.flma-site .form-error {
+  margin: 0.85rem 0 0; color: var(--orange-deep); font-size: 0.9rem; font-weight: 600;
+}
+.flma-site .form-submit[disabled] { opacity: 0.6; cursor: progress; }
 
 .flma-site .contact-form-card {
   background: var(--white);
@@ -511,17 +575,36 @@
             </div>
           </div>
 
+          <div class="staff-contacts">
+            <h3>Who you&rsquo;ll speak to</h3>
+            <ul role="list">
+              <li>
+                <span class="staff-name">Ms. Iona Thompson</span>
+                <span class="staff-role">Director</span>
+                <a href="tel:+19163519448">(916) 351-9448</a>
+              </li>
+              <li>
+                <span class="staff-name">Ms. Asheka Hashmi</span>
+                <span class="staff-role">Assistant Director</span>
+                <a href="tel:+19162606449">(916) 260-6449</a>
+              </li>
+            </ul>
+            <p class="staff-email">Either of us can also be reached at <a href="mailto:flma2010academy@gmail.com">flma2010academy@gmail.com</a>.</p>
+          </div>
+
           <a href="/admission" class="btn btn-orange">Visit our Admission Center</a>
         </div>
 
         <!-- ============================================================
              CONTACT FORM
-             Display placeholder. When the GHL form is ready, replace the
-             <form class="contact-form"> ... </form> below with the GHL
-             embed (iframe/script). The .form-success block + the small
-             script at the bottom of the page can be removed at that point.
+             Posts to /api/website/contact/{locationId} on Growth Suite, which
+             records the enquiry and then pushes it to GHL as a tagged contact
+             with the message as a note. The id below is the anchor the
+             "Start an Application" and "Apply for Financial Aid" buttons
+             land on; ?intent= on the URL tags the enquiry.
              ============================================================ -->
         <div class="contact-form-card" id="contactCard">
+          <span id="contact-form" class="anchor-target" aria-hidden="true"></span>
           <form class="contact-form" id="contactForm" novalidate>
             <div class="form-row two">
               <div>
@@ -559,7 +642,15 @@
               <label class="form-label" for="cf-message">How can we help? <span class="req">*</span></label>
               <textarea class="form-textarea" id="cf-message" name="message" required placeholder="Tell us a little about your child and what you&rsquo;re looking for&hellip;"></textarea>
             </div>
+            <input type="hidden" name="intent" id="cf-intent" value="contact">
+            <!-- Honeypot. Hidden from people and from screen readers; anything
+                 typed here came from a bot, and the server drops it silently. -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="cf-website">Leave this field empty</label>
+              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
             <button type="submit" class="btn btn-primary form-submit">Send message</button>
+            <p class="form-error" id="cf-error" role="alert" hidden></p>
             <p class="form-note">We&rsquo;ll get back to you within one business day. Prefer to talk now? Call <a href="tel:+19163519448">(916)&nbsp;351-9448</a>.</p>
           </form>
 
@@ -585,6 +676,17 @@
           <span class="footer-logo">Folsom Lake Montessori</span>
           <p>A licensed Montessori school in Folsom, California, serving children ages six weeks to twelve years, all in one community.</p>
           <p style="margin-top: 1rem; font-size: 0.8rem;">License #343616499 &middot; #343616500<br>State of California, Dept. of Social Services</p>
+          <ul class="social-links" role="list">
+            <li><a href="https://www.facebook.com/FolsomLakeMontessoriAcademy" target="_blank" rel="noopener" aria-label="Folsom Lake Montessori Academy on Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+            </a></li>
+            <li><a href="https://www.instagram.com/folsom_lake_montessori/" target="_blank" rel="noopener" aria-label="Folsom Lake Montessori Academy on Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.5 2h-9A5.5 5.5 0 0 0 2 7.5v9A5.5 5.5 0 0 0 7.5 22h9a5.5 5.5 0 0 0 5.5-5.5v-9A5.5 5.5 0 0 0 16.5 2zm3.6 14.5a3.6 3.6 0 0 1-3.6 3.6h-9a3.6 3.6 0 0 1-3.6-3.6v-9A3.6 3.6 0 0 1 7.5 3.9h9a3.6 3.6 0 0 1 3.6 3.6v9zM12 6.9a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.3a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.3-8.9a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+            </a></li>
+            <li><a href="https://www.youtube.com/channel/UCMjhzqqOQ0Gic4YXYMKf9tQ/videos" target="_blank" rel="noopener" aria-label="Folsom Lake Montessori Academy on YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.5 6.95a3.02 3.02 0 0 0-2.12-2.14C19.5 4.3 12 4.3 12 4.3s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.95C0 8.84 0 12 0 12s0 3.16.5 5.05a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.16 24 12 24 12s0-3.16-.5-5.05zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+            </a></li>
+          </ul>
           <div style="margin-top: 1.75rem;">
             <span style="display:block; font-family: var(--body); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange-soft); font-weight: 700; margin-bottom: 0.7rem;">Proud School Member</span>
             <a href="/img/imc-certificate.png" target="_blank" rel="noopener" title="View our International Montessori Council membership certificate" style="display:inline-block; background:#fff; padding:0.6rem 0.85rem; border-radius:10px;">
@@ -642,11 +744,69 @@
   var form = document.getElementById('contactForm');
   var card = document.getElementById('contactCard');
   if (!form || !card) return;
+
+  var API = 'https://growth-suite-dashboards.vercel.app';
+  var LOCATION = '4prHssBwoHXJFBApYlKy';
+  var errorEl = document.getElementById('cf-error');
+  var button = form.querySelector('.form-submit');
+  var shownAt = Date.now();
+  var FALLBACK = 'Sorry \u2014 we could not send that just now. '
+    + 'Please email flma2010academy@gmail.com or call (916) 351-9448.';
+
+  // A button elsewhere on the site can say what brought the family here, so
+  // the enquiry lands tagged as an application or financial-aid question
+  // rather than as a general note.
+  var intentField = document.getElementById('cf-intent');
+  var wanted = new URLSearchParams(window.location.search).get('intent');
+  if (intentField && (wanted === 'application' || wanted === 'financial-aid')) {
+    intentField.value = wanted;
+  }
+
+  function fail(msg) {
+    if (!errorEl) return;
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    card.classList.add('sent');
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (errorEl) errorEl.hidden = true;
+    button.disabled = true;
+
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    data.elapsed_ms = Date.now() - shownAt;
+
+    fetch(API + '/api/website/contact/' + LOCATION, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; })
+          .then(function (d) { return { status: r.status, ok: r.ok, d: d }; });
+      })
+      .then(function (res) {
+        if (res.ok) {
+          card.classList.add('sent');
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        // A 400 is something the parent can fix, and the server words those
+        // for them. Anything else is our problem, and its text is for logs,
+        // not for a family trying to book a tour.
+        button.disabled = false;
+        fail(res.status === 400 && res.d && res.d.error
+          ? res.d.error
+          : FALLBACK);
+      })
+      .catch(function () {
+        // Never swallow it: if the message did not get through, say so and
+        // give them a route that does not depend on us.
+        button.disabled = false;
+        fail(FALLBACK);
+      });
   });
 })();
 </script>
