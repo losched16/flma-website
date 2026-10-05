@@ -500,6 +500,75 @@
 .flma-site .step h3 { color: var(--white); margin-bottom: 0.7rem; }
 .flma-site .step p { color: rgba(255,255,255,0.85); font-size: 0.97rem; }
 
+/* === Our Story === */
+.flma-site .our-story { background: var(--white); }
+.flma-site .our-story .section-header { margin-bottom: 3rem; }
+.flma-site .our-story .section-header h2 { max-width: 24ch; }
+.flma-site .our-story .section-header p {
+  max-width: 58ch; font-size: 1.05rem; color: var(--text); line-height: 1.75;
+}
+.flma-site .story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  max-width: 1000px;
+  margin-inline: auto;
+}
+.flma-site .story-col h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--green-tint);
+}
+.flma-site .story-col p { color: var(--text); margin: 0; }
+
+.flma-site .languages {
+  max-width: 1000px;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: var(--green-tint);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+.flma-site .languages-intro {
+  max-width: 46ch; margin-inline: auto; color: var(--ink-soft); font-weight: 500;
+}
+/* The thirteen languages are the picture in this section, so they are set as
+   chips rather than buried in a comma list. */
+.flma-site .language-list {
+  list-style: none;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.flma-site .language-list li {
+  background: var(--white);
+  border: 1px solid var(--green-soft);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--green-darker);
+}
+
+.flma-site .story-quote {
+  max-width: 34em;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  text-align: center;
+}
+.flma-site .story-quote blockquote {
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.45;
+  margin: 0 0 0.9rem;
+}
+.flma-site .story-quote figcaption {
+  font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+
 .flma-site .testimonial { background: var(--white); }
 .flma-site .quote-block { text-align: center; max-width: 38em; margin-inline: auto; }
 .flma-site .quote-mark {
@@ -796,7 +865,7 @@
             <a href="/admission" class="btn btn-primary">Visit our Admission Center</a>
           </div>
           <div class="hero-trust">
-            <span><strong>Since 2010</strong></span>
+            <span><strong>Since 2005</strong></span>
             <span class="dot"></span>
             <span>Infants Through Elementary</span>
             <span class="dot"></span>
@@ -814,7 +883,7 @@
 
   <section class="intro-band">
     <div class="container">
-      <p>You want to know your child is safe, learning, and genuinely seen. We have cared for Folsom families since 2010 with that idea at the heart of everything we do. Here, children are trusted with meaningful choices, real materials, purposeful work, and increasing independence. Mixed-age communities help children learn from one another, while Montessori-trained guides observe closely and introduce the right lesson when each child is ready. And with hot lunch and snacks, karate, yoga, Spanish, robotics, field trips, and more, ordinary days become stories your child cannot wait to tell you.</p>
+      <p>You want to know your child is safe, learning, and genuinely seen. We have cared for Folsom families since 2005 with that idea at the heart of everything we do. Here, children are trusted with meaningful choices, real materials, purposeful work, and increasing independence. Mixed-age communities help children learn from one another, while Montessori-trained guides observe closely and introduce the right lesson when each child is ready. And with hot lunch and snacks, karate, yoga, Spanish, robotics, field trips, and more, ordinary days become stories your child cannot wait to tell you.</p>
       <div class="hours">
         <span><strong>Open</strong> Monday through Friday</span>
         <span><strong>Hours</strong> 7:00 a.m. to 6:00 p.m.</span>
@@ -920,12 +989,57 @@
     </div>
   </section>
 
+  <section class="our-story">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Our Story</span>
+        <h2>A school built around the child</h2>
+        <p>Folsom Lake Montessori Academy is a caring Montessori school, built to support every child enrolled. Our teachers &mdash; guides, in Montessori language &mdash; work together with families, with the child at the center of every decision and every part of how the school runs. Our hope is that everyone involved at FLMA finds a rich and rewarding experience that always seeks to do what is best for children.</p>
+      </div>
+
+      <div class="story-grid">
+        <div class="story-col">
+          <h3>How FLMA began</h3>
+          <p>FLMA was founded in 2005 by Dr. Uma Kudupudi, a leading natural medicine physician who had spent the early 1990s working with young mothers and their children. After moving to San Francisco in August 2000, she found Dr. Maria Montessori&rsquo;s philosophy and educational methods, and followed that inspiration into early childhood education and development.</p>
+        </div>
+        <div class="story-col">
+          <h3>A community of many languages</h3>
+          <p>Dr. Uma promotes diversity by creating learning environments that represent and respect varied cultures, races, abilities, family structures, and backgrounds. We believe that promoting diversity, equity, and inclusion in our program helps children develop empathy, reduces bias, and builds a sense of belonging for every family and every member of staff.</p>
+        </div>
+      </div>
+
+      <div class="languages">
+        <p class="languages-intro">Our staff come from many ethnic and cultural backgrounds, and between them speak thirteen languages.</p>
+        <ul class="language-list" role="list">
+          <li>English</li>
+          <li>Japanese</li>
+          <li>Vietnamese</li>
+          <li>Russian</li>
+          <li>Mandarin</li>
+          <li>Indonesian</li>
+          <li>Hindi</li>
+          <li>Telugu</li>
+          <li>Tamil</li>
+          <li>Malayalam</li>
+          <li>Bangla</li>
+          <li>Sinhala</li>
+          <li>Punjabi</li>
+        </ul>
+      </div>
+
+      <figure class="story-quote">
+        <blockquote>Children are the world&rsquo;s most valuable resource and its best hope for the future.</blockquote>
+        <figcaption>John F. Kennedy</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="steps-section">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">How to Join</span>
         <h2>Three steps to your first day</h2>
-        <p>We have walked Folsom families through this exact process for fifteen years. It is simpler than you think.</p>
+        <p>We have walked Folsom families through this exact process for twenty years. It is simpler than you think.</p>
       </div>
       <div class="steps-grid">
         <div class="step">
