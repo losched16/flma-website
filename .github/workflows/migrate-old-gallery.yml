@@ -66,4 +66,4 @@ jobs:
           cp -r /tmp/out/. migration/
           git add migration
           git commit -qm "Gallery migration: ${{ github.event.inputs.mode }} $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
-          git push -q origin old-site-inventory
+          for i in 1 2 3; do git pull -q --rebase origin old-site-inventory && git push -q origin old-site-inventory && break; sleep 5; done

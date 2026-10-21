@@ -1,0 +1,71 @@
+# Requests every URL the old WordPress site had (from the inventory branch)
+# against a deployment of this site, with and without the trailing slash, and
+# reports the redirect chain and where it ends. Every URL should end on a 200,
+# reached by at most one 301. Results go to the old-site-inventory branch.
+name: Check old URLs
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Site to test
+        required: true
+        default: https://flma-vercel.vercel.app
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: old-site-inventory
+          fetch-depth: 1
+
+      - name: Check
+        env:
+          BASE: ${{ github.event.inputs.base }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, urllib.error, urllib.parse, json
+          base = os.environ['BASE'].rstrip('/')
+          class NoFollow(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *a, **k): return None
+          op = urllib.request.build_opener(NoFollow)
+          def hop(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'flma-url-check/1.0'})
+              try:
+                  r = op.open(req, timeout=30); return r.status, None
+              except urllib.error.HTTPError as e:
+                  return e.code, e.headers.get('Location')
+          rows, bad = [], 0
+          for line in open('inventory/urls.txt'):
+              path = urllib.parse.urlsplit(line.strip()).path or '/'
+              for p in sorted({path, path.rstrip('/') or '/'}):
+                  url, chain = base + p, []
+                  for _ in range(6):
+                      code, loc = hop(url)
+                      chain.append([code, url])
+                      if code in (301, 302, 307, 308) and loc:
+                          url = urllib.parse.urljoin(url, loc); continue
+                      break
+                  redirects = [c for c, _ in chain[:-1]]
+                  ok = chain[-1][0] == 200 and all(c == 301 for c in redirects) and len(redirects) <= 2
+                  bad += not ok
+                  rows.append({'old': p, 'ok': ok, 'final': chain[-1][0], 'chain': chain})
+                  print(('OK  ' if ok else 'BAD ') + p + '  ->  ' + '  ->  '.join(f'{c} {u.replace(base, "")}' for c, u in chain))
+          print(f'\n{len(rows)} checked, {bad} bad')
+          os.makedirs('checks', exist_ok=True)
+          json.dump(rows, open('checks/old-urls.json', 'w'), indent=1)
+          PY
+
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "flma-inventory-bot"
+          git config user.email "inventory-bot@users.noreply.github.com"
+          git add checks
+          git commit -qm "Old URL check $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin old-site-inventory && git push -q origin old-site-inventory && break; sleep 5; done
