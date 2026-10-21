@@ -61,6 +61,43 @@ jobs:
           json.dump(rows, open('checks/old-urls.json', 'w'), indent=1)
           PY
 
+      - name: Check gallery, sitemap and robots.txt
+        env:
+          BASE: ${{ github.event.inputs.base }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, concurrent.futures as cf
+          base = os.environ['BASE'].rstrip('/')
+          GS = 'https://growth-suite-dashboards.vercel.app'
+          def get(u):
+              req = urllib.request.Request(u, headers={'User-Agent': 'flma-url-check/1.0'})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return r.status, r.headers.get('Content-Type', ''), len(r.read())
+              except Exception as e:
+                  return getattr(e, 'code', 0), '', 0
+          for p in ('/sitemap.xml', '/robots.txt'):
+              print(p, get(base + p))
+          feed = json.loads(urllib.request.urlopen(f'{GS}/api/website/gallery/4prHssBwoHXJFBApYlKy', timeout=60).read())
+          urls = [f"{GS}/api/website/gallery/photo/{ph['id']}" + s
+                  for a in feed['albums'] for ph in a['photos'] for s in ('', '?size=thumb')]
+          with cf.ThreadPoolExecutor(16) as ex:
+              res = list(ex.map(get, urls))
+          bad = [(u, r) for u, r in zip(urls, res) if r[0] != 200 or not r[1].startswith('image/')]
+          full = [r[2] for u, r in zip(urls, res) if 'size=' not in u and r[0] == 200]
+          thumb = [r[2] for u, r in zip(urls, res) if 'size=' in u and r[0] == 200]
+          print(f"gallery: {len(feed['albums'])} albums, {len(full)} photos")
+          for a in feed['albums']:
+              print(f"  {a['slug']}: {a['count']}")
+          print(f"full images avg {sum(full)//max(len(full),1)//1024} KB, max {max(full or [0])//1024} KB; "
+                f"thumbs avg {sum(thumb)//max(len(thumb),1)//1024} KB")
+          print(f'{len(bad)} image requests failed')
+          for u, r in bad[:20]: print('  BAD', u, r)
+          os.makedirs('checks', exist_ok=True)
+          json.dump({'albums': [[a['slug'], a['count']] for a in feed['albums']], 'failed': bad,
+                     'full_avg_kb': sum(full)//max(len(full),1)//1024}, open('checks/gallery.json', 'w'), indent=1)
+          PY
+
       - name: Save
         if: always()
         run: |

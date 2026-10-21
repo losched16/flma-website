@@ -14,3 +14,7 @@ blog/*/index.html
 # the raw WordPress export — re-fetchable, and only wp-import.js reads it
 blog/import/wp-export.json
 __pycache__/
+
+# generated at build time by blog/generate.js
+sitemap.xml
+robots.txt

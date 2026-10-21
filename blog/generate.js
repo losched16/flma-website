@@ -821,4 +821,34 @@ async function loadPosts() {
   }
 
   console.log(`wrote /blog and ${posts.length} post page(s)`);
+
+  writeSitemap(posts);
 })();
+
+// sitemap.xml and robots.txt for the whole site, rebuilt every deploy so new
+// and removed blog posts are always current. Every folder holding an
+// index.html is a page, except tooling and asset folders.
+const NOT_PAGES = new Set(['.git', '.github', '.vercel', 'node_modules', 'tools', 'content-review', 'files', 'img']);
+
+function pagePaths(dir = ROOT, rel = '') {
+  const out = [];
+  if (fs.existsSync(path.join(dir, 'index.html'))) out.push(rel || '/');
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory() && !NOT_PAGES.has(e.name) && !e.name.startsWith('.')) {
+      out.push(...pagePaths(path.join(dir, e.name), `${rel}/${e.name}`));
+    }
+  }
+  return out;
+}
+
+function writeSitemap(posts) {
+  const lastmod = new Map(posts.map((p) => [`/blog/${p.slug}`, (p.updatedAt || p.publishedAt || '').slice(0, 10)]));
+  const urls = pagePaths().sort().map((p) => {
+    const mod = lastmod.get(p);
+    return `  <url><loc>${esc(SITE + (p === '/' ? '/' : p))}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`;
+  });
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  console.log(`wrote sitemap.xml (${urls.length} URLs) and robots.txt`);
+}
