@@ -557,6 +557,7 @@
   text-align: center;
 }
 .flma-site .story-quote blockquote {
+  text-wrap: balance;  /* even line lengths, no single word left on its own line */
   font-family: var(--display);
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
   font-style: italic;
@@ -1069,8 +1070,10 @@
       </div>
 
       <figure class="story-quote">
-        <blockquote>Children are the world&rsquo;s most valuable resource and its best hope for the future.</blockquote>
-        <figcaption>John F. Kennedy</figcaption>
+        <!-- The Absorbent Mind (1949), Part I, p. 4, in the common English
+             translation. Wording differs slightly between translations. -->
+        <blockquote>If help and salvation are to come, they can only come from the children, for the children are the makers&nbsp;of&nbsp;men.</blockquote>
+        <figcaption>Dr.&nbsp;Maria&nbsp;Montessori &middot; <cite>The Absorbent Mind</cite></figcaption>
       </figure>
     </div>
   </section>
