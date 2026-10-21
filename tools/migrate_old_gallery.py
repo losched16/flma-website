@@ -13,10 +13,11 @@ make the same two JPEGs the gallery's own browser uploader makes (full <= 1600px
 at quality 82, thumb <= 500px at 80, EXIF orientation applied); and upload them
 through the gallery's normal upload endpoint.
 
-Safe to run again. Every photo already in the school's gallery, and every photo
-uploaded earlier in the same run, is fingerprinted (a 64-bit difference hash of
-the thumbnail); a new photo within a few bits of one already there is skipped.
-That is also what stops the albums seeded at launch from getting duplicates.
+Safe to run again. An album already in the school's gallery (same slug) is
+filled rather than recreated, given its id in EXISTING_ALBUM_IDS, and every photo in it is fingerprinted (a 64-bit difference hash of the
+thumbnail); a new photo within a few bits of one already in that album is
+skipped. Duplicates are only looked for within an album: the old site showed
+some photos in more than one album, and each album should come over whole.
 
 --events-out downloads the old /event/ posts' photos, sized the same way, plus
 a manifest, for the static Events pages in this repo. It touches no gallery.
@@ -42,7 +43,7 @@ UA = 'Mozilla/5.0 (compatible; flma-gallery-migration/1.0)'
 
 FULL_EDGE, FULL_Q = 1600, 82
 THUMB_EDGE, THUMB_Q = 500, 80
-DUP_BITS = 6              # dHash distance at or under which two photos are the same shot
+DUP_BITS = 3              # dHash distance at or under which two photos are the same image
 
 IMG_RE = re.compile(r'(https://folsomlakemontessori\.org)?/wp-content/uploads/[^"\'\s)<>]+?\.(?:jpe?g|png|webp)', re.I)
 
@@ -156,17 +157,25 @@ def school_cookie():
     raise RuntimeError('no school session cookie issued; the school may now require staff login')
 
 
-def existing_hashes():
+def existing_albums():
+    """Published albums, keyed by slug, each with its photos' fingerprints."""
     status, body, _ = fetch(f'{GS}/api/website/gallery/{LOCATION}')
     feed = json.loads(body)
-    hashes, albums = [], {}
+    albums = {}
     for a in feed.get('albums', []):
-        albums[a['slug']] = a
+        a['hashes'] = []
         for p in a.get('photos', []):
             st, b, _ = fetch(f"{GS}/api/website/gallery/photo/{p['id']}?size=thumb")
             if st == 200:
-                hashes.append(dhash(b))
-    return hashes, albums
+                a['hashes'].append(dhash(b))
+        albums[a['slug']] = a
+    return albums
+
+
+def clean_title(t):
+    """'Graduation- 2025' and 'Graduation – 2025' both become 'Graduation – 2025'."""
+    t = re.sub(r'\s*[-–]\s+(?=\S)', ' – ', t)
+    return re.sub(r'\s+', ' ', t).strip()
 
 
 def migrate(args):
@@ -177,8 +186,9 @@ def migrate(args):
             slugs.append(m.group(1))
     print(f'{len(slugs)} albums on the old gallery page')
 
-    known, live_albums = existing_hashes()
-    print(f'{len(known)} photos already in the school gallery, across {len(live_albums)} published albums')
+    live_albums = existing_albums()
+    print(f"{sum(len(a['hashes']) for a in live_albums.values())} photos already in the school gallery, "
+          f'across {len(live_albums)} published albums')
     existing_ids = json.loads(os.environ.get('EXISTING_ALBUM_IDS', '{}'))
     cookie = None if args.dry_run else school_cookie()
 
@@ -186,7 +196,7 @@ def migrate(args):
     for slug in slugs:
         src = page(f'{OLD}/gallery/{slug}/')
         t = re.search(r'<h1[^>]*>(.*?)</h1>', src, re.S)
-        title = html.unescape(re.sub(r'<[^>]+>', '', t.group(1))).strip() if t else slug.replace('-', ' ').title()
+        title = clean_title(html.unescape(re.sub(r'<[^>]+>', '', t.group(1)))) if t else slug.replace('-', ' ').title()
         d = re.search(r'"datePublished":"([^"]+)"', src)
         urls = photo_urls(src)
         row = {'slug': slug, 'title': title, 'published': d.group(1)[:10] if d else None,
@@ -194,6 +204,14 @@ def migrate(args):
         print(f'\n== {title} ({slug}): {len(urls)} photos')
 
         album_id = existing_ids.get(slug)
+        live = live_albums.get(slug)
+        if live and not album_id:
+            # The public feed carries no album ids; without one this run would
+            # make a second album. Pass its id in EXISTING_ALBUM_IDS.
+            row['failed'].append('album already exists; add its id to EXISTING_ALBUM_IDS')
+            report.append(row)
+            continue
+        known = list(live['hashes']) if live else []
         if not args.dry_run and not album_id:
             status, body, _ = fetch(f'{GS}/api/school/gallery/album', method='POST',
                                     data=json.dumps({'title': title}).encode(),

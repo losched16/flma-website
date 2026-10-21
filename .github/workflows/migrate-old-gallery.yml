@@ -15,6 +15,10 @@ on:
         description: dry-run, upload, or events
         required: true
         default: dry-run
+      existing_album_ids:
+        description: 'JSON {old-slug: album-id} of albums to fill instead of create'
+        required: false
+        default: '{"spring-2025": "1fb47bed-4cd7-4504-adf9-da602531cecd"}'
 
 permissions:
   contents: write
@@ -37,9 +41,9 @@ jobs:
 
       - name: Run
         env:
-          # The one album the school already has that the old site also has:
-          # its photos go into the existing album, not a second "Spring 2025".
-          EXISTING_ALBUM_IDS: '{"spring-2025": "1fb47bed-4cd7-4504-adf9-da602531cecd"}'
+          # Albums that already exist go into the existing album, not a second
+          # copy. Spring 2025 was seeded at launch; on a re-run, add the rest.
+          EXISTING_ALBUM_IDS: ${{ github.event.inputs.existing_album_ids }}
         run: |
           set -o pipefail
           mkdir -p out
