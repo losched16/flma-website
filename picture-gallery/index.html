@@ -889,7 +889,15 @@
   statusHtml('<div class="g-spinner"></div>Loading photos&hellip;');
   fetch(API + '/api/website/gallery/' + LOCATION)
     .then(function (r) { return r.json(); })
-    .then(function (d) { albums = (d && d.albums) || []; renderAlbums(); })
+    .then(function (d) {
+      albums = (d && d.albums) || [];
+      renderAlbums();
+      // The old site gave every album its own page at /gallery/<slug>/; those
+      // URLs now redirect to /picture-gallery#<slug>, which opens that album.
+      var wanted = decodeURIComponent(location.hash.slice(1));
+      var match = wanted && albums.filter(function (a) { return a.slug === wanted; })[0];
+      if (match) openAlbum(match);
+    })
     .catch(function () {
       statusHtml('We couldn&rsquo;t load the photo gallery right now. Please refresh in a moment.');
     });

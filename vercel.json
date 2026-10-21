@@ -5,13 +5,13 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/gallery",
-      "destination": "/picture-gallery",
+      "source": "/tuition",
+      "destination": "/tuition-and-financial-aid",
       "permanent": true
     },
     {
-      "source": "/tuition",
-      "destination": "/tuition-and-financial-aid",
+      "source": "/gallery",
+      "destination": "/picture-gallery",
       "permanent": true
     },
     {
@@ -20,133 +20,223 @@
       "permanent": true
     },
     {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/uncategorized",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/parents-resources",
+      "destination": "/parent-resources",
+      "permanent": true
+    },
+    {
       "source": "/programs/extracurricular-activities",
+      "destination": "/programs#extracurricular-activities",
+      "permanent": true
+    },
+    {
+      "source": "/programs/infant-care-program",
+      "destination": "/programs/infant-care",
+      "permanent": true
+    },
+    {
+      "source": "/programs/kindergarten-program",
+      "destination": "/programs/kindergarten",
+      "permanent": true
+    },
+    {
+      "source": "/programs/pre-k-program",
+      "destination": "/programs/pre-k",
+      "permanent": true
+    },
+    {
+      "source": "/programs/school-age-before-after-school",
       "destination": "/programs/elementary",
       "permanent": true
     },
     {
-      "source": "/best-kindergarten-in-folsom-ca-benefits",
-      "destination": "/blog/best-kindergarten-in-folsom-ca-benefits",
+      "source": "/programs/summer-camp-program",
+      "destination": "/programs#summer-camp",
       "permanent": true
     },
     {
-      "source": "/school-age-program-in-folsom-ca",
-      "destination": "/blog/school-age-program-in-folsom-ca",
+      "source": "/programs/transitional-kindergarten-and-kindergarten-program",
+      "destination": "/programs/pre-k",
       "permanent": true
     },
     {
-      "source": "/how-flma-builds-a-future-of-inclusion",
-      "destination": "/blog/how-flma-builds-a-future-of-inclusion",
+      "source": "/testimonial-thank-you",
+      "destination": "/testimonials",
       "permanent": true
     },
     {
-      "source": "/the-best-infant-care-program-in-folsom",
-      "destination": "/blog/the-best-infant-care-program-in-folsom",
+      "source": "/thankyou",
+      "destination": "/contact",
       "permanent": true
     },
     {
-      "source": "/folsom-montessori-preschool-tk",
-      "destination": "/blog/folsom-montessori-preschool-tk",
+      "source": "/faqs/is-montessori-opposed-to-competition",
+      "destination": "/faqs#is-montessori-opposed-to-competition",
       "permanent": true
     },
     {
-      "source": "/get-the-best-for-your-baby-at-folsom-cas-day-care",
-      "destination": "/blog/get-the-best-for-your-baby-at-folsom-cas-day-care",
+      "source": "/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week",
+      "destination": "/faqs#why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week",
       "permanent": true
     },
     {
-      "source": "/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter",
-      "destination": "/blog/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter",
+      "source": "/faqs/why-is-montessori-classroom-called-a-children-house",
+      "destination": "/faqs#why-is-montessori-classroom-called-a-children-house",
       "permanent": true
     },
     {
-      "source": "/why-you-should-get-your-child-enrolled-at-preschools",
-      "destination": "/blog/why-you-should-get-your-child-enrolled-at-preschools",
+      "source": "/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori",
+      "destination": "/faqs#will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori",
       "permanent": true
     },
     {
-      "source": "/public-kindergarten-or-private-kindergarten-program-which-one-to-choose",
-      "destination": "/blog/public-kindergarten-or-private-kindergarten-program-which-one-to-choose",
+      "source": "/testimonials/dina-ceron",
+      "destination": "/testimonials",
       "permanent": true
     },
     {
-      "source": "/developing-the-positive-attitude-in-your-kids",
-      "destination": "/blog/developing-the-positive-attitude-in-your-kids",
+      "source": "/testimonials/jenna-griffin",
+      "destination": "/testimonials",
       "permanent": true
     },
     {
-      "source": "/6-reasons-day-care-is-good-choice-for-your-kids-2",
-      "destination": "/blog/6-reasons-day-care-is-good-choice-for-your-kids-2",
+      "source": "/testimonials/monique",
+      "destination": "/testimonials",
       "permanent": true
     },
     {
-      "source": "/why-kindergarten-is-important-for-your-kids-before-joining-school",
-      "destination": "/blog/why-kindergarten-is-important-for-your-kids-before-joining-school",
+      "source": "/testimonials/sonam-rohit-doshi",
+      "destination": "/testimonials",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids",
-      "destination": "/blog/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids",
+      "source": "/gallery/4th-of-july-activity",
+      "destination": "/picture-gallery#4th-of-july-activity",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter",
-      "destination": "/blog/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter",
+      "source": "/gallery/apple-hill-field-trip",
+      "destination": "/picture-gallery#apple-hill-field-trip",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-why-do-babies-like-touch-and-feel-books",
-      "destination": "/blog/2022-11-12-why-do-babies-like-touch-and-feel-books",
+      "source": "/gallery/august-2025",
+      "destination": "/picture-gallery#august-2025",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-topmost-attributes-of-prominent-preschools",
-      "destination": "/blog/2022-11-12-topmost-attributes-of-prominent-preschools",
+      "source": "/gallery/classroom-activity-june-2025",
+      "destination": "/picture-gallery#classroom-activity-june-2025",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-why-you-should-send-your-child-to-a-montessori-school",
-      "destination": "/blog/2022-11-12-why-you-should-send-your-child-to-a-montessori-school",
+      "source": "/gallery/color-mixing-activity",
+      "destination": "/picture-gallery#color-mixing-activity",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-montessori-or-daycare-which-one-would-you-prefer",
-      "destination": "/blog/2022-11-12-montessori-or-daycare-which-one-would-you-prefer",
+      "source": "/gallery/easter-2025",
+      "destination": "/picture-gallery#easter-2025",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-vital-elements-of-positive-discipline-for-children",
-      "destination": "/blog/2022-11-12-vital-elements-of-positive-discipline-for-children",
+      "source": "/gallery/father-day-lemonade-making",
+      "destination": "/picture-gallery#father-day-lemonade-making",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-how-to-manage-bedtimes-power-struggle",
-      "destination": "/blog/2022-11-12-how-to-manage-bedtimes-power-struggle",
+      "source": "/gallery/field-trip-to-busy-kids",
+      "destination": "/picture-gallery#field-trip-to-busy-kids",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-why-to-consider-montessori-infant-care-program",
-      "destination": "/blog/2022-11-12-why-to-consider-montessori-infant-care-program",
+      "source": "/gallery/fire-department-visit-2025",
+      "destination": "/picture-gallery#fire-department-visit-2025",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2",
-      "destination": "/blog/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2",
+      "source": "/gallery/graduation-2024",
+      "destination": "/picture-gallery#graduation-2024",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn",
-      "destination": "/blog/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn",
+      "source": "/gallery/graduation-2025",
+      "destination": "/picture-gallery#graduation-2025",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca",
-      "destination": "/blog/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca",
+      "source": "/gallery/halloween-event-2025",
+      "destination": "/picture-gallery#halloween-event-2025",
       "permanent": true
     },
     {
-      "source": "/top-10-quality-characteristics-of-preschools-in-folsom-ca",
-      "destination": "/blog/top-10-quality-characteristics-of-preschools-in-folsom-ca",
+      "source": "/gallery/ice-painting",
+      "destination": "/picture-gallery#ice-painting",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/magnet-exploration",
+      "destination": "/picture-gallery#magnet-exploration",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/october-2025",
+      "destination": "/picture-gallery#october-2025",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/pizza-making",
+      "destination": "/picture-gallery#pizza-making",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/september-2025",
+      "destination": "/picture-gallery#september-2025",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/shadow-play",
+      "destination": "/picture-gallery#shadow-play",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/spring-2025",
+      "destination": "/picture-gallery#spring-2025",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/summer-camp-2025",
+      "destination": "/picture-gallery#summer-camp-2025",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/summer-water-play-2026",
+      "destination": "/picture-gallery#summer-water-play-2026",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/valentines-celebration-2026",
+      "destination": "/picture-gallery#valentines-celebration-2026",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/zittel-farms-pumpkin-patch-field-trip",
+      "destination": "/picture-gallery#zittel-farms-pumpkin-patch-field-trip",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town",
+      "destination": "/blog/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town",
       "permanent": true
     },
     {
@@ -155,18 +245,28 @@
       "permanent": true
     },
     {
-      "source": "/some-worthy-advantages-of-montessori-pre-school-academy",
-      "destination": "/blog/some-worthy-advantages-of-montessori-pre-school-academy",
+      "source": "/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter",
+      "destination": "/blog/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-want-to-give-a-perfect-start-to-your-child",
-      "destination": "/blog/2022-11-12-want-to-give-a-perfect-start-to-your-child",
+      "source": "/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for",
+      "destination": "/blog/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy",
-      "destination": "/blog/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy",
+      "source": "/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home",
+      "destination": "/blog/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy",
+      "destination": "/blog/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn",
+      "destination": "/blog/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn",
       "permanent": true
     },
     {
@@ -175,8 +275,33 @@
       "permanent": true
     },
     {
-      "source": "/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy",
-      "destination": "/blog/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy",
+      "source": "/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy",
+      "destination": "/blog/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca",
+      "destination": "/blog/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-how-to-manage-bedtimes-power-struggle",
+      "destination": "/blog/2022-11-12-how-to-manage-bedtimes-power-struggle",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2",
+      "destination": "/blog/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program",
+      "destination": "/blog/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-montessori-or-daycare-which-one-would-you-prefer",
+      "destination": "/blog/2022-11-12-montessori-or-daycare-which-one-would-you-prefer",
       "permanent": true
     },
     {
@@ -190,13 +315,13 @@
       "permanent": true
     },
     {
-      "source": "/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2",
-      "destination": "/blog/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2",
+      "source": "/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2",
+      "destination": "/blog/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home",
-      "destination": "/blog/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home",
+      "source": "/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids",
+      "destination": "/blog/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids",
       "permanent": true
     },
     {
@@ -205,13 +330,18 @@
       "permanent": true
     },
     {
-      "source": "/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for",
-      "destination": "/blog/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for",
+      "source": "/2022-11-12-topmost-attributes-of-prominent-preschools",
+      "destination": "/blog/2022-11-12-topmost-attributes-of-prominent-preschools",
       "permanent": true
     },
     {
-      "source": "/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program",
-      "destination": "/blog/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program",
+      "source": "/2022-11-12-vital-elements-of-positive-discipline-for-children",
+      "destination": "/blog/2022-11-12-vital-elements-of-positive-discipline-for-children",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-want-to-give-a-perfect-start-to-your-child",
+      "destination": "/blog/2022-11-12-want-to-give-a-perfect-start-to-your-child",
       "permanent": true
     },
     {
@@ -220,8 +350,88 @@
       "permanent": true
     },
     {
-      "source": "/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town",
-      "destination": "/blog/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town",
+      "source": "/2022-11-12-why-do-babies-like-touch-and-feel-books",
+      "destination": "/blog/2022-11-12-why-do-babies-like-touch-and-feel-books",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-why-to-consider-montessori-infant-care-program",
+      "destination": "/blog/2022-11-12-why-to-consider-montessori-infant-care-program",
+      "permanent": true
+    },
+    {
+      "source": "/2022-11-12-why-you-should-send-your-child-to-a-montessori-school",
+      "destination": "/blog/2022-11-12-why-you-should-send-your-child-to-a-montessori-school",
+      "permanent": true
+    },
+    {
+      "source": "/6-reasons-day-care-is-good-choice-for-your-kids-2",
+      "destination": "/blog/6-reasons-day-care-is-good-choice-for-your-kids-2",
+      "permanent": true
+    },
+    {
+      "source": "/best-kindergarten-in-folsom-ca-benefits",
+      "destination": "/blog/best-kindergarten-in-folsom-ca-benefits",
+      "permanent": true
+    },
+    {
+      "source": "/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter",
+      "destination": "/blog/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter",
+      "permanent": true
+    },
+    {
+      "source": "/developing-the-positive-attitude-in-your-kids",
+      "destination": "/blog/developing-the-positive-attitude-in-your-kids",
+      "permanent": true
+    },
+    {
+      "source": "/folsom-montessori-preschool-tk",
+      "destination": "/blog/folsom-montessori-preschool-tk",
+      "permanent": true
+    },
+    {
+      "source": "/get-the-best-for-your-baby-at-folsom-cas-day-care",
+      "destination": "/blog/get-the-best-for-your-baby-at-folsom-cas-day-care",
+      "permanent": true
+    },
+    {
+      "source": "/how-flma-builds-a-future-of-inclusion",
+      "destination": "/blog/how-flma-builds-a-future-of-inclusion",
+      "permanent": true
+    },
+    {
+      "source": "/public-kindergarten-or-private-kindergarten-program-which-one-to-choose",
+      "destination": "/blog/public-kindergarten-or-private-kindergarten-program-which-one-to-choose",
+      "permanent": true
+    },
+    {
+      "source": "/school-age-program-in-folsom-ca",
+      "destination": "/blog/school-age-program-in-folsom-ca",
+      "permanent": true
+    },
+    {
+      "source": "/some-worthy-advantages-of-montessori-pre-school-academy",
+      "destination": "/blog/some-worthy-advantages-of-montessori-pre-school-academy",
+      "permanent": true
+    },
+    {
+      "source": "/the-best-infant-care-program-in-folsom",
+      "destination": "/blog/the-best-infant-care-program-in-folsom",
+      "permanent": true
+    },
+    {
+      "source": "/top-10-quality-characteristics-of-preschools-in-folsom-ca",
+      "destination": "/blog/top-10-quality-characteristics-of-preschools-in-folsom-ca",
+      "permanent": true
+    },
+    {
+      "source": "/why-kindergarten-is-important-for-your-kids-before-joining-school",
+      "destination": "/blog/why-kindergarten-is-important-for-your-kids-before-joining-school",
+      "permanent": true
+    },
+    {
+      "source": "/why-you-should-get-your-child-enrolled-at-preschools",
+      "destination": "/blog/why-you-should-get-your-child-enrolled-at-preschools",
       "permanent": true
     }
   ]

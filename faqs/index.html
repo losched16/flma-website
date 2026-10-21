@@ -711,6 +711,7 @@
 .flma-site .submenu a::after { display: none !important; }
 .flma-site .submenu a:hover { background: var(--green-tint); color: var(--green-darker); }
 .flma-site .submenu a.active { color: var(--green-darker); background: var(--green-tint); }
+.flma-site details[id] { scroll-margin-top: 120px; }
 </style>
 
 <div class="flma-site">
@@ -810,7 +811,7 @@
     <div class="container">
       <div class="faq-list">
 
-        <details>
+        <details id="is-montessori-opposed-to-competition">
           <summary>Is Montessori opposed to competition?</summary>
           <div class="faq-body">
             <p>Not at all &mdash; Dr.&nbsp;Montessori simply observed that competition is an ineffective tool to motivate children to learn. Traditional schools challenge students to compete for grades and class rankings. In Montessori preschools, students learn to collaborate rather than mindlessly compete.</p>
@@ -819,7 +820,7 @@
           </div>
         </details>
 
-        <details>
+        <details id="will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori">
           <summary>Will my child be able to adjust to a traditional school afterward?</summary>
           <div class="faq-body">
             <p>By the end of age five, Montessori children are normally curious, self-confident learners who look forward to going to school. They ask thoughtful questions and honestly want to learn.</p>
@@ -828,7 +829,7 @@
           </div>
         </details>
 
-        <details>
+        <details id="why-is-montessori-classroom-called-a-children-house">
           <summary>Why is a Montessori classroom called a &ldquo;Children&rsquo;s House&rdquo;?</summary>
           <div class="faq-body">
             <p>Dr.&nbsp;Montessori named her first school &ldquo;Casa dei Bambini&rdquo; &mdash; the Children&rsquo;s House &mdash; to emphasize a fundamental difference from traditional schools.</p>
@@ -837,7 +838,7 @@
           </div>
         </details>
 
-        <details>
+        <details id="why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week">
           <summary>Why do Montessori schools ask children to attend five days a week?</summary>
           <div class="faq-body">
             <p>Two- and three-day programs are attractive to parents who don&rsquo;t need full-time care, but five-day programs create the consistency that is essential for young children to thrive in a Montessori environment.</p>
@@ -974,6 +975,20 @@
   window.addEventListener('resize', function () {
     if (window.innerWidth > 1160 && !panel.hidden) setOpen(false);
   });
+})();
+</script>
+<script>
+// Each question that had its own page on the old site keeps its old slug as an
+// id here, and the old URL redirects to it. Opening the answer it points at
+// saves the visitor finding it in a closed list.
+(function () {
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 })();
 </script>
 </body>
