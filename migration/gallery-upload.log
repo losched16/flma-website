@@ -1,0 +1,75 @@
+/home/runner/work/flma-website/flma-website/tools/migrate_old_gallery.py:115: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(im.getdata())
+23 albums on the old gallery page
+40 photos already in the school gallery, across 3 published albums
+
+== 4th of July Activity (4th-of-july-activity): 32 photos
+   uploaded 32, skipped 0 already present, failed 0
+
+== Field Trip To Busy Kids (field-trip-to-busy-kids): 25 photos
+   uploaded 25, skipped 0 already present, failed 0
+
+== Ice Painting (ice-painting): 11 photos
+   uploaded 11, skipped 0 already present, failed 0
+
+== Shadow Play (shadow-play): 5 photos
+   uploaded 5, skipped 0 already present, failed 0
+
+== Color Mixing Activity (color-mixing-activity): 14 photos
+   uploaded 9, skipped 5 already present, failed 0
+
+== Pizza Making (pizza-making): 18 photos
+   uploaded 18, skipped 0 already present, failed 0
+
+== Magnet Exploration (magnet-exploration): 15 photos
+   uploaded 14, skipped 1 already present, failed 0
+
+== Father Day (Lemonade Making) (father-day-lemonade-making): 16 photos
+   uploaded 15, skipped 1 already present, failed 0
+
+== Summer Water Play 2026 (summer-water-play-2026): 16 photos
+   uploaded 16, skipped 0 already present, failed 0
+
+== Valentines Celebration – 2026 (valentines-celebration-2026): 43 photos
+   uploaded 43, skipped 0 already present, failed 0
+
+== Halloween Event – 2025 (halloween-event-2025): 191 photos
+   uploaded 149, skipped 42 already present, failed 0
+
+== October 2025 (october-2025): 20 photos
+   uploaded 20, skipped 0 already present, failed 0
+
+== Zittel Farms (Pumpkin Patch) Field Trip (zittel-farms-pumpkin-patch-field-trip): 164 photos
+   uploaded 157, skipped 7 already present, failed 0
+
+== September 2025 (september-2025): 74 photos
+   uploaded 74, skipped 0 already present, failed 0
+
+== Apple Hill Field Trip (apple-hill-field-trip): 59 photos
+   uploaded 59, skipped 0 already present, failed 0
+
+== Graduation – 2025 (graduation-2025): 57 photos
+   uploaded 57, skipped 0 already present, failed 0
+
+== August 2025 (august-2025): 64 photos
+   uploaded 64, skipped 0 already present, failed 0
+
+== Graduation – 2024 (graduation-2024): 22 photos
+   uploaded 21, skipped 1 already present, failed 0
+
+== Fire department visit 2025 (fire-department-visit-2025): 15 photos
+   uploaded 15, skipped 0 already present, failed 0
+
+== Easter – 2025 (easter-2025): 33 photos
+   uploaded 33, skipped 0 already present, failed 0
+
+== Classroom Activity – June, 2025 (classroom-activity-june-2025): 33 photos
+   uploaded 33, skipped 0 already present, failed 0
+
+== Spring – 2025 (spring-2025): 40 photos
+   uploaded 40, skipped 0 already present, failed 0
+
+== Summer Camp 2025 (summer-camp-2025): 40 photos
+   uploaded 40, skipped 0 already present, failed 0
+
+TOTAL: 23 albums, 1007 photos found, 950 uploaded, 57 already present, 0 failures
