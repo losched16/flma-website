@@ -1,0 +1,65 @@
+# Moves the old site's photo albums into the Growth Suite gallery, or fetches
+# the old event posts' photos. See tools/migrate_old_gallery.py.
+#
+#   dry-run  count everything, upload nothing (run this first)
+#   upload   create the albums and upload the photos; safe to re-run
+#   events   fetch the /event/ photos for the static Events pages
+#
+# Reports and event photos are committed to the old-site-inventory branch.
+name: Migrate old gallery
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: dry-run, upload, or events
+        required: true
+        default: dry-run
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+
+      - name: Run
+        env:
+          # The one album the school already has that the old site also has:
+          # its photos go into the existing album, not a second "Spring 2025".
+          EXISTING_ALBUM_IDS: '{"spring-2025": "1fb47bed-4cd7-4504-adf9-da602531cecd"}'
+        run: |
+          set -o pipefail
+          mkdir -p out
+          case "${{ github.event.inputs.mode }}" in
+            dry-run) python3 tools/migrate_old_gallery.py --dry-run --report out/gallery-dry-run.json 2>&1 | tee out/gallery-dry-run.log ;;
+            upload)  python3 tools/migrate_old_gallery.py --report out/gallery-upload.json 2>&1 | tee out/gallery-upload.log ;;
+            events)  python3 tools/migrate_old_gallery.py --events-out out/events 2>&1 | tee out/events.log ;;
+            *) echo "unknown mode"; exit 1 ;;
+          esac
+
+      - name: Save results to the inventory branch
+        if: always()
+        run: |
+          git config user.name "flma-inventory-bot"
+          git config user.email "inventory-bot@users.noreply.github.com"
+          mv out /tmp/out
+          git fetch -q origin old-site-inventory
+          git checkout -q -B old-site-inventory origin/old-site-inventory
+          mkdir -p migration
+          cp -r /tmp/out/. migration/
+          git add migration
+          git commit -qm "Gallery migration: ${{ github.event.inputs.mode }} $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
+          git push -q origin old-site-inventory
