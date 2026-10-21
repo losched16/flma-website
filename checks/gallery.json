@@ -101,6 +101,15 @@
    14
   ]
  ],
- "failed": [],
+ "failed": [
+  [
+   "https://growth-suite-dashboards.vercel.app/api/website/gallery/photo/5e04c145-83ef-4898-91fb-a28b14195a5e?size=thumb",
+   [
+    0,
+    "",
+    0
+   ]
+  ]
+ ],
  "full_avg_kb": 138
 }
