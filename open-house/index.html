@@ -319,6 +319,8 @@
   display: block;
   font-weight: 500;
 }
+.flma-site .footer-bottom a { color: rgba(255,255,255,0.7); }
+.flma-site .footer-bottom a:hover { color: var(--white); }
 .flma-site .footer-bottom {
   border-top: 1px solid rgba(255,255,255,0.12);
   padding-top: 1.5rem;
@@ -378,6 +380,14 @@
 /* Sticky header offset, so an anchored jump does not hide the form's top. */
 .flma-site .anchor-target { display: block; position: relative; top: -120px; visibility: hidden; }
 
+.flma-site .sms-consent label {
+  display: flex; gap: 0.65rem; align-items: flex-start; cursor: pointer;
+  font-size: 0.8rem; line-height: 1.5; color: var(--text-muted);
+}
+.flma-site .sms-consent input {
+  flex: none; width: 18px; height: 18px; margin-top: 0.12rem; accent-color: var(--green-deep);
+}
+.flma-site .sms-consent a { color: var(--green-darker); text-decoration: underline; }
 .flma-site .hp-field {
   position: absolute; left: -9999px; width: 1px; height: 1px;
   overflow: hidden; opacity: 0;
@@ -701,6 +711,12 @@
               <label class="form-label" for="cf-message">Anything we should know?</label>
               <textarea class="form-textarea" id="cf-message" name="message" placeholder="Questions you&rsquo;d like answered, accessibility needs, anything at all&hellip;" style="min-height: 90px;"></textarea>
             </div>
+            <div class="form-row sms-consent">
+              <label for="cf-sms">
+                <input type="checkbox" id="cf-sms" name="sms_consent" value="yes">
+                <span id="cf-sms-text">I am 18 or older and agree to receive text messages from Folsom Lake Montessori Academy about tours, enrollment and school events at the phone number above. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to enroll. See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-condition">Terms &amp; Conditions</a>.</span>
+              </label>
+            </div>
             <input type="hidden" name="intent" value="open-house">
             <div class="hp-field" aria-hidden="true">
               <label for="cf-website">Leave this field empty</label>
@@ -790,7 +806,7 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 Folsom Lake Montessori Academy</span>
-        <span>Privacy &middot; Terms &middot; Careers</span>
+        <span><a href="/privacy-policy">Privacy Policy</a> &middot; <a href="/terms-condition">Terms &amp; Conditions</a> &middot; <a href="/careers">Careers</a></span>
       </div>
     </div>
   </footer>
@@ -843,6 +859,14 @@
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
     data.elapsed_ms = Date.now() - shownAt;
+    // Keep what the person actually read with their consent, for the record.
+    var smsBox = document.getElementById('cf-sms');
+    if (smsBox && smsBox.checked) {
+      data.sms_consent = 'yes';
+      data.sms_consent_text = document.getElementById('cf-sms-text').textContent.replace(/\s+/g, ' ').trim();
+    } else {
+      delete data.sms_consent;
+    }
 
     fetch(API + '/api/website/contact/' + LOCATION, {
       method: 'POST',
