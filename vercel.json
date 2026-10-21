@@ -2,7 +2,6 @@
   "buildCommand": "node blog/generate.js",
   "outputDirectory": ".",
   "cleanUrls": true,
-  "trailingSlash": false,
   "redirects": [
     {
       "source": "/tuition",
@@ -862,6 +861,11 @@
     {
       "source": "/why-you-should-get-your-child-enrolled-at-preschools/",
       "destination": "/blog/why-you-should-get-your-child-enrolled-at-preschools",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.+)/",
+      "destination": "/$1",
       "statusCode": 301
     }
   ]
