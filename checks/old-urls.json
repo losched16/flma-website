@@ -1,0 +1,2941 @@
+[
+ {
+  "old": "/",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-10-let-your-infants-lie-with-the-best-hands-in-town"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-a-new-bud-into-the-world-baby-steps-to-an-amazing-learning-experience-a-home-far-away-from-home",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-a-new-bud-into-the-world-baby-steps-to-an-amazing-learning-experience-a-home-far-away-from-home"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-a-new-bud-into-the-world-baby-steps-to-an-amazing-learning-experience-a-home-far-away-from-home"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-a-new-bud-into-the-world-baby-steps-to-an-amazing-learning-experience-a-home-far-away-from-home/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-a-new-bud-into-the-world-baby-steps-to-an-amazing-learning-experience-a-home-far-away-from-home/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-a-new-bud-into-the-world-baby-steps-to-an-amazing-learning-experience-a-home-far-away-from-home"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-a-new-bud-into-the-world-baby-steps-to-an-amazing-learning-experience-a-home-far-away-from-home"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-childcare-vs-babysitter-6-ways-in-which-child-care-is-better-than-the-babysitter"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-choosing-the-best-infant-day-care-program-in-california-what-to-look-out-for"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-early-childcare-programs-in-folsom-ca-for-an-invigorating-home"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-early-childcare-programs-offered-by-folsom-lake-montessori-academy"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-five-ways-parents-can-motivate-their-child-to-learn"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-folsom-lake-montessori-academy-a-perfect-program-for-your-infant",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-folsom-lake-montessori-academy-a-perfect-program-for-your-infant"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-folsom-lake-montessori-academy-a-perfect-program-for-your-infant"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-folsom-lake-montessori-academy-a-perfect-program-for-your-infant/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-folsom-lake-montessori-academy-a-perfect-program-for-your-infant/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-folsom-lake-montessori-academy-a-perfect-program-for-your-infant"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-folsom-lake-montessori-academy-a-perfect-program-for-your-infant"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-get-a-safe-and-quality-infant-daycare-service-at-folsom-lake-montessori-academy"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-give-the-best-care-for-your-child-in-his-early-childhood-at-preschools-in-folsom-ca"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-how-to-manage-bedtimes-power-struggle",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-how-to-manage-bedtimes-power-struggle"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-how-to-manage-bedtimes-power-struggle"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-how-to-manage-bedtimes-power-struggle/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-how-to-manage-bedtimes-power-struggle/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-how-to-manage-bedtimes-power-struggle"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-how-to-manage-bedtimes-power-struggle"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-infant-care-program-in-folsom-lake-montessori-academy-2"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-is-it-a-good-decision-to-send-your-infants-to-an-infant-daycare-program"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-montessori-or-daycare-which-one-would-you-prefer",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-montessori-or-daycare-which-one-would-you-prefer"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-montessori-or-daycare-which-one-would-you-prefer"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-montessori-or-daycare-which-one-would-you-prefer/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-montessori-or-daycare-which-one-would-you-prefer/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-montessori-or-daycare-which-one-would-you-prefer"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-montessori-or-daycare-which-one-would-you-prefer"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-montessori-sacramento-preschool-all-you-need-to-know",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-montessori-sacramento-preschool-all-you-need-to-know"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-montessori-sacramento-preschool-all-you-need-to-know"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-montessori-sacramento-preschool-all-you-need-to-know/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-montessori-sacramento-preschool-all-you-need-to-know/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-montessori-sacramento-preschool-all-you-need-to-know"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-montessori-sacramento-preschool-all-you-need-to-know"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-offerings-by-montessori-sacramento-preschool-for-infant-daycare",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-offerings-by-montessori-sacramento-preschool-for-infant-daycare"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-offerings-by-montessori-sacramento-preschool-for-infant-daycare"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-offerings-by-montessori-sacramento-preschool-for-infant-daycare/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-offerings-by-montessori-sacramento-preschool-for-infant-daycare/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-offerings-by-montessori-sacramento-preschool-for-infant-daycare"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-offerings-by-montessori-sacramento-preschool-for-infant-daycare"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-practical-life-lessons-given-by-montessori-schools-to-students-2"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-private-kindergarten-program-boosting-the-overall-growth-of-your-kids"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-top-7-montessori-school-in-el-dorado-hills",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-top-7-montessori-school-in-el-dorado-hills"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-top-7-montessori-school-in-el-dorado-hills"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-top-7-montessori-school-in-el-dorado-hills/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-top-7-montessori-school-in-el-dorado-hills/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-top-7-montessori-school-in-el-dorado-hills"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-top-7-montessori-school-in-el-dorado-hills"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-topmost-attributes-of-prominent-preschools",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-topmost-attributes-of-prominent-preschools"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-topmost-attributes-of-prominent-preschools"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-topmost-attributes-of-prominent-preschools/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-topmost-attributes-of-prominent-preschools/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-topmost-attributes-of-prominent-preschools"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-topmost-attributes-of-prominent-preschools"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-vital-elements-of-positive-discipline-for-children",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-vital-elements-of-positive-discipline-for-children"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-vital-elements-of-positive-discipline-for-children"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-vital-elements-of-positive-discipline-for-children/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-vital-elements-of-positive-discipline-for-children/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-vital-elements-of-positive-discipline-for-children"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-vital-elements-of-positive-discipline-for-children"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-want-to-give-a-perfect-start-to-your-child",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-want-to-give-a-perfect-start-to-your-child"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-want-to-give-a-perfect-start-to-your-child"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-want-to-give-a-perfect-start-to-your-child/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-want-to-give-a-perfect-start-to-your-child/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-want-to-give-a-perfect-start-to-your-child"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-want-to-give-a-perfect-start-to-your-child"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-what-can-parents-do-to-prepare-his-little-one-to-go-to-a-preschool",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-what-can-parents-do-to-prepare-his-little-one-to-go-to-a-preschool"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-what-can-parents-do-to-prepare-his-little-one-to-go-to-a-preschool"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-what-can-parents-do-to-prepare-his-little-one-to-go-to-a-preschool/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-what-can-parents-do-to-prepare-his-little-one-to-go-to-a-preschool/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-what-can-parents-do-to-prepare-his-little-one-to-go-to-a-preschool"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-what-can-parents-do-to-prepare-his-little-one-to-go-to-a-preschool"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-why-do-babies-like-touch-and-feel-books",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-why-do-babies-like-touch-and-feel-books"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-why-do-babies-like-touch-and-feel-books"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-why-do-babies-like-touch-and-feel-books/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-why-do-babies-like-touch-and-feel-books/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-why-do-babies-like-touch-and-feel-books"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-why-do-babies-like-touch-and-feel-books"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-why-to-consider-montessori-infant-care-program",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-why-to-consider-montessori-infant-care-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-why-to-consider-montessori-infant-care-program"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-why-to-consider-montessori-infant-care-program/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-why-to-consider-montessori-infant-care-program/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-why-to-consider-montessori-infant-care-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-why-to-consider-montessori-infant-care-program"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-why-you-should-send-your-child-to-a-montessori-school",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-why-you-should-send-your-child-to-a-montessori-school"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-why-you-should-send-your-child-to-a-montessori-school"
+   ]
+  ]
+ },
+ {
+  "old": "/2022-11-12-why-you-should-send-your-child-to-a-montessori-school/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-why-you-should-send-your-child-to-a-montessori-school/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/2022-11-12-why-you-should-send-your-child-to-a-montessori-school"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/2022-11-12-why-you-should-send-your-child-to-a-montessori-school"
+   ]
+  ]
+ },
+ {
+  "old": "/6-reasons-day-care-is-good-choice-for-your-kids-2",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/6-reasons-day-care-is-good-choice-for-your-kids-2"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/6-reasons-day-care-is-good-choice-for-your-kids-2"
+   ]
+  ]
+ },
+ {
+  "old": "/6-reasons-day-care-is-good-choice-for-your-kids-2/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/6-reasons-day-care-is-good-choice-for-your-kids-2/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/6-reasons-day-care-is-good-choice-for-your-kids-2"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/6-reasons-day-care-is-good-choice-for-your-kids-2"
+   ]
+  ]
+ },
+ {
+  "old": "/about",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/about"
+   ]
+  ]
+ },
+ {
+  "old": "/about/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/about/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/about"
+   ]
+  ]
+ },
+ {
+  "old": "/admission",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/admission"
+   ]
+  ]
+ },
+ {
+  "old": "/admission/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/admission/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/admission"
+   ]
+  ]
+ },
+ {
+  "old": "/best-kindergarten-in-folsom-ca-benefits",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/best-kindergarten-in-folsom-ca-benefits"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/best-kindergarten-in-folsom-ca-benefits"
+   ]
+  ]
+ },
+ {
+  "old": "/best-kindergarten-in-folsom-ca-benefits/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/best-kindergarten-in-folsom-ca-benefits/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/best-kindergarten-in-folsom-ca-benefits"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/best-kindergarten-in-folsom-ca-benefits"
+   ]
+  ]
+ },
+ {
+  "old": "/blog",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog"
+   ]
+  ]
+ },
+ {
+  "old": "/blog/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/blog/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog"
+   ]
+  ]
+ },
+ {
+  "old": "/careers",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/careers"
+   ]
+  ]
+ },
+ {
+  "old": "/careers/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/careers/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/careers"
+   ]
+  ]
+ },
+ {
+  "old": "/category/uncategorized",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/category/uncategorized"
+   ]
+  ]
+ },
+ {
+  "old": "/category/uncategorized/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/category/uncategorized/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/category/uncategorized"
+   ]
+  ]
+ },
+ {
+  "old": "/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter"
+   ]
+  ]
+ },
+ {
+  "old": "/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/choose-the-day-care-over-a-nanny-or-a-family-baby-sitter"
+   ]
+  ]
+ },
+ {
+  "old": "/contact",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/contact"
+   ]
+  ]
+ },
+ {
+  "old": "/contact/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/contact/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/contact"
+   ]
+  ]
+ },
+ {
+  "old": "/developing-the-positive-attitude-in-your-kids",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/developing-the-positive-attitude-in-your-kids"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/developing-the-positive-attitude-in-your-kids"
+   ]
+  ]
+ },
+ {
+  "old": "/developing-the-positive-attitude-in-your-kids/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/developing-the-positive-attitude-in-your-kids/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/developing-the-positive-attitude-in-your-kids"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/developing-the-positive-attitude-in-your-kids"
+   ]
+  ]
+ },
+ {
+  "old": "/event",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/event"
+   ]
+  ]
+ },
+ {
+  "old": "/event/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/event/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/event"
+   ]
+  ]
+ },
+ {
+  "old": "/event/build-catapult-potential-energy-converted-to-kinetic-energy",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/event/build-catapult-potential-energy-converted-to-kinetic-energy"
+   ]
+  ]
+ },
+ {
+  "old": "/event/build-catapult-potential-energy-converted-to-kinetic-energy/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/event/build-catapult-potential-energy-converted-to-kinetic-energy/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/event/build-catapult-potential-energy-converted-to-kinetic-energy"
+   ]
+  ]
+ },
+ {
+  "old": "/event/fathers-day",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/event/fathers-day"
+   ]
+  ]
+ },
+ {
+  "old": "/event/fathers-day/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/event/fathers-day/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/event/fathers-day"
+   ]
+  ]
+ },
+ {
+  "old": "/event/fire-department-visit",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/event/fire-department-visit"
+   ]
+  ]
+ },
+ {
+  "old": "/event/fire-department-visit/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/event/fire-department-visit/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/event/fire-department-visit"
+   ]
+  ]
+ },
+ {
+  "old": "/event/which-objects-rust-learning-about-oxidation",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/event/which-objects-rust-learning-about-oxidation"
+   ]
+  ]
+ },
+ {
+  "old": "/event/which-objects-rust-learning-about-oxidation/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/event/which-objects-rust-learning-about-oxidation/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/event/which-objects-rust-learning-about-oxidation"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/faqs/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs/is-montessori-opposed-to-competition",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/faqs/is-montessori-opposed-to-competition"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs/is-montessori-opposed-to-competition/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/faqs/is-montessori-opposed-to-competition/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/faqs/is-montessori-opposed-to-competition"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs/why-is-montessori-classroom-called-a-children-house",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/faqs/why-is-montessori-classroom-called-a-children-house"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs/why-is-montessori-classroom-called-a-children-house/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/faqs/why-is-montessori-classroom-called-a-children-house/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/faqs/why-is-montessori-classroom-called-a-children-house"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori"
+   ]
+  ]
+ },
+ {
+  "old": "/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori"
+   ]
+  ]
+ },
+ {
+  "old": "/folsom-montessori-preschool-tk",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/folsom-montessori-preschool-tk"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/folsom-montessori-preschool-tk"
+   ]
+  ]
+ },
+ {
+  "old": "/folsom-montessori-preschool-tk/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/folsom-montessori-preschool-tk/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/folsom-montessori-preschool-tk"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/folsom-montessori-preschool-tk"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/4th-of-july-activity",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/4th-of-july-activity"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/4th-of-july-activity/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/4th-of-july-activity/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/4th-of-july-activity"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/apple-hill-field-trip",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/apple-hill-field-trip"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/apple-hill-field-trip/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/apple-hill-field-trip/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/apple-hill-field-trip"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/august-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/august-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/august-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/august-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/august-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/classroom-activity-june-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/classroom-activity-june-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/classroom-activity-june-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/classroom-activity-june-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/classroom-activity-june-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/color-mixing-activity",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/color-mixing-activity"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/color-mixing-activity/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/color-mixing-activity/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/color-mixing-activity"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/easter-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/easter-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/easter-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/easter-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/easter-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/father-day-lemonade-making",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/father-day-lemonade-making"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/father-day-lemonade-making/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/father-day-lemonade-making/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/father-day-lemonade-making"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/field-trip-to-busy-kids",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/field-trip-to-busy-kids"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/field-trip-to-busy-kids/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/field-trip-to-busy-kids/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/field-trip-to-busy-kids"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/fire-department-visit-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/fire-department-visit-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/fire-department-visit-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/fire-department-visit-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/fire-department-visit-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/graduation-2024",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/graduation-2024"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/graduation-2024/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/graduation-2024/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/graduation-2024"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/graduation-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/graduation-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/graduation-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/graduation-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/graduation-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/halloween-event-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/halloween-event-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/halloween-event-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/halloween-event-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/halloween-event-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/ice-painting",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/ice-painting"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/ice-painting/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/ice-painting/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/ice-painting"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/magnet-exploration",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/magnet-exploration"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/magnet-exploration/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/magnet-exploration/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/magnet-exploration"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/october-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/october-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/october-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/october-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/october-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/pizza-making",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/pizza-making"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/pizza-making/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/pizza-making/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/pizza-making"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/september-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/september-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/september-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/september-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/september-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/shadow-play",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/shadow-play"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/shadow-play/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/shadow-play/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/shadow-play"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/spring-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/spring-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/spring-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/spring-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/spring-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/summer-camp-2025",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/summer-camp-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/summer-camp-2025/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/summer-camp-2025/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/summer-camp-2025"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/summer-water-play-2026",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/summer-water-play-2026"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/summer-water-play-2026/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/summer-water-play-2026/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/summer-water-play-2026"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/valentines-celebration-2026",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/valentines-celebration-2026"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/valentines-celebration-2026/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/valentines-celebration-2026/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/valentines-celebration-2026"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/zittel-farms-pumpkin-patch-field-trip",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/zittel-farms-pumpkin-patch-field-trip"
+   ]
+  ]
+ },
+ {
+  "old": "/gallery/zittel-farms-pumpkin-patch-field-trip/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/gallery/zittel-farms-pumpkin-patch-field-trip/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/gallery/zittel-farms-pumpkin-patch-field-trip"
+   ]
+  ]
+ },
+ {
+  "old": "/get-the-best-for-your-baby-at-folsom-cas-day-care",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/get-the-best-for-your-baby-at-folsom-cas-day-care"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/get-the-best-for-your-baby-at-folsom-cas-day-care"
+   ]
+  ]
+ },
+ {
+  "old": "/get-the-best-for-your-baby-at-folsom-cas-day-care/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/get-the-best-for-your-baby-at-folsom-cas-day-care/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/get-the-best-for-your-baby-at-folsom-cas-day-care"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/get-the-best-for-your-baby-at-folsom-cas-day-care"
+   ]
+  ]
+ },
+ {
+  "old": "/how-flma-builds-a-future-of-inclusion",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/how-flma-builds-a-future-of-inclusion"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/how-flma-builds-a-future-of-inclusion"
+   ]
+  ]
+ },
+ {
+  "old": "/how-flma-builds-a-future-of-inclusion/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/how-flma-builds-a-future-of-inclusion/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/how-flma-builds-a-future-of-inclusion"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/how-flma-builds-a-future-of-inclusion"
+   ]
+  ]
+ },
+ {
+  "old": "/our-approach",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/our-approach"
+   ]
+  ]
+ },
+ {
+  "old": "/our-approach/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/our-approach/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/our-approach"
+   ]
+  ]
+ },
+ {
+  "old": "/parents-resources",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/parents-resources"
+   ]
+  ]
+ },
+ {
+  "old": "/parents-resources/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/parents-resources/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/parents-resources"
+   ]
+  ]
+ },
+ {
+  "old": "/picture-gallery",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery"
+   ]
+  ]
+ },
+ {
+  "old": "/picture-gallery/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/picture-gallery/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery"
+   ]
+  ]
+ },
+ {
+  "old": "/privacy-policy",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/privacy-policy"
+   ]
+  ]
+ },
+ {
+  "old": "/privacy-policy/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/privacy-policy/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/privacy-policy"
+   ]
+  ]
+ },
+ {
+  "old": "/programs",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/extracurricular-activities",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/extracurricular-activities"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/elementary"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/extracurricular-activities/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/extracurricular-activities/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/extracurricular-activities"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/elementary"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/infant-care-program",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/infant-care-program"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/infant-care-program/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/infant-care-program/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/infant-care-program"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/kindergarten-program",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/kindergarten-program"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/kindergarten-program/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/kindergarten-program/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/kindergarten-program"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/pre-k-program",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/pre-k-program"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/pre-k-program/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/pre-k-program/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/pre-k-program"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/school-age-before-after-school",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/school-age-before-after-school"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/school-age-before-after-school/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/school-age-before-after-school/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/school-age-before-after-school"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/summer-camp-program",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/summer-camp-program"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/summer-camp-program/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/summer-camp-program/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/summer-camp-program"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/toddler",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/toddler"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/toddler/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/toddler/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/toddler"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/transitional-kindergarten-and-kindergarten-program",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/transitional-kindergarten-and-kindergarten-program"
+   ]
+  ]
+ },
+ {
+  "old": "/programs/transitional-kindergarten-and-kindergarten-program/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/programs/transitional-kindergarten-and-kindergarten-program/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/programs/transitional-kindergarten-and-kindergarten-program"
+   ]
+  ]
+ },
+ {
+  "old": "/public-kindergarten-or-private-kindergarten-program-which-one-to-choose",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/public-kindergarten-or-private-kindergarten-program-which-one-to-choose"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/public-kindergarten-or-private-kindergarten-program-which-one-to-choose"
+   ]
+  ]
+ },
+ {
+  "old": "/public-kindergarten-or-private-kindergarten-program-which-one-to-choose/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/public-kindergarten-or-private-kindergarten-program-which-one-to-choose/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/public-kindergarten-or-private-kindergarten-program-which-one-to-choose"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/public-kindergarten-or-private-kindergarten-program-which-one-to-choose"
+   ]
+  ]
+ },
+ {
+  "old": "/school-age-program-in-folsom-ca",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/school-age-program-in-folsom-ca"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/school-age-program-in-folsom-ca"
+   ]
+  ]
+ },
+ {
+  "old": "/school-age-program-in-folsom-ca/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/school-age-program-in-folsom-ca/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/school-age-program-in-folsom-ca"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/school-age-program-in-folsom-ca"
+   ]
+  ]
+ },
+ {
+  "old": "/some-worthy-advantages-of-montessori-pre-school-academy",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/some-worthy-advantages-of-montessori-pre-school-academy"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/some-worthy-advantages-of-montessori-pre-school-academy"
+   ]
+  ]
+ },
+ {
+  "old": "/some-worthy-advantages-of-montessori-pre-school-academy/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/some-worthy-advantages-of-montessori-pre-school-academy/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/some-worthy-advantages-of-montessori-pre-school-academy"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/some-worthy-advantages-of-montessori-pre-school-academy"
+   ]
+  ]
+ },
+ {
+  "old": "/terms-condition",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/terms-condition"
+   ]
+  ]
+ },
+ {
+  "old": "/terms-condition/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/terms-condition/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/terms-condition"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonial-thank-you",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonial-thank-you"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonial-thank-you/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/testimonial-thank-you/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonial-thank-you"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials",
+  "ok": true,
+  "final": 200,
+  "chain": [
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/testimonials/"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials/dina-ceron",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonials/dina-ceron"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials/dina-ceron/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/testimonials/dina-ceron/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonials/dina-ceron"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials/jenna-griffin",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonials/jenna-griffin"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials/jenna-griffin/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/testimonials/jenna-griffin/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonials/jenna-griffin"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials/monique",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonials/monique"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials/monique/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/testimonials/monique/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonials/monique"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials/sonam-rohit-doshi",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonials/sonam-rohit-doshi"
+   ]
+  ]
+ },
+ {
+  "old": "/testimonials/sonam-rohit-doshi/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/testimonials/sonam-rohit-doshi/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/testimonials/sonam-rohit-doshi"
+   ]
+  ]
+ },
+ {
+  "old": "/thankyou",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    404,
+    "https://flma-vercel.vercel.app/thankyou"
+   ]
+  ]
+ },
+ {
+  "old": "/thankyou/",
+  "ok": false,
+  "final": 404,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/thankyou/"
+   ],
+   [
+    404,
+    "https://flma-vercel.vercel.app/thankyou"
+   ]
+  ]
+ },
+ {
+  "old": "/the-best-infant-care-program-in-folsom",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/the-best-infant-care-program-in-folsom"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/the-best-infant-care-program-in-folsom"
+   ]
+  ]
+ },
+ {
+  "old": "/the-best-infant-care-program-in-folsom/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/the-best-infant-care-program-in-folsom/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/the-best-infant-care-program-in-folsom"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/the-best-infant-care-program-in-folsom"
+   ]
+  ]
+ },
+ {
+  "old": "/top-10-quality-characteristics-of-preschools-in-folsom-ca",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/top-10-quality-characteristics-of-preschools-in-folsom-ca"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/top-10-quality-characteristics-of-preschools-in-folsom-ca"
+   ]
+  ]
+ },
+ {
+  "old": "/top-10-quality-characteristics-of-preschools-in-folsom-ca/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/top-10-quality-characteristics-of-preschools-in-folsom-ca/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/top-10-quality-characteristics-of-preschools-in-folsom-ca"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/top-10-quality-characteristics-of-preschools-in-folsom-ca"
+   ]
+  ]
+ },
+ {
+  "old": "/why-kindergarten-is-important-for-your-kids-before-joining-school",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/why-kindergarten-is-important-for-your-kids-before-joining-school"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/why-kindergarten-is-important-for-your-kids-before-joining-school"
+   ]
+  ]
+ },
+ {
+  "old": "/why-kindergarten-is-important-for-your-kids-before-joining-school/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/why-kindergarten-is-important-for-your-kids-before-joining-school/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/why-kindergarten-is-important-for-your-kids-before-joining-school"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/why-kindergarten-is-important-for-your-kids-before-joining-school"
+   ]
+  ]
+ },
+ {
+  "old": "/why-you-should-get-your-child-enrolled-at-preschools",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/why-you-should-get-your-child-enrolled-at-preschools"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/why-you-should-get-your-child-enrolled-at-preschools"
+   ]
+  ]
+ },
+ {
+  "old": "/why-you-should-get-your-child-enrolled-at-preschools/",
+  "ok": false,
+  "final": 200,
+  "chain": [
+   [
+    308,
+    "https://flma-vercel.vercel.app/why-you-should-get-your-child-enrolled-at-preschools/"
+   ],
+   [
+    308,
+    "https://flma-vercel.vercel.app/why-you-should-get-your-child-enrolled-at-preschools"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog/why-you-should-get-your-child-enrolled-at-preschools"
+   ]
+  ]
+ }
+]
