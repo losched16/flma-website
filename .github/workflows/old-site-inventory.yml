@@ -33,12 +33,14 @@ jobs:
             get "$SITE/$idx" "$out/$idx" >> $out/log.txt
           done
           cat $out/sitemap_index.xml $out/wp-sitemap.xml $out/sitemap.xml 2>/dev/null \
+            | sed 's#<!\[CDATA\[##g; s#\]\]>##g' \
             | grep -o '<loc>[^<]*</loc>' | sed 's#</\?loc>##g' | sort -u > $out/sitemap-children.txt
           : > $out/urls.txt
           while read -r u; do
             case "$u" in
               *.xml) f=$out/$(echo "$u" | sed 's#[^A-Za-z0-9._-]#_#g'); get "$u" "$f" >> $out/log.txt
-                     grep -o '<loc>[^<]*</loc>' "$f" | sed 's#</\?loc>##g' >> $out/urls.txt ;;
+                     sed 's#<!\[CDATA\[##g; s#\]\]>##g' "$f" | grep -o '<loc>[^<]*</loc>' \
+                       | sed 's#</\?loc>##g' | grep -v '\.\(jpe\?g\|png\|gif\|webp\)$' >> $out/urls.txt ;;
               *) echo "$u" >> $out/urls.txt ;;
             esac
           done < $out/sitemap-children.txt
