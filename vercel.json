@@ -5,6 +5,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/gallery",
+      "destination": "/picture-gallery",
+      "permanent": true
+    },
+    {
+      "source": "/tuition",
+      "destination": "/tuition-and-financial-aid",
+      "permanent": true
+    },
+    {
       "source": "/programs/transitional-kindergarten",
       "destination": "/programs/pre-k",
       "permanent": true
