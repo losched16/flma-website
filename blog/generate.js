@@ -26,15 +26,10 @@ const OUT = __dirname;
 const SHELL = path.join(ROOT, 'faqs', 'index.html');
 // GHL rejects any list request asking for more than 50 at a time.
 const PAGE = 50;
-// Canonical URLs must name the real production domain. Vercel provides it at
-// build time; SITE_URL overrides. Guessing here would be worse than omitting
-// the tag, so when neither is set no canonical is written at all.
-const SITE = (() => {
-  const explicit = process.env.SITE_URL;
-  if (explicit) return explicit.replace(/\/$/, '');
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  return vercel ? `https://${vercel.replace(/^https?:\/\//, '').replace(/\/$/, '')}` : '';
-})();
+// Canonical URLs name the production domain, the same one the static pages'
+// canonical tags use (including while the site is on its vercel.app staging
+// address). SITE_URL overrides it.
+const SITE = (process.env.SITE_URL || 'https://folsomlakemontessori.org').replace(/\/$/, '');
 
 const args = process.argv.slice(2);
 const useSample = args.includes('--sample');
@@ -210,9 +205,12 @@ function renderShell({ title, description, canonical, main, head = '' }) {
     `<meta property="og:title" content="${esc(title)}">`);
   html = html.replace(/<meta property="og:description" content="[\s\S]*?">/,
     `<meta property="og:description" content="${esc(description)}">`);
+  // The shell's canonical and og:url name the FAQ page; swap in this page's.
+  html = html.replace(/<meta property="og:url" content="[^"]*">\n?/, '');
+  html = html.replace(/<link rel="canonical" href="[^"]*">\n?/, '');
   if (canonical) {
     html = html.replace('<meta property="og:type" content="website">',
-      `<meta property="og:type" content="website">\n<link rel="canonical" href="${esc(canonical)}">`);
+      `<meta property="og:type" content="website">\n<meta property="og:url" content="${esc(canonical)}">\n<link rel="canonical" href="${esc(canonical)}">`);
   }
 
   html = html.replace('</style>', `${BLOG_CSS}\n</style>`);
