@@ -1,0 +1,107 @@
+# Inventory of the OLD WordPress site (folsomlakemontessori.org) before the
+# domain moves: every URL in its sitemaps, every page/post/event through the
+# WordPress REST API, the gallery and the legal pages as HTML. The results are
+# committed to the `old-site-inventory` branch, never to main, so the site
+# itself carries none of this. Run on demand; it reads only public pages.
+name: Old site inventory
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Crawl
+        env:
+          SITE: https://folsomlakemontessori.org
+        run: |
+          set -u
+          out=inventory; mkdir -p $out/html $out/rest
+          UA='Mozilla/5.0 (compatible; flma-website-migration/1.0)'
+          get() { curl -sSL --max-time 60 -A "$UA" "$1" -o "$2" -w "%{http_code} $1\n" || echo "ERR $1"; }
+
+          # Sitemaps: whichever index the site exposes, then every child map.
+          for idx in sitemap_index.xml wp-sitemap.xml sitemap.xml; do
+            get "$SITE/$idx" "$out/$idx" >> $out/log.txt
+          done
+          cat $out/sitemap_index.xml $out/wp-sitemap.xml $out/sitemap.xml 2>/dev/null \
+            | grep -o '<loc>[^<]*</loc>' | sed 's#</\?loc>##g' | sort -u > $out/sitemap-children.txt
+          : > $out/urls.txt
+          while read -r u; do
+            case "$u" in
+              *.xml) f=$out/$(echo "$u" | sed 's#[^A-Za-z0-9._-]#_#g'); get "$u" "$f" >> $out/log.txt
+                     grep -o '<loc>[^<]*</loc>' "$f" | sed 's#</\?loc>##g' >> $out/urls.txt ;;
+              *) echo "$u" >> $out/urls.txt ;;
+            esac
+          done < $out/sitemap-children.txt
+          sort -u -o $out/urls.txt $out/urls.txt
+
+          # WordPress REST: every public content type, all pages of results.
+          get "$SITE/wp-json/wp/v2/types" "$out/rest/types.json" >> $out/log.txt
+          for t in pages posts categories tags media; do
+            p=1
+            while : ; do
+              f="$out/rest/$t-$p.json"
+              code=$(curl -sS --max-time 60 -A "$UA" -o "$f" -w '%{http_code}' \
+                "$SITE/wp-json/wp/v2/$t?per_page=100&page=$p" || echo 000)
+              echo "$code $t page $p" >> $out/log.txt
+              if [ "$code" != 200 ] || [ "$(head -c 2 "$f")" = "[]" ]; then rm -f "$f"; break; fi
+              p=$((p+1)); [ $p -gt 30 ] && break
+            done
+          done
+          # Any custom post types (events, galleries) the types endpoint lists.
+          python3 - "$out" "$SITE" <<'PY'
+          import json, sys, subprocess, os
+          out, site = sys.argv[1], sys.argv[2]
+          try:
+              types = json.load(open(f'{out}/rest/types.json'))
+          except Exception:
+              types = {}
+          skip = {'post','page','attachment','nav_menu_item','wp_block','wp_template',
+                  'wp_template_part','wp_navigation','wp_global_styles','wp_font_family','wp_font_face'}
+          for name, t in types.items():
+              base = t.get('rest_base')
+              if name in skip or not base: continue
+              for p in range(1, 31):
+                  f = f'{out}/rest/cpt-{base}-{p}.json'
+                  r = subprocess.run(['curl','-sS','--max-time','60','-o',f,'-w','%{http_code}',
+                      f'{site}/wp-json/wp/v2/{base}?per_page=100&page={p}'], capture_output=True, text=True)
+                  open(f'{out}/log.txt','a').write(f'{r.stdout} cpt {base} page {p}\n')
+                  if r.stdout != '200' or open(f).read(2) == '[]':
+                      os.remove(f); break
+          PY
+
+          # Rendered HTML of the pages that matter most for the migration.
+          for path in "" about programs picture-gallery events privacy-policy terms-condition \
+                      programs/summer-camp-program programs/extracurricular-activities \
+                      programs/school-age-before-after-school \
+                      programs/transitional-kindergarten-and-kindergarten-program; do
+            name=$(echo "${path:-home}" | tr '/' '_')
+            get "$SITE/$path/" "$out/html/$name.html" >> $out/log.txt
+          done
+          # Every URL in the sitemap, as HTML, so nothing is judged blind.
+          mkdir -p $out/html/all
+          while read -r u; do
+            f=$out/html/all/$(echo "$u" | sed 's#https\?://[^/]*/##; s#/$##; s#[^A-Za-z0-9._-]#_#g').html
+            [ -s "$f" ] || get "$u" "$f" >> $out/log.txt
+          done < $out/urls.txt
+
+          echo "urls: $(wc -l < $out/urls.txt)"; tail -n 40 $out/log.txt; du -sh $out
+
+      - name: Commit to the inventory branch
+        run: |
+          git config user.name "flma-inventory-bot"
+          git config user.email "inventory-bot@users.noreply.github.com"
+          git checkout --orphan old-site-inventory
+          git rm -rfq --cached . >/dev/null
+          git add inventory
+          git commit -qm "Old site inventory $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f origin old-site-inventory
