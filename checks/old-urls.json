@@ -931,26 +931,34 @@
  {
   "old": "/about",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/about"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/"
    ]
   ]
  },
  {
   "old": "/about/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/about/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/about"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/"
    ]
   ]
  },
@@ -1069,26 +1077,34 @@
  {
   "old": "/category/uncategorized",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/category/uncategorized"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog"
    ]
   ]
  },
  {
   "old": "/category/uncategorized/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/category/uncategorized/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/category/uncategorized"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/blog"
    ]
   ]
  },
@@ -1188,11 +1204,11 @@
  },
  {
   "old": "/event",
-  "ok": false,
-  "final": 404,
+  "ok": true,
+  "final": 200,
   "chain": [
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event"
    ]
   ]
@@ -1200,25 +1216,25 @@
  {
   "old": "/event/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/event/"
    ],
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event"
    ]
   ]
  },
  {
   "old": "/event/build-catapult-potential-energy-converted-to-kinetic-energy",
-  "ok": false,
-  "final": 404,
+  "ok": true,
+  "final": 200,
   "chain": [
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event/build-catapult-potential-energy-converted-to-kinetic-energy"
    ]
   ]
@@ -1226,25 +1242,25 @@
  {
   "old": "/event/build-catapult-potential-energy-converted-to-kinetic-energy/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/event/build-catapult-potential-energy-converted-to-kinetic-energy/"
    ],
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event/build-catapult-potential-energy-converted-to-kinetic-energy"
    ]
   ]
  },
  {
   "old": "/event/fathers-day",
-  "ok": false,
-  "final": 404,
+  "ok": true,
+  "final": 200,
   "chain": [
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event/fathers-day"
    ]
   ]
@@ -1252,25 +1268,25 @@
  {
   "old": "/event/fathers-day/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/event/fathers-day/"
    ],
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event/fathers-day"
    ]
   ]
  },
  {
   "old": "/event/fire-department-visit",
-  "ok": false,
-  "final": 404,
+  "ok": true,
+  "final": 200,
   "chain": [
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event/fire-department-visit"
    ]
   ]
@@ -1278,25 +1294,25 @@
  {
   "old": "/event/fire-department-visit/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/event/fire-department-visit/"
    ],
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event/fire-department-visit"
    ]
   ]
  },
  {
   "old": "/event/which-objects-rust-learning-about-oxidation",
-  "ok": false,
-  "final": 404,
+  "ok": true,
+  "final": 200,
   "chain": [
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event/which-objects-rust-learning-about-oxidation"
    ]
   ]
@@ -1304,14 +1320,14 @@
  {
   "old": "/event/which-objects-rust-learning-about-oxidation/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/event/which-objects-rust-learning-about-oxidation/"
    ],
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/event/which-objects-rust-learning-about-oxidation"
    ]
   ]
@@ -1345,104 +1361,136 @@
  {
   "old": "/faqs/is-montessori-opposed-to-competition",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/faqs/is-montessori-opposed-to-competition"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs#is-montessori-opposed-to-competition"
    ]
   ]
  },
  {
   "old": "/faqs/is-montessori-opposed-to-competition/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/faqs/is-montessori-opposed-to-competition/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/faqs/is-montessori-opposed-to-competition"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs#is-montessori-opposed-to-competition"
    ]
   ]
  },
  {
   "old": "/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs#why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week"
    ]
   ]
  },
  {
   "old": "/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/faqs/why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs#why-do-most-montessori-schools-ask-young-children-to-attend-five-days-a-week"
    ]
   ]
  },
  {
   "old": "/faqs/why-is-montessori-classroom-called-a-children-house",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/faqs/why-is-montessori-classroom-called-a-children-house"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs#why-is-montessori-classroom-called-a-children-house"
    ]
   ]
  },
  {
   "old": "/faqs/why-is-montessori-classroom-called-a-children-house/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/faqs/why-is-montessori-classroom-called-a-children-house/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/faqs/why-is-montessori-classroom-called-a-children-house"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs#why-is-montessori-classroom-called-a-children-house"
    ]
   ]
  },
  {
   "old": "/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs#will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori"
    ]
   ]
  },
  {
   "old": "/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/faqs/will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/faqs#will-my-child-be-able-to-adjust-to-traditional-public-or-private-schools-after-montessori"
    ]
   ]
  },
@@ -1483,598 +1531,782 @@
  {
   "old": "/gallery/4th-of-july-activity",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/4th-of-july-activity"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#4th-of-july-activity"
    ]
   ]
  },
  {
   "old": "/gallery/4th-of-july-activity/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/4th-of-july-activity/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/4th-of-july-activity"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#4th-of-july-activity"
    ]
   ]
  },
  {
   "old": "/gallery/apple-hill-field-trip",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/apple-hill-field-trip"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#apple-hill-field-trip"
    ]
   ]
  },
  {
   "old": "/gallery/apple-hill-field-trip/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/apple-hill-field-trip/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/apple-hill-field-trip"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#apple-hill-field-trip"
    ]
   ]
  },
  {
   "old": "/gallery/august-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/august-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#august-2025"
    ]
   ]
  },
  {
   "old": "/gallery/august-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/august-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/august-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#august-2025"
    ]
   ]
  },
  {
   "old": "/gallery/classroom-activity-june-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/classroom-activity-june-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#classroom-activity-june-2025"
    ]
   ]
  },
  {
   "old": "/gallery/classroom-activity-june-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/classroom-activity-june-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/classroom-activity-june-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#classroom-activity-june-2025"
    ]
   ]
  },
  {
   "old": "/gallery/color-mixing-activity",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/color-mixing-activity"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#color-mixing-activity"
    ]
   ]
  },
  {
   "old": "/gallery/color-mixing-activity/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/color-mixing-activity/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/color-mixing-activity"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#color-mixing-activity"
    ]
   ]
  },
  {
   "old": "/gallery/easter-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/easter-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#easter-2025"
    ]
   ]
  },
  {
   "old": "/gallery/easter-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/easter-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/easter-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#easter-2025"
    ]
   ]
  },
  {
   "old": "/gallery/father-day-lemonade-making",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/father-day-lemonade-making"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#father-day-lemonade-making"
    ]
   ]
  },
  {
   "old": "/gallery/father-day-lemonade-making/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/father-day-lemonade-making/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/father-day-lemonade-making"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#father-day-lemonade-making"
    ]
   ]
  },
  {
   "old": "/gallery/field-trip-to-busy-kids",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/field-trip-to-busy-kids"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#field-trip-to-busy-kids"
    ]
   ]
  },
  {
   "old": "/gallery/field-trip-to-busy-kids/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/field-trip-to-busy-kids/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/field-trip-to-busy-kids"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#field-trip-to-busy-kids"
    ]
   ]
  },
  {
   "old": "/gallery/fire-department-visit-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/fire-department-visit-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#fire-department-visit-2025"
    ]
   ]
  },
  {
   "old": "/gallery/fire-department-visit-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/fire-department-visit-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/fire-department-visit-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#fire-department-visit-2025"
    ]
   ]
  },
  {
   "old": "/gallery/graduation-2024",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/graduation-2024"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#graduation-2024"
    ]
   ]
  },
  {
   "old": "/gallery/graduation-2024/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/graduation-2024/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/graduation-2024"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#graduation-2024"
    ]
   ]
  },
  {
   "old": "/gallery/graduation-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/graduation-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#graduation-2025"
    ]
   ]
  },
  {
   "old": "/gallery/graduation-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/graduation-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/graduation-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#graduation-2025"
    ]
   ]
  },
  {
   "old": "/gallery/halloween-event-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/halloween-event-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#halloween-event-2025"
    ]
   ]
  },
  {
   "old": "/gallery/halloween-event-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/halloween-event-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/halloween-event-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#halloween-event-2025"
    ]
   ]
  },
  {
   "old": "/gallery/ice-painting",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/ice-painting"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#ice-painting"
    ]
   ]
  },
  {
   "old": "/gallery/ice-painting/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/ice-painting/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/ice-painting"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#ice-painting"
    ]
   ]
  },
  {
   "old": "/gallery/magnet-exploration",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/magnet-exploration"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#magnet-exploration"
    ]
   ]
  },
  {
   "old": "/gallery/magnet-exploration/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/magnet-exploration/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/magnet-exploration"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#magnet-exploration"
    ]
   ]
  },
  {
   "old": "/gallery/october-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/october-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#october-2025"
    ]
   ]
  },
  {
   "old": "/gallery/october-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/october-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/october-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#october-2025"
    ]
   ]
  },
  {
   "old": "/gallery/pizza-making",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/pizza-making"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#pizza-making"
    ]
   ]
  },
  {
   "old": "/gallery/pizza-making/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/pizza-making/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/pizza-making"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#pizza-making"
    ]
   ]
  },
  {
   "old": "/gallery/september-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/september-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#september-2025"
    ]
   ]
  },
  {
   "old": "/gallery/september-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/september-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/september-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#september-2025"
    ]
   ]
  },
  {
   "old": "/gallery/shadow-play",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/shadow-play"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#shadow-play"
    ]
   ]
  },
  {
   "old": "/gallery/shadow-play/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/shadow-play/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/shadow-play"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#shadow-play"
    ]
   ]
  },
  {
   "old": "/gallery/spring-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/spring-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#spring-2025"
    ]
   ]
  },
  {
   "old": "/gallery/spring-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/spring-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/spring-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#spring-2025"
    ]
   ]
  },
  {
   "old": "/gallery/summer-camp-2025",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/summer-camp-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#summer-camp-2025"
    ]
   ]
  },
  {
   "old": "/gallery/summer-camp-2025/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/summer-camp-2025/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/summer-camp-2025"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#summer-camp-2025"
    ]
   ]
  },
  {
   "old": "/gallery/summer-water-play-2026",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/summer-water-play-2026"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#summer-water-play-2026"
    ]
   ]
  },
  {
   "old": "/gallery/summer-water-play-2026/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/summer-water-play-2026/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/summer-water-play-2026"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#summer-water-play-2026"
    ]
   ]
  },
  {
   "old": "/gallery/valentines-celebration-2026",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/valentines-celebration-2026"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#valentines-celebration-2026"
    ]
   ]
  },
  {
   "old": "/gallery/valentines-celebration-2026/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/valentines-celebration-2026/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/valentines-celebration-2026"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#valentines-celebration-2026"
    ]
   ]
  },
  {
   "old": "/gallery/zittel-farms-pumpkin-patch-field-trip",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/zittel-farms-pumpkin-patch-field-trip"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#zittel-farms-pumpkin-patch-field-trip"
    ]
   ]
  },
  {
   "old": "/gallery/zittel-farms-pumpkin-patch-field-trip/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/gallery/zittel-farms-pumpkin-patch-field-trip/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/gallery/zittel-farms-pumpkin-patch-field-trip"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/picture-gallery#zittel-farms-pumpkin-patch-field-trip"
    ]
   ]
  },
@@ -2175,26 +2407,34 @@
  {
   "old": "/parents-resources",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/parents-resources"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/parent-resources"
    ]
   ]
  },
  {
   "old": "/parents-resources/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/parents-resources/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/parents-resources"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/parent-resources"
    ]
   ]
  },
@@ -2252,11 +2492,11 @@
  },
  {
   "old": "/programs",
-  "ok": false,
-  "final": 404,
+  "ok": true,
+  "final": 200,
   "chain": [
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/programs"
    ]
   ]
@@ -2264,14 +2504,14 @@
  {
   "old": "/programs/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/programs/"
    ],
    [
-    404,
+    200,
     "https://flma-vercel.vercel.app/programs"
    ]
   ]
@@ -2287,7 +2527,7 @@
    ],
    [
     200,
-    "https://flma-vercel.vercel.app/programs/elementary"
+    "https://flma-vercel.vercel.app/programs#extracurricular-activities"
    ]
   ]
  },
@@ -2306,137 +2546,177 @@
    ],
    [
     200,
-    "https://flma-vercel.vercel.app/programs/elementary"
+    "https://flma-vercel.vercel.app/programs#extracurricular-activities"
    ]
   ]
  },
  {
   "old": "/programs/infant-care-program",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/infant-care-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/infant-care"
    ]
   ]
  },
  {
   "old": "/programs/infant-care-program/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/programs/infant-care-program/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/infant-care-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/infant-care"
    ]
   ]
  },
  {
   "old": "/programs/kindergarten-program",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/kindergarten-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/kindergarten"
    ]
   ]
  },
  {
   "old": "/programs/kindergarten-program/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/programs/kindergarten-program/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/kindergarten-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/kindergarten"
    ]
   ]
  },
  {
   "old": "/programs/pre-k-program",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/pre-k-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/pre-k"
    ]
   ]
  },
  {
   "old": "/programs/pre-k-program/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/programs/pre-k-program/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/pre-k-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/pre-k"
    ]
   ]
  },
  {
   "old": "/programs/school-age-before-after-school",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/school-age-before-after-school"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/elementary"
    ]
   ]
  },
  {
   "old": "/programs/school-age-before-after-school/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/programs/school-age-before-after-school/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/school-age-before-after-school"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/elementary"
    ]
   ]
  },
  {
   "old": "/programs/summer-camp-program",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/summer-camp-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs#summer-camp"
    ]
   ]
  },
  {
   "old": "/programs/summer-camp-program/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/programs/summer-camp-program/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/summer-camp-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs#summer-camp"
    ]
   ]
  },
@@ -2469,26 +2749,34 @@
  {
   "old": "/programs/transitional-kindergarten-and-kindergarten-program",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/transitional-kindergarten-and-kindergarten-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/pre-k"
    ]
   ]
  },
  {
   "old": "/programs/transitional-kindergarten-and-kindergarten-program/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/programs/transitional-kindergarten-and-kindergarten-program/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/programs/transitional-kindergarten-and-kindergarten-program"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/programs/pre-k"
    ]
   ]
  },
@@ -2623,26 +2911,34 @@
  {
   "old": "/testimonial-thank-you",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonial-thank-you"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
  {
   "old": "/testimonial-thank-you/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/testimonial-thank-you/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonial-thank-you"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
@@ -2675,130 +2971,170 @@
  {
   "old": "/testimonials/dina-ceron",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonials/dina-ceron"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
  {
   "old": "/testimonials/dina-ceron/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/testimonials/dina-ceron/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonials/dina-ceron"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
  {
   "old": "/testimonials/jenna-griffin",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonials/jenna-griffin"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
  {
   "old": "/testimonials/jenna-griffin/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/testimonials/jenna-griffin/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonials/jenna-griffin"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
  {
   "old": "/testimonials/monique",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonials/monique"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
  {
   "old": "/testimonials/monique/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/testimonials/monique/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonials/monique"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
  {
   "old": "/testimonials/sonam-rohit-doshi",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonials/sonam-rohit-doshi"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
  {
   "old": "/testimonials/sonam-rohit-doshi/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/testimonials/sonam-rohit-doshi/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/testimonials/sonam-rohit-doshi"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/testimonials"
    ]
   ]
  },
  {
   "old": "/thankyou",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/thankyou"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/contact"
    ]
   ]
  },
  {
   "old": "/thankyou/",
   "ok": false,
-  "final": 404,
+  "final": 200,
   "chain": [
    [
     308,
     "https://flma-vercel.vercel.app/thankyou/"
    ],
    [
-    404,
+    308,
     "https://flma-vercel.vercel.app/thankyou"
+   ],
+   [
+    200,
+    "https://flma-vercel.vercel.app/contact"
    ]
   ]
  },
