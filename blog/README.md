@@ -193,3 +193,26 @@ twice:
 
 The images still point at the old domain and break the day it comes down.
 `images.txt` lists them for a bulk download and re-upload to Growth Suite.
+
+## Author bios
+
+Every post ends with an "About the author" block. `blog/authors.json` maps an
+author's name, exactly as Growth Suite shows it, to a bio:
+
+```json
+"Iona Thompson": {
+  "role": "Director",
+  "bio": "Two or three sentences in her own words.",
+  "image": "/img/staff/iona-thompson.jpg",
+  "url": "/contact"
+}
+```
+
+An author with no entry, the school's own account included, gets the
+"Folsom Lake Montessori Academy" bio. No post is ever shown with an invented
+author. The same author appears in the post's BlogPosting structured data, as
+a Person when they have an entry and as the school (an Organization) when not.
+
+Posts with three or more headings get an "In this article" contents box, and
+every post ends with three related posts, scored on shared title and topic
+words. Both are built at deploy time; nothing to maintain.

@@ -115,7 +115,7 @@ const BLOG_CSS = `
 }
 .flma-site .post-meta .sep { color: var(--rule); margin: 0 0.45rem; }
 .flma-site .post-meta .post-date { color: var(--text-muted); white-space: nowrap; }
-.flma-site .post-card h2 { font-size: 1.3rem; line-height: 1.2; margin-bottom: 0.5rem; }
+.flma-site .post-card h2, .flma-site .post-card h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: 0.5rem; }
 .flma-site .post-card p { font-size: 0.95rem; line-height: 1.6; color: var(--text); flex: 1; }
 .flma-site .post-card .post-cue { font-size: 0.85rem; font-weight: 600; color: var(--green-darker); margin-top: 0.9rem; }
 
@@ -152,10 +152,56 @@ const BLOG_CSS = `
   color: var(--ink);
 }
 .flma-site .post-back { text-align: center; margin-top: 3rem; }
+
+/* table of contents */
+.flma-site .post-toc {
+  max-width: 38em; margin: 0 auto 2.5rem;
+  background: var(--off-white); border: 1px solid var(--rule);
+  border-left: 3px solid var(--green); border-radius: var(--r-md);
+  padding: 1.1rem 1.4rem;
+}
+.flma-site .post-toc .toc-title {
+  font-family: var(--body); font-weight: 700; margin: 0;
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+}
+.flma-site .post-toc ol { margin: 0.8rem 0 0; padding-left: 1.6rem; }
+.flma-site .post-toc ol ol { margin-top: 0.35rem; padding-left: 1.3rem; list-style: lower-alpha; }
+.flma-site .post-toc li { margin: 0.35rem 0; line-height: 1.45; }
+.flma-site .post-toc a { color: var(--ink-soft); font-size: 0.97rem; }
+.flma-site .post-toc a:hover { color: var(--green-darker); }
+/* headings land below the sticky header, not under it */
+.flma-site .post-body h2[id], .flma-site .post-body h3[id] { scroll-margin-top: 120px; }
+
+/* author bio */
+.flma-site .post-author {
+  max-width: 38em; margin: 3rem auto 0;
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.5rem; border: 1px solid var(--rule); border-radius: var(--r-md);
+  background: var(--white);
+}
+.flma-site .post-author .pa-mark {
+  flex: none; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--green-tint); display: grid; place-items: center; overflow: hidden;
+}
+.flma-site .post-author .pa-mark img { width: 100%; height: 100%; object-fit: cover; }
+.flma-site .post-author .pa-label {
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font-weight: 700; color: var(--orange); margin: 0 0 0.2rem;
+}
+.flma-site .post-author h2 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+.flma-site .post-author .pa-role { font-size: 0.88rem; color: var(--text-muted); margin: 0 0 0.6rem; }
+.flma-site .post-author p { font-size: 0.97rem; line-height: 1.65; color: var(--text); margin: 0 0 0.6rem; }
+.flma-site .post-author .pa-links { font-size: 0.9rem; font-weight: 600; margin: 0; }
+@media (max-width: 520px) { .flma-site .post-author { flex-direction: column; } }
+
+/* related articles */
+.flma-site .post-related { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.flma-site .post-related > h2 { text-align: center; font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.75rem; }
 `;
 
-function renderShell({ title, description, canonical, main }) {
+function renderShell({ title, description, canonical, main, head = '' }) {
   let html = shellHtml;
+  if (head) html = html.replace('</head>', `${head}\n</head>`);
 
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
   html = html.replace(/<meta name="description" content="[\s\S]*?">/,
@@ -207,17 +253,19 @@ const CTA_BAND = `
     </div>
   </section>`;
 
-function renderIndex(posts) {
-  const cards = posts.map((p) => `
+const postCard = (p, heading = 'h2') => `
         <a href="/blog/${esc(p.slug)}" class="post-card">
           ${p.image ? `<div class="post-card-art"><img src="${esc(p.image)}" alt="${esc(p.imageAlt || '')}" loading="lazy"></div>` : ''}
           <div class="post-card-body">
             <div class="post-meta">${p.category ? esc(p.category) : 'Notes'}<span class="sep">·</span><span class="post-date">${esc(formatDate(p.publishedAt))}</span></div>
-            <h2>${esc(p.title)}</h2>
+            <${heading}>${esc(p.title)}</${heading}>
             <p>${esc(excerptOf(p))}</p>
             <span class="post-cue">Read more &rarr;</span>
           </div>
-        </a>`).join('\n');
+        </a>`;
+
+function renderIndex(posts) {
+  const cards = posts.map((p) => postCard(p)).join('\n');
 
   const body = posts.length ? `
       <div class="post-grid">
@@ -244,24 +292,200 @@ ${cards}
 ${CTA_BAND}`;
 }
 
-function renderPost(post) {
+// ---------- table of contents ------------------------------------------------
+// Every h2/h3 in the body gets an id (its own if it already has one), and the
+// contents box links to them. Short posts with fewer than three headings get no
+// box: a contents list for two sections is clutter, not navigation.
+const TOC_MIN_HEADINGS = 3;
+
+const slugify = (s) => stripTags(s)
+  .toLowerCase()
+  .replace(/&[a-z#0-9]+;/g, ' ')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '')
+  .slice(0, 60) || 'section';
+
+function withHeadingIds(html) {
+  const used = new Set();
+  const headings = [];
+  const out = String(html).replace(/<h([23])(\s[^>]*)?>([\s\S]*?)<\/h\1>/gi, (whole, level, attrs = '', inner) => {
+    const text = stripTags(inner).replace(/\s+/g, ' ').trim();
+    if (!text) return whole;
+    const own = /\sid=["']([^"']+)["']/i.exec(attrs);
+    let id = own ? own[1] : slugify(text);
+    if (!own) {
+      const base = id; let n = 2;
+      while (used.has(id)) id = `${base}-${n++}`;
+    }
+    used.add(id);
+    headings.push({ level: Number(level), id, text });
+    return own ? whole : `<h${level}${attrs} id="${id}">${inner}</h${level}>`;
+  });
+  return { html: out, headings };
+}
+
+function renderToc(headings) {
+  if (headings.length < TOC_MIN_HEADINGS) return '';
+  // h3s nest under the h2 before them; an h3 with no h2 above stays top level.
+  const items = [];
+  for (const h of headings) {
+    const last = items[items.length - 1];
+    if (h.level === 3 && last) last.children.push(h);
+    else items.push({ ...h, children: [] });
+  }
+  const li = (h) => `<li><a href="#${esc(h.id)}">${esc(h.text)}</a>${
+    h.children && h.children.length ? `<ol>${h.children.map(li).join('')}</ol>` : ''}</li>`;
+  return `
+      <nav class="post-toc" aria-labelledby="toc-title">
+        <p class="toc-title" id="toc-title">In this article</p>
+        <ol>${items.map(li).join('')}</ol>
+      </nav>`;
+}
+
+// ---------- related articles -------------------------------------------------
+// Scored on the words posts share, weighted by how rare each word is across the
+// blog, so "infant" or "kindergarten" decide the match and "Montessori", which
+// every post uses, barely counts. A shared category adds a little. Recency
+// breaks ties. Deterministic, so the same posts relate on every build.
+const STOP = new Set(('a about after all also an and any are as at be because been best but by can child children '
+  + 'do does for from get give has have help how if in into is it its just kids like make more most my not of on one '
+  + 'or our out over so some than that the their them they this through to up us want we what when where which who '
+  + 'why will with you your folsom lake montessori academy flma ca california').split(' '));
+
+function termsOf(post) {
+  const weights = new Map();
+  const add = (text, w) => {
+    for (const word of stripTags(text).toLowerCase().match(/[a-z]{3,}/g) || []) {
+      if (STOP.has(word)) continue;
+      const stem = word.replace(/(ies|es|s)$/, (m) => (m === 'ies' ? 'y' : ''));
+      weights.set(stem, Math.max(weights.get(stem) || 0, w));
+    }
+  };
+  // The title says what a post is about; the body mostly says how. Weight
+  // accordingly, or long posts match on incidental vocabulary.
+  add(post.title, 4);
+  add(post.excerpt || '', 2);
+  add(String(post.content || '').slice(0, 1500), 0.5);
+  return weights;
+}
+
+function relatedPosts(posts, count = 3) {
+  const terms = new Map(posts.map((p) => [p.slug, termsOf(p)]));
+  const df = new Map();
+  for (const t of terms.values()) for (const w of t.keys()) df.set(w, (df.get(w) || 0) + 1);
+  const idf = (w) => Math.log((posts.length + 1) / ((df.get(w) || 0) + 1));
+  const when = (p) => Date.parse(p.publishedAt) || 0;
+
+  const related = new Map();
+  for (const p of posts) {
+    const mine = terms.get(p.slug);
+    const scored = posts
+      .filter((q) => q.slug !== p.slug)
+      .map((q) => {
+        let score = 0;
+        for (const [w, a] of terms.get(q.slug)) {
+          const b = mine.get(w);
+          if (b) score += Math.min(a, b) * idf(w);
+        }
+        if (p.category && p.category === q.category) score += 0.5;
+        return { q, score };
+      })
+      .sort((x, y) => y.score - x.score || when(y.q) - when(x.q));
+    related.set(p.slug, scored.slice(0, count).map((s) => s.q));
+  }
+  return related;
+}
+
+// ---------- authors ----------------------------------------------------------
+// blog/authors.json maps an author name, exactly as Growth Suite shows it, to a
+// bio. Anyone not listed, the school's own account included, gets the school's
+// bio, so every post carries an author block and none carries an invented one.
+const AUTHORS_FILE = path.join(__dirname, 'authors.json');
+const AUTHORS = fs.existsSync(AUTHORS_FILE) ? JSON.parse(fs.readFileSync(AUTHORS_FILE, 'utf8')) : {};
+const SCHOOL_AUTHOR = AUTHORS['Folsom Lake Montessori Academy'] || {
+  name: 'Folsom Lake Montessori Academy',
+  role: 'Montessori school in Folsom, California',
+  bio: 'A licensed Montessori school for children from six weeks to twelve years, and a member school of the International Montessori Council.',
+  url: '/our-approach',
+};
+
+function authorFor(post) {
+  const named = post.author && AUTHORS[post.author];
+  return named ? { name: post.author, ...named } : SCHOOL_AUTHOR;
+}
+
+function renderAuthor(a) {
+  const mark = a.image
+    ? `<img src="${esc(a.image)}" alt="" loading="lazy">`
+    : `<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="#86BD40" stroke-width="2" fill="none"/><path d="M20 8 C 14 14, 14 22, 20 32 C 26 22, 26 14, 20 8 Z" fill="#86BD40"/></svg>`;
+  return `
+      <aside class="post-author" aria-label="About the author">
+        <div class="pa-mark">${mark}</div>
+        <div>
+          <p class="pa-label">About the author</p>
+          <h2>${esc(a.name)}</h2>
+          ${a.role ? `<p class="pa-role">${esc(a.role)}</p>` : ''}
+          <p>${esc(a.bio)}</p>
+          <p class="pa-links"><a href="${esc(a.url || '/our-approach')}">More about our approach &rarr;</a> &nbsp;&middot;&nbsp; <a href="/tour">Book a visit &rarr;</a></p>
+        </div>
+      </aside>`;
+}
+
+// ---------- structured data --------------------------------------------------
+// BlogPosting markup: lets search engines read the headline, dates, author and
+// publisher instead of guessing them from the page.
+function articleJsonLd(post, author, canonical) {
+  const abs = (u) => (u && SITE && u.startsWith('/') ? SITE + u : u);
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.seoDescription || excerptOf(post),
+    datePublished: post.publishedAt || undefined,
+    dateModified: post.updatedAt || post.publishedAt || undefined,
+    author: author === SCHOOL_AUTHOR
+      ? { '@type': 'Organization', name: SCHOOL_AUTHOR.name, url: SITE || undefined }
+      : { '@type': 'Person', name: author.name, jobTitle: author.role || undefined },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Folsom Lake Montessori Academy',
+      logo: SITE ? { '@type': 'ImageObject', url: `${SITE}/img/flma-logo-2x.png` } : undefined,
+    },
+    image: post.image ? abs(post.image) : undefined,
+    mainEntityOfPage: canonical || undefined,
+  };
+  // </ in a string would end the script element early.
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
+function renderPost(post, related = []) {
+  const { html: body, headings } = withHeadingIds(post.content || '');
+  const author = authorFor(post);
   return `
   <section class="page-hero">
     <div class="container">
       <div class="post-header">
         <div class="post-meta">${post.category ? esc(post.category) : 'Notes'}<span class="sep">·</span><span class="post-date">${esc(formatDate(post.publishedAt))}</span></div>
         <h1>${esc(post.title)}</h1>
-        ${post.author ? `<p class="post-byline">By ${esc(post.author)}</p>` : ''}
+        <p class="post-byline">By ${esc(author.name)}</p>
       </div>
       ${post.image ? `<div class="post-hero-img"><img src="${esc(post.image)}" alt="${esc(post.imageAlt || '')}"></div>` : ''}
     </div>
   </section>
 
   <section style="padding-top: clamp(2rem, 4vw, 3rem);">
-    <div class="container">
+    <div class="container">${renderToc(headings)}
       <div class="post-body">
-${post.content || ''}
+${body}
       </div>
+${renderAuthor(author)}
+${related.length ? `
+      <div class="post-related">
+        <h2>Keep reading</h2>
+        <div class="post-grid">
+${related.map((r) => postCard(r, 'h3')).join('\n')}
+        </div>
+      </div>` : ''}
       <div class="post-back"><a href="/blog" class="btn btn-secondary">&larr; All posts</a></div>
     </div>
   </section>
@@ -313,6 +537,7 @@ function normalize(raw) {
     author: nameOf(raw.author, AUTHOR_NAMES),
     category: categoryName,
     publishedAt: raw.publishedAt || raw.publishedDate || raw.updatedAt || '',
+    updatedAt: raw.updatedAt || '',
     status,
     image: raw.imageUrl || raw.image || '',
     imageAlt: raw.imageAltText || raw.imageAlt || '',
@@ -583,14 +808,17 @@ async function loadPosts() {
     main: renderIndex(posts),
   }));
 
+  const related = relatedPosts(posts);
   for (const post of posts) {
     const dir = path.join(OUT, post.slug);
+    const canonical = SITE ? `${SITE}/blog/${post.slug}` : '';
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), renderShell({
       title: `${post.seoTitle || post.title} — Folsom Lake Montessori Academy`,
       description: post.seoDescription || excerptOf(post),
-      canonical: SITE ? `${SITE}/blog/${post.slug}` : '',
-      main: renderPost(post),
+      canonical,
+      head: articleJsonLd(post, authorFor(post), canonical),
+      main: renderPost(post, related.get(post.slug) || []),
     }));
   }
 
