@@ -164,6 +164,12 @@ const BLOG_CSS = `
 .flma-site .post-toc li { margin: 0.35rem 0; line-height: 1.45; }
 .flma-site .post-toc a { color: var(--ink-soft); font-size: 0.97rem; }
 .flma-site .post-toc a:hover { color: var(--green-darker); }
+.flma-site .post-toc.is-collapsed .toc-more { display: none; }
+.flma-site .post-toc .toc-toggle {
+  margin: 0.6rem 0 0; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--green-deep);
+}
+.flma-site .post-toc .toc-toggle:hover { color: var(--orange); }
 /* headings land below the sticky header, not under it */
 .flma-site .post-body h2[id], .flma-site .post-body h3[id] { scroll-margin-top: 120px; }
 
@@ -295,6 +301,8 @@ ${CTA_BAND}`;
 // contents box links to them. Short posts with fewer than three headings get no
 // box: a contents list for two sections is clutter, not navigation.
 const TOC_MIN_HEADINGS = 3;
+const TOC_VISIBLE = 5;      // sections shown before "Show all"
+const TOC_COLLAPSE_AT = 7;  // only collapse lists longer than this
 
 const slugify = (s) => stripTags(s)
   .toLowerCase()
@@ -331,12 +339,19 @@ function renderToc(headings) {
     if (h.level === 3 && last) last.children.push(h);
     else items.push({ ...h, children: [] });
   }
-  const li = (h) => `<li><a href="#${esc(h.id)}">${esc(h.text)}</a>${
-    h.children && h.children.length ? `<ol>${h.children.map(li).join('')}</ol>` : ''}</li>`;
+  const li = (h, i = 0) => `<li${collapse && i >= TOC_VISIBLE ? ' class="toc-more"' : ''}><a href="#${esc(h.id)}">${esc(h.text)}</a>${
+    h.children && h.children.length ? `<ol>${h.children.map((c) => li(c)).join('')}</ol>` : ''}</li>`;
+  // Some posts mark nearly every paragraph as a heading. Past TOC_COLLAPSE_AT
+  // sections the box shows the first TOC_VISIBLE and a button for the rest;
+  // without JavaScript the full list shows.
+  const collapse = items.length > TOC_COLLAPSE_AT;
+  const toggle = collapse ? `
+        <button type="button" class="toc-toggle" aria-expanded="false" hidden>Show all ${items.length} sections</button>
+        <script>(function(){var n=document.currentScript.parentNode,b=n.querySelector('.toc-toggle');n.classList.add('is-collapsed');b.hidden=false;b.addEventListener('click',function(){var c=n.classList.toggle('is-collapsed');b.setAttribute('aria-expanded',String(!c));b.textContent=c?'Show all ${items.length} sections':'Show fewer';});})();</script>` : '';
   return `
       <nav class="post-toc" aria-labelledby="toc-title">
         <p class="toc-title" id="toc-title">In this article</p>
-        <ol>${items.map(li).join('')}</ol>
+        <ol>${items.map(li).join('')}</ol>${toggle}
       </nav>`;
 }
 
