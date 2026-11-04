@@ -456,6 +456,8 @@ gtag('config', 'G-DLHQ8264RV');
 }
 .flma-site .form-success h3 { margin-bottom: 0.4rem; }
 .flma-site .form-success p { color: var(--text); margin: 0; }
+.flma-site .contact-form-embed { padding: clamp(0.75rem, 2vw, 1.25rem); }
+.flma-site .contact-form-embed iframe { display: block; min-height: 718px; }
 .flma-site .contact-form-card.sent .contact-form { display: none; }
 .flma-site .contact-form-card.sent .form-success { display: block; }
 
@@ -659,76 +661,32 @@ gtag('config', 'G-DLHQ8264RV');
 
         <!-- ============================================================
              CONTACT FORM
-             Posts to /api/website/contact/{locationId} on Growth Suite, which
-             records the enquiry and then pushes it to GHL as a tagged contact
-             with the message as a note. The id below is the anchor the
-             "Start an Application" button
-             land on; ?intent= on the URL tags the enquiry.
+             The school's own "Contact Us" form from Growth Suite (GHL), so
+             entries land straight in the CRM and its workflows. Change the
+             form's fields and consent wording there, not here. The span is
+             the anchor other pages link to (/contact#contact-form).
              ============================================================ -->
-        <div class="contact-form-card" id="contactCard">
+        <div class="contact-form-card contact-form-embed" id="contactCard">
           <span id="contact-form" class="anchor-target" aria-hidden="true"></span>
-          <form class="contact-form" id="contactForm" novalidate>
-            <div class="form-row two">
-              <div>
-                <label class="form-label" for="cf-first">First name <span class="req">*</span></label>
-                <input class="form-input" id="cf-first" name="first_name" type="text" autocomplete="given-name" required>
-              </div>
-              <div>
-                <label class="form-label" for="cf-last">Last name <span class="req">*</span></label>
-                <input class="form-input" id="cf-last" name="last_name" type="text" autocomplete="family-name" required>
-              </div>
-            </div>
-            <div class="form-row two">
-              <div>
-                <label class="form-label" for="cf-email">Email <span class="req">*</span></label>
-                <input class="form-input" id="cf-email" name="email" type="email" autocomplete="email" required>
-              </div>
-              <div>
-                <label class="form-label" for="cf-phone">Phone</label>
-                <input class="form-input" id="cf-phone" name="phone" type="tel" autocomplete="tel">
-              </div>
-            </div>
-            <div class="form-row">
-              <label class="form-label" for="cf-program">I&rsquo;m interested in</label>
-              <select class="form-select" id="cf-program" name="program">
-                <option value="">Select a program&hellip;</option>
-                <option>Nido (Infant Care)</option>
-                <option>Toddler</option>
-                <option>Children&rsquo;s House (Pre-K)</option>
-                <option>Kindergarten</option>
-                <option>Elementary &amp; School-Age</option>
-                <option>Not sure yet</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <label class="form-label" for="cf-message">How can we help? <span class="req">*</span></label>
-              <textarea class="form-textarea" id="cf-message" name="message" required placeholder="Tell us a little about your child and what you&rsquo;re looking for&hellip;"></textarea>
-            </div>
-            <div class="form-row sms-consent">
-              <label for="cf-sms">
-                <input type="checkbox" id="cf-sms" name="sms_consent" value="yes">
-                <span id="cf-sms-text">I am 18 or older and agree to receive text messages from Folsom Lake Montessori Academy about tours, enrollment and school events at the phone number above. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to enroll. See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-condition">Terms &amp; Conditions</a>.</span>
-              </label>
-            </div>
-            <input type="hidden" name="intent" id="cf-intent" value="contact">
-            <!-- Honeypot. Hidden from people and from screen readers; anything
-                 typed here came from a bot, and the server drops it silently. -->
-            <div class="hp-field" aria-hidden="true">
-              <label for="cf-website">Leave this field empty</label>
-              <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <button type="submit" class="btn btn-primary form-submit">Send message</button>
-            <p class="form-error" id="cf-error" role="alert" hidden></p>
-            <p class="form-note">We&rsquo;ll get back to you within one business day. Prefer to talk now? Call <a href="tel:+19163519448">(916)&nbsp;351-9448</a>.</p>
-          </form>
-
-          <div class="form-success">
-            <div class="fs-check">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <h3>Thank you!</h3>
-            <p>Your message is on its way &mdash; we&rsquo;ll be in touch within one business day.</p>
-          </div>
+          <iframe
+            src="https://link.mygrowthsuite.com/widget/form/R8OSFcAZXGbgDuHUfyM6"
+            style="width:100%;height:718px;border:none;border-radius:3px"
+            id="inline-R8OSFcAZXGbgDuHUfyM6"
+            data-layout="{'id':'INLINE'}"
+            data-trigger-type="alwaysShow"
+            data-trigger-value=""
+            data-activation-type="alwaysActivated"
+            data-activation-value=""
+            data-deactivation-type="neverDeactivate"
+            data-deactivation-value=""
+            data-form-name="Contact Us"
+            data-height="718"
+            data-layout-iframe-id="inline-R8OSFcAZXGbgDuHUfyM6"
+            data-form-id="R8OSFcAZXGbgDuHUfyM6"
+            data-cookie-consent="true"
+            data-cookie-consent-provider="auto"
+            title="Contact Us"></iframe>
+          <p class="form-note">We&rsquo;ll get back to you within one business day. Prefer to talk now? Call <a href="tel:+19163519448">(916)&nbsp;351-9448</a>.</p>
         </div>
 
       </div>
@@ -809,87 +767,7 @@ gtag('config', 'G-DLHQ8264RV');
 
 </div>
 
-<script>
-/* Sends the enquiry to Growth Suite, which stores it and pushes it to GHL.
-   The thank-you card is shown only once the send has actually succeeded. */
-(function () {
-  var form = document.getElementById('contactForm');
-  var card = document.getElementById('contactCard');
-  if (!form || !card) return;
-
-  var API = 'https://growth-suite-dashboards.vercel.app';
-  var LOCATION = '4prHssBwoHXJFBApYlKy';
-  var errorEl = document.getElementById('cf-error');
-  var button = form.querySelector('.form-submit');
-  var shownAt = Date.now();
-  var FALLBACK = 'Sorry \u2014 we could not send that just now. '
-    + 'Please email flma2010academy@gmail.com or call (916) 351-9448.';
-
-  // A button elsewhere on the site can say what brought the family here, so
-  // the enquiry lands tagged as an application or financial-aid question
-  // rather than as a general note.
-  var intentField = document.getElementById('cf-intent');
-  var wanted = new URLSearchParams(window.location.search).get('intent');
-  if (intentField && (wanted === 'application' || wanted === 'financial-aid')) {
-    intentField.value = wanted;
-  }
-
-  function fail(msg) {
-    if (!errorEl) return;
-    errorEl.textContent = msg;
-    errorEl.hidden = false;
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    if (errorEl) errorEl.hidden = true;
-    button.disabled = true;
-
-    var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-    data.elapsed_ms = Date.now() - shownAt;
-    // Keep what the person actually read with their consent, for the record.
-    var smsBox = document.getElementById('cf-sms');
-    if (smsBox && smsBox.checked) {
-      data.sms_consent = 'yes';
-      data.sms_consent_text = document.getElementById('cf-sms-text').textContent.replace(/\s+/g, ' ').trim();
-    } else {
-      delete data.sms_consent;
-    }
-
-    fetch(API + '/api/website/contact/' + LOCATION, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    })
-      .then(function (r) {
-        return r.json().catch(function () { return {}; })
-          .then(function (d) { return { status: r.status, ok: r.ok, d: d }; });
-      })
-      .then(function (res) {
-        if (res.ok) {
-          card.classList.add('sent');
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
-        }
-        // A 400 is something the parent can fix, and the server words those
-        // for them. Anything else is our problem, and its text is for logs,
-        // not for a family trying to book a tour.
-        button.disabled = false;
-        fail(res.status === 400 && res.d && res.d.error
-          ? res.d.error
-          : FALLBACK);
-      })
-      .catch(function () {
-        // Never swallow it: if the message did not get through, say so and
-        // give them a route that does not depend on us.
-        button.disabled = false;
-        fail(FALLBACK);
-      });
-  });
-})();
-</script>
+<script src="https://link.mygrowthsuite.com/js/form_embed.js"></script>
 
 <script>
 (function () {
