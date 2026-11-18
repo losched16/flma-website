@@ -610,6 +610,7 @@ gtag('config', 'G-DLHQ8264RV');
   height: clamp(150px, 20vw, 220px);
   object-fit: cover;
 }
+.flma-site .menu-card.is-image img { height: auto; object-fit: contain; background: var(--white); }
 .flma-site .menu-card-body {
   padding: 1.4rem 1.75rem;
   display: flex;
@@ -646,6 +647,11 @@ gtag('config', 'G-DLHQ8264RV');
   text-transform: uppercase;
   color: var(--text-muted);
   font-weight: 600;
+  white-space: nowrap;
+}
+/* On phones the month sits under the heading instead of squeezing it. */
+@media (max-width: 560px) {
+  .flma-site .resources-section-header { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
 }
 
 /* === Careers === */
@@ -1093,7 +1099,19 @@ gtag('config', 'G-DLHQ8264RV');
     existing.setAttribute('href', fileUrl(doc.id));
     var h4 = existing.querySelector('.menu-card-body h4');
     var p = existing.querySelector('.menu-card-body p');
-    if (h4) h4.textContent = doc.label;
+    // The school's upload names are often a phone's file name ("Photo 16 1
+    // 03"), so the card always carries the menu's own title.
+    if (h4) h4.textContent = 'Lunch & Snack Menu';
+    // A menu uploaded as an image IS the menu: show all of it instead of the
+    // stock food photo, which stays for PDF menus.
+    var img = existing.querySelector('img');
+    if (img && String(doc.mime || '').indexOf('image/') === 0) {
+      img.src = fileUrl(doc.id);
+      img.alt = 'Lunch and snack menu' + (period ? ' for ' + period : '');
+      img.removeAttribute('width');
+      img.removeAttribute('height');
+      existing.classList.add('is-image');
+    }
     if (p) p.textContent = [period, kindOf(doc.mime)].filter(Boolean).join(' · ');
     return null;
   }
