@@ -883,7 +883,7 @@ gtag('config', 'G-DLHQ8264RV');
             <img src="/img/menu-lunch.jpg" alt="A lunch of mandarin segments, apple slices, cherry tomatoes, egg and vegetables" loading="lazy" width="1600" height="900">
             <div class="menu-card-body">
               <div>
-                <h4>Lunch &amp; Snack Menu</h4>
+                <h4>Monthly Lunch Menu</h4>
                 <p>July 2026 &middot; PDF</p>
               </div>
               <span class="menu-card-cue">View the menu &rarr;</span>
@@ -1101,13 +1101,13 @@ gtag('config', 'G-DLHQ8264RV');
     var p = existing.querySelector('.menu-card-body p');
     // The school's upload names are often a phone's file name ("Photo 16 1
     // 03"), so the card always carries the menu's own title.
-    if (h4) h4.textContent = 'Lunch & Snack Menu';
+    if (h4) h4.textContent = 'Monthly Lunch Menu';
     // A menu uploaded as an image IS the menu: show all of it instead of the
     // stock food photo, which stays for PDF menus.
     var img = existing.querySelector('img');
     if (img && String(doc.mime || '').indexOf('image/') === 0) {
       img.src = fileUrl(doc.id);
-      img.alt = 'Lunch and snack menu' + (period ? ' for ' + period : '');
+      img.alt = 'Monthly lunch menu' + (period ? ' for ' + period : '');
       img.removeAttribute('width');
       img.removeAttribute('height');
       existing.classList.add('is-image');
